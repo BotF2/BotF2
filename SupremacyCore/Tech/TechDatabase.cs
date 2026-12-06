@@ -7,11 +7,9 @@
 //
 // All other rights reserved.
 
-using Microsoft.Win32;
 using Supremacy.Buildings;
 using Supremacy.Collections;
 using Supremacy.Economy;
-using Supremacy.Game;
 using Supremacy.Orbitals;
 using Supremacy.Resources;
 using Supremacy.Utility;
@@ -587,8 +585,8 @@ namespace Supremacy.Tech
                 lastSuccessfullyLoadedShipDesign = ship.Key;
 
                 // works
-                //_checkForProblems = true;
-                _checkForProblems = false;
+                _checkForProblems = true;
+                //_checkForProblems = false;
                 if (_checkForProblems)
                 {
                     _text = "Step_1056:; TechDatabase.cs; ship.DesignID=" + ship.DesignID
@@ -675,7 +673,7 @@ namespace Supremacy.Tech
             Console.WriteLine(_text);
             GameLog.Core.XMLCheck.InfoFormat(_text);
 
-            _text = "Step_0202:; " + successfullyLoadedShipDesignCounter  + " of successfullyLoadedShipDesign (once 393 were fine)";
+            _text = "Step_0202:; " + successfullyLoadedShipDesignCounter + " of successfullyLoadedShipDesign (once 393 were fine)";
             Console.WriteLine(_text);
             //if (lastSuccessfullyLoadedShipDesign == "MAQUIS")
             GameLog.Client.General.InfoFormat(_text);
@@ -1230,7 +1228,7 @@ namespace Supremacy.Tech
                         _text = "";
                         foreach (KeyValuePair<string, int> _pair in item.PossibleNames)
                         {
-                            _text += item.Name + ";" + _pair.Key   + _newline;
+                            _text += item.Name + ";" + _pair.Key + _newline;
                         }
                         streamWriter.WriteLine(_text + "next");
                     }
@@ -2354,7 +2352,7 @@ namespace Supremacy.Tech
             if (_buildCostTextOnlyOnce == false)
             {
                 //GameLog.Core.Production.DebugFormat(_buildCostText);
-                Console.WriteLine("Step_0187:; "+  _text + " - no more output for ShipData");
+                Console.WriteLine("Step_0187:; " + _text + " - no more output for ShipData");
                 _buildCostTextOnlyOnce = true;
             }
             //GameLog.Core.Production.DebugFormat(_buildCostText);

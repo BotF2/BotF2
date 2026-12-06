@@ -289,7 +289,7 @@ namespace Supremacy.Collections
         protected internal TKey GetKeyForItem(TValue item)
         {
             string _text = "";
-                try
+            try
             {
                 if (_keyRetriever != null)
                 {
@@ -297,7 +297,7 @@ namespace Supremacy.Collections
                 }
                 else
                 {
-                    Debugger.Break();
+                    //Debugger.Break();
 
                     return default(TKey);
                     //    throw new InvalidOperationException();
@@ -388,7 +388,7 @@ namespace Supremacy.Collections
             _keyComparer = reader.Read<IEqualityComparer<TKey>>();
             try
             {
-            _keyRetriever = reader.Read<Func<TValue, TKey>>();
+                _keyRetriever = reader.Read<Func<TValue, TKey>>();
             }
             catch { }
 
@@ -405,7 +405,7 @@ namespace Supremacy.Collections
                 //_text_ObKeyCol = "Step_4199: GetKeyForItem= " + item;
                 //Console.WriteLine(_text_ObKeyCol);
                 //if (_keyRetriever != null)  // 2023-06-24
-                    AddKey(GetKeyForItem(item), item);
+                AddKey(GetKeyForItem(item), item);
             }
         }
 
@@ -444,7 +444,7 @@ namespace Supremacy.Collections
                     + ", item= " + item.ToString()
                     //+ ", item= " + item._lo
                     //+ ", item= " + item.ToString()
-                    
+
                     ;
             Console.WriteLine(_text_ObKeyCol);
             GameLog.Core.General.ErrorFormat(_text_ObKeyCol);

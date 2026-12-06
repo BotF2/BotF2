@@ -201,7 +201,7 @@ namespace Supremacy.AI
 
 
                 // ****  a) Main stuff - we don't have a target _civM > for b) some orders are changed
-                //if (_civM.Assault_TargetCiv == null)
+                //if (_civM.Assault_A_TargetCiv == null)
                 //{
 
 
@@ -255,461 +255,535 @@ namespace Supremacy.AI
                     goto All_Done_UnitAI;
                 }
 
-                if (_fleet.IsConstructor)
-                    Do_ConstructionShip(_fleet); // Constructor get the first "GetEscort"
-                                                //_checkShips_Colony = true;
-                if (_fleet.IsColonizer)
-                    DoColonyShip(_fleet);
-                //_checkShips_Scout = true;
-                if (_fleet.IsScout)
-                    DoScout(_fleet);
-                //_checkShips_Medical = true;
-                if (_fleet.IsMedical)
-                    Do_MedicalShip(_fleet);
-                //_checkShips_Spy = true;
-                if (_fleet.IsSpy)
-                    DoSpy(_fleet);
+                //_shiptype = 
 
-                //_checkShips_Diplomatic = true;
-                if (_fleet.IsDiplomatic)
-                    DoDiplomaticFleet(_fleet);
-                //_checkShips_Science = true;
-                if (_fleet.IsScience)
-                    DoScienceShip(_fleet);
+                //switch (switch_on)
+                //{
+                //    default:
+                //}
+
+
+
+                switch (_fleet.Ships[0].OrbitalDesign.ShipType)
+                {
+                    case "Colony": Do_ColonyShip(_fleet); break;
+                    case "Scout": Do_Scout(_fleet); break;
+                    case "Medical": Do_MedicalShip(_fleet); break;
+                    case "Spy": Do_SpyShip(_fleet); break;
+                    case "Diplomatic": Do_DiplomaticShip(_fleet); break;
+                    case "Science": Do_ScienceShip(_fleet); break;
+                    case "Transport":
+                        // let transport ships explore instead of doing nothing at the beginning
+                        if (_fleet.IsTransport && _civM.Assault_Location == null)
+                        {
+                            Do_Scout(_fleet); // ..using Scout-Explore for ... let transport ships explore instead of doing nothing at the beginning
+                        }
+                        else
+                        {
+                            Do_TransportShip(_fleet);
+                        }
+                        break;
+                    case "Construction":
+                        if (_fleet.Owner.Key == "BORG")
+                        {
+                            Do_ConstructionShip_BORG(_fleet);
+                            //goto EndofConstructionShip;
+                        }
+                        else
+                        {
+                            Do_ConstructionShip(_fleet);
+                        }
+
+                        break;
+                    default: // combatant
+                        Do_CombatantShips(_fleet);
+                        break;
+                }
+
+                //if (_fleet.IsConstructor)
+                //    Do_ConstructionShip(_fleet); // Constructor get the first "GetEscort"
+                //                                //_checkShips_Colony = true;
+                //if (_fleet.IsColonizer)
+                //    Do_ColonyShip(_fleet);
+                //_checkShips_Scout = true;
+                //if (_fleet.IsScout)
+                //    Do_Scout(_fleet);
+                ////_checkShips_Medical = true;
+                //if (_fleet.IsMedical)
+                //    Do_MedicalShip(_fleet);
+                //_checkShips_Spy = true;
+
 
                 //_checkShips_Transport = true;
-                if (_fleet.IsTransport)
-                    DoTransportShip(_fleet);
+                //if (_fleet.IsTransport)
+                //    Do_TransportShip(_fleet);
 
                 // let transport ships explore instead of doing nothing at the beginning
-                if (_fleet.IsTransport && _civM.Assault_Location == null)
-                {
-                    DoScout(_fleet); // ..using Scout-Explore for ... let transport ships explore instead of doing nothing at the beginning
-                }
+                //if (_fleet.IsTransport && _civM.Assault_Location == null)
+                //{
+                //    Do_Scout(_fleet); // ..using Scout-Explore for ... let transport ships explore instead of doing nothing at the beginning
+                //}
 
                 //bool _checkShips_Battle = true;
 
+                //if (_fleet.Owner.IsHuman)
+                //{
+                //    //Debugger.Break();
+                //}
+
+
+
+                //}
+                //}
+
+
+                //catch (Exception e)
+                //{
+                //    _text = "Step_9778:; #### problem at UnitAI.cs" + _newline + e.ToString();
+                //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                //    _fleet_Text += Environment.NewLine + _text;
+                //    if (_writeDirectly_Fleets) Console.WriteLine(_fleet_Text);
+                //    GameLog.Core.General.Error(e);
+                //}
+
+                //SoundPlayer soundPlayer = new SoundPlayer("Resources/SoundFX/sound001.wav");
+
+            All_Done_UnitAI:;
+            }
+        }
+
+        private static void Do_CombatantShips(Fleet _fleet)
+        {
+            bool _is_owner_human = _fleet.Owner.IsHuman;
+            Civilization _civ = _fleet.Owner;
+            CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner.CivID];
+            Sector _accumulateSector = _civM.AccumulateSector;
+
+            _fleet.AITypeUnit = UnitAIType.SystemDefense;
+            _fleet.Order = FleetOrders.DefendOrder;
+
+            string _text = /*"UnitAI-Do_0_Turn_Unit; "*/
+/*+ */"Step_3657:; " + _fleets_Summary
+;
+            if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            _fleet_Text += Environment.NewLine + _text;
+
+            if (_fleet.IsCombatant
+                && !_fleet.IsMedical
+                && !_fleet.IsDiplomatic
+                && !_fleet.IsColonizer
+                && !_fleet.IsConstructor
+                && !_fleet.IsSpy
+                && !_fleet.IsScout
+                && !_fleet.IsScience
+                )
+            {
                 if (_fleet.Owner.IsHuman)
                 {
-                    //Debugger.Break();
+                    //Debugger.Break(); // Combatant - see below
                 }
 
-                if (_fleet.IsCombatant
-                    && !_fleet.IsMedical
-                    && !_fleet.IsDiplomatic
-                    && !_fleet.IsColonizer
-                    && !_fleet.IsConstructor
-                    && !_fleet.IsSpy
-                    && !_fleet.IsScout
-                    && !_fleet.IsScience
-                    )
+
+                if (_fleet.IsTransport)
                 {
-                    //if (_fleet.Owner.IsHuman)
-                    //{
-                    //    Debugger.Break(); // Combatant - see below
-                    //}
+                    _fleet.AITypeUnit = UnitAIType.Transport;
+                }
 
-                    _fleet.AITypeUnit = UnitAIType.SystemAttack;
-                    if (_fleet.IsTransport)
+
+
+                //DoBattleShips(_fleet); // inclusive TransportShips
+                //                       //_checkShips_Transport = true;
+                //                       //Do_TransportShip(_fleet);
+                //                       //}
+                //                       //else
+                //                       //{
+                //                       //    //goto End_Ships;
+                //                       //}
+
+                if (_is_owner_human)
+                {
+                    //Debugger.Break();  // Combatant && no TargetCiv
+                }
+
+                // if Type=SystemAttack and (before) no Assault_A_TargetCiv => return to HomeSystem
+                if (_fleet.AITypeUnit == UnitAIType.SystemAttack && _civM.Assault_Location == null) // call off attack
+                {
+                    //_text = /*"UnitAI-Do_0_Turn_Unit; "*/
+                    //    /*+ */"Step_3657:; " + _fleets_Summary
+                    //    ;
+                    //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                    //_fleet_Text += Environment.NewLine + _text;
+
+                    List<Ship> shipList = _fleet.Ships.ToList();
+                    if (shipList.Count() > 0)  //&& _fleet.AITypeUnit != AITypeUnit.SystemDefense )
                     {
-                        _fleet.AITypeUnit = UnitAIType.Transport;
-                    }
 
-
-
-                    //DoBattleShips(_fleet); // inclusive TransportShips
-                    //                       //_checkShips_Transport = true;
-                    //                       //DoTransportShip(_fleet);
-                    //                       //}
-                    //                       //else
-                    //                       //{
-                    //                       //    //goto End_Ships;
-                    //                       //}
-
-                    if (_is_owner_human)
-                    {
-                        //Debugger.Break();  // Combatant && no TargetCiv
-                    }
-
-                    // if Type=SystemAttack and (before) no Assault_TargetCiv => return to HomeSystem
-                    if (_fleet.AITypeUnit == UnitAIType.SystemAttack && _civM.Assault_Location == null) // call off attack
-                    {
-                        _text = /*"UnitAI-Do_0_Turn_Unit; "*/
-                            /*+ */"Step_3657:; " + _fleets_Summary
-                            ;
-                        if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                        _fleet_Text += Environment.NewLine + _text;
-
-                        List<Ship> shipList = _fleet.Ships.ToList();
-                        if (shipList.Count() > 0)  //&& _fleet.AITypeUnit != AITypeUnit.SystemDefense )
+                        foreach (Ship ship in shipList)
                         {
-
-                            foreach (Ship ship in shipList)
+                            if (ship.ShipType >= ShipType.Scout)
                             {
-                                if (ship.ShipType >= ShipType.Scout)
+                                Fleet tempFleet = new Fleet(); // keep making a new 'tempFleet'
+                                _fleet.RemoveShip(ship);
+                                tempFleet.AddShip(ship);
+                                tempFleet.Owner = _fleet.Owner;
+                                tempFleet.AITypeUnit = UnitAIType.NoUnitAI;
+                                tempFleet.Activity = UnitActivity.NoActivity;
+                                if (_fleet.Location != _civM.AccumulateLocation)
                                 {
-                                    Fleet tempFleet = new Fleet(); // keep making a new 'tempFleet'
-                                    _fleet.RemoveShip(ship);
-                                    tempFleet.AddShip(ship);
-                                    tempFleet.Owner = _fleet.Owner;
-                                    tempFleet.AITypeUnit = UnitAIType.NoUnitAI;
-                                    tempFleet.Activity = UnitActivity.NoActivity;
-                                    if (_fleet.Location != _civM.AccumulateLocation)
-                                    {
-                                        tempFleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _accumulateSector }));
-                                    }
-                                    else
-                                    {
-                                        tempFleet.Route.Clear();
-                                    }
+                                    tempFleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _accumulateSector }));
+                                }
+                                else
+                                {
+                                    tempFleet.Route.Clear();
                                 }
                             }
                         }
-                    } // end of if Type=SystemAttack and (before) no Assault_TargetCiv => return to HomeSystem
-                      // >Check Fleets
-
-                    //else // if nothing special
-
-
-                    //else 
-                    if (_civM.Assault_Location == null
-                     // before > 4 = why just from turn 5 on ?
-                     && _fleet.Ships.Count > 0  // 2024-03-30
-                                                //&& GameContext.Current.TurnNumber > 0
-                     && !_fleet.Ships.Any(o =>
-                        o.ShipType == ShipType.Colony
-                     || o.ShipType == ShipType.Construction
-                     || o.ShipType == ShipType.Medical
-                     || o.ShipType == ShipType.Science
-                     || o.ShipType == ShipType.Scout
-                     || o.ShipType == ShipType.Diplomatic
-                     || o.ShipType == ShipType.Spy)) // do not mess with esorted _fleets or these _ship types 
-                                                     // so any combat _ship without the types above
-                    {
-                        // if not in home _location AND _fleet is busy in Reserve or Escort
-                        // than > Go to OLD: HomeSystem, NEW: AccumulateLocation
-
-                        //if (_is_owner_human) { Debugger.Break(); }
-
-                        // so combatant ships
-                        if (/*_fleet.Sector != _ourHomeSystem.Sector &&*/
-                            (_fleet.AITypeUnit != UnitAIType.Reserve && _fleet.Route.IsEmpty)) // escort left over after colonizing, construction...
-                        {
-                            _fleet.Owner = _civ;
-                            _fleet.OwnerID = _civ.CivID;
-                            _fleet.AITypeUnit = UnitAIType.Attack;
-                            _fleet.Activity = UnitActivity.NoActivity;
-                            _fleet.SetOrder(new ExploreOrder()); // 2024-03-30
-                            _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _accumulateSector }));
-
-                            foreach (var ship in _fleet.Ships)
-                            {
-                                CreateShipText(ship, out string _shipText);
-                                _text = "Step_6231:; " + _fleets_Summary + " > Explore";
-                                //if (_writeDirectly_Fleets)
-                                Console.WriteLine(_text);
-                                _fleet_Text += Environment.NewLine + _text;
-                            }
-
-                        }
-                        //GameLog.Core.AI.DebugFormat("## NOT Total War, _fleet = {0}, Ships ={1}, {2}, {3}, {4}, {5}", _fleet.Ships[0].DesignName, _fleet.Ships.Count(), _fleet.Owner, _fleet.Sector.Name, _fleet.AITypeUnit, _fleet.Activity, _fleet.Location);
-                        //if (_fleet.Ships.Count() > 1)
-                        //{
-                        //    GameLog.Core.AI.DebugFormat("## NOT Total War, first Ship = {0} {1}", _fleet.Ships[0].Name, _fleet.Ships[0].DesignName);
-                        //    GameLog.Core.AI.DebugFormat("## NOT Total War, second Ship = {0} {1}", _fleet.Ships[1].Name, _fleet.Ships[1].DesignName);
-                        //}
                     }
-                    //else 
+                } // end of if Type=SystemAttack and (before) no Assault_A_TargetCiv => return to HomeSystem
+                  // >Check Fleets
 
-                    // no AccumulateSector for Minor races > so they are not staying at home all the time
-                    if (!_fleet.Owner.IsEmpire
-                        && _accumulateAble
-                        && _accumulateSector != null
-                        && _accumulateSector.Location.ToString() != "(0, 0)")
+                //else // if nothing special
+
+
+                //else 
+                if (_civM.Assault_Location == null
+                 // before > 4 = why just from turn 5 on ?
+                 && _fleet.Ships.Count > 0  // 2024-03-30
+                                            //&& GameContext.Current.TurnNumber > 0
+                 && !_fleet.Ships.Any(o =>
+                    o.ShipType == ShipType.Colony
+                 || o.ShipType == ShipType.Construction
+                 || o.ShipType == ShipType.Medical
+                 || o.ShipType == ShipType.Science
+                 || o.ShipType == ShipType.Scout
+                 || o.ShipType == ShipType.Diplomatic
+                 || o.ShipType == ShipType.Spy)) // do not mess with esorted _fleets or these _ship types 
+                                                 // so any combat _ship without the types above
+                {
+                    // if not in home _location AND _fleet is busy in Reserve or Escort
+                    // than > Go to OLD: HomeSystem, NEW: AccumulateLocation
+
+                    //if (_is_owner_human) { Debugger.Break(); }
+
+                    // so combatant ships
+                    if (/*_fleet.Sector != _ourHomeSystem.Sector &&*/
+                        (_fleet.AITypeUnit != UnitAIType.Reserve && _fleet.Route.IsEmpty)) // escort left over after colonizing, construction...
                     {
-                        if (_fleet.AITypeUnit == UnitAIType.SystemAttack)
-                        {
-                            goto NoAccumulateForSystemAttacks;
-                        }
-
+                        _fleet.Owner = _civ;
+                        _fleet.OwnerID = _civ.CivID;
+                        _fleet.AITypeUnit = UnitAIType.Attack;
+                        _fleet.Activity = UnitActivity.NoActivity;
+                        _fleet.SetOrder(new ExploreOrder()); // 2024-03-30
                         _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _accumulateSector }));
-                        _fleet.Order = FleetOrders.TravelOrder.Create();
 
                         foreach (var ship in _fleet.Ships)
                         {
                             CreateShipText(ship, out string _shipText);
-                            _text = "Step_6230:; " + _shipText
-                                //+ " > Heading up to AccumulateSector= " + _accumulateSector.Location
-                                ;
-                            //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                            _text = "Step_6231:; " + _fleets_Summary + " > Explore";
+                            //if (_writeDirectly_Fleets)
+                            Console.WriteLine(_text);
                             _fleet_Text += Environment.NewLine + _text;
                         }
-                    NoAccumulateForSystemAttacks:;
+
                     }
-                    else
+                    //GameLog.Core.AI.DebugFormat("## NOT Total War, _fleet = {0}, Ships ={1}, {2}, {3}, {4}, {5}", _fleet.Ships[0].DesignName, _fleet.Ships.Count(), _fleet.Owner, _fleet.Sector.Name, _fleet.AITypeUnit, _fleet.Activity, _fleet.Location);
+                    //if (_fleet.Ships.Count() > 1)
+                    //{
+                    //    GameLog.Core.AI.DebugFormat("## NOT Total War, first Ship = {0} {1}", _fleet.Ships[0].Name, _fleet.Ships[0].DesignName);
+                    //    GameLog.Core.AI.DebugFormat("## NOT Total War, second Ship = {0} {1}", _fleet.Ships[1].Name, _fleet.Ships[1].DesignName);
+                    //}
+                }
+                //else 
+
+                // no AccumulateSector for Minor races > so they are not staying at home all the time
+                if (!_fleet.Owner.IsEmpire
+                    //&& _accumulateAble
+                    && _accumulateSector != null
+                    && _accumulateSector.Location.ToString() != "(0, 0)")
+                {
+                    if (_fleet.AITypeUnit == UnitAIType.SystemAttack)
                     {
-                        foreach (var ship in _fleet.Ships)
-                        {
-                            CreateShipText(ship, out string _shipText);
-                            _text = "Step_6234:; " + _shipText + " > GOING NOWHERE ... e.g. AccumulateSector " + _accumulateSector.Location + " is not set";
-                            //if (_writeDirectly_Colony) Console.WriteLine(_text);
-                            _fleet_Text += Environment.NewLine + _text;
-                        }
+                        goto NoAccumulateForSystemAttacks;
                     }
 
+                    _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _accumulateSector }));
+                    _fleet.Order = FleetOrders.TravelOrder.Create();
 
+                    foreach (var ship in _fleet.Ships)
+                    {
+                        CreateShipText(ship, out string _shipText);
+                        _text = "Step_6230:; " + _shipText
+                            //+ " > Heading up to AccumulateSector= " + _accumulateSector.Location
+                            ;
+                        //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                        _fleet_Text += Environment.NewLine + _text;
+                    }
+                NoAccumulateForSystemAttacks:;
+                }
+                else
+                {
+                    foreach (var ship in _fleet.Ships)
+                    {
+                        CreateShipText(ship, out string _shipText);
+                        _text = "Step_6234:; " + _shipText + " > GOING NOWHERE ... e.g. AccumulateSector " + _accumulateSector.Location + " is not set";
+                        //if (_writeDirectly_Colony) Console.WriteLine(_text);
+                        _fleet_Text += Environment.NewLine + _text;
+                    }
                 }
 
-            All_Done_UnitAI:;
-                //else
-                //{
-                //    if (_fleet.Ships.Where(o => o.ShipType == ShipType.Construction).Any())
-                //    {
-                //        GameLog.Core.AI.DebugFormat("Target null Constructor _fleet = {0}, Ships ={1}, {2}, {3}, {4}, {5}", _fleet.Ships[0].DesignName, _fleet.Ships.Count(), _fleet.Owner, _fleet.Sector.Name, _fleet.AITypeUnit, _fleet.Activity, _fleet.Location);
-                //        if (_fleet.Ships.Count() > 1)
-                //        {
-                //            GameLog.Core.AI.DebugFormat("Top-Target null Construct,first Ship {0} {1} route {2} Activity {3} UnitAI {4}", _fleet.Ships[0].Name, _fleet.Ships[0].DesignName, _fleet.Route.Length, _fleet.Activity, _fleet.AITypeUnit);
-                //            GameLog.Core.AI.DebugFormat("Top-Target null Construct,second Ship {0} {1} route {2} Activity {3} UnitAI {4}", _fleet.Ships[1].Name, _fleet.Ships[1].DesignName, _fleet.Route.Length, _fleet.Activity, _fleet.AITypeUnit);
-                //        }
-                //    }
-                //}
 
-                //} // no a) _civM.Assault_TargetCiv == null
-
-
-                //goto End_Ships;
-                // **** b) We have a target civilization
-                //            if (_civM.Assault_TargetCiv != null) // see Step_6260
-                //            {
-                //                Fleet _attackFleet = new Fleet();
-
-                //                StarSystem _targetSystem = homeSystem; // same as home until there is a target _civM
-                //                                                          // just report to Console + define _targetSystem
-                //                if (_civM.Assault_TargetCiv != null)
-                //                {
-                //                    _targetSystem = GameContext.Current.CivilizationManagers[_civM.Assault_TargetCiv].HomeSystem;
-
-                //                    _text = "Step_6150:; UnitAI = Fleets > "
-                //                        + homeSystem.Location
-                //                        + " " + _civM.Name
-                //                        + " has Assault_TargetCiv > " + _civM.Assault_TargetCiv.Name
-                //                        + " - HomeSystem at " + _targetSystem.Location;
-                //                    if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //                    _fleet_Text += Environment.NewLine + _text;
-                //                }
-
-                //                //_fleet.AITypeUnit = AITypeUnit.SystemAttack; //2024-06-09
-                //                Print_Ships_of_Fleet(_fleet);
-
-                //                //foreach (var _ship in _fleet.Ships)
-                //                //{
-                //                //    CreateShipText(_ship, out string _shipText);
-                //                //    _text = "Step_3279:; " + GameEngine.LocationString(_targetSystem.Location.ToString())
-                //                //        + " Ship in Fleet= "
-                //                //                    //+ _targetSystem.Name + "; Owner= " + _targetSystem.Owner
-                //                //                    //+ "; Ship= " + _ship.ObjectID + "; Owner= " + _ship.Name
-                //                //                    //+ "; Ship= " + _ship.Design + "; Owner= " + _ship.Name
-                //                //                    + _shipText
-                //                //                    ;
-                //                //    if (_writeDirectly_Colony) Console.WriteLine(_text);
-                //                //    _fleet_Text += Environment.NewLine + _text;
-                //                //}
-
-
-                //                //goto End_Ships;
-
-                //                // To remove
-                //                //if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //                //else 
-                //                if (_fleet.Ships.Any(o => o.ShipType >= ShipType.Scout || o.ShipType == ShipType.Transport))// No systemattack _fleet so make one
-                //                {
-                //                    //GameLog.Core.AI.DebugFormat("Combat Ships ={0} with target ={1}", _civM.Name, _civM.Assault_TargetCiv.Name);
-                //                    // non combat ships in a _fleet with escort
-                //                    if (_fleet.Ships.Count > 1 && _fleet.Ships.Any(o => o.ShipType < ShipType.Transport))
-                //                    {
-                //                        // Break up escorted _fleets to send combat _ship home
-                //                        if (_fleet.AITypeUnit == AITypeUnit.Colonizer)
-                //                        {
-                //                            RemoveEscortShips(_fleet, ShipType.Colony);
-                //                            continue;
-                //                        }
-                //                        if (_fleet.AITypeUnit == AITypeUnit.Constructor)
-                //                        {
-                //                            RemoveEscortShips(_fleet, ShipType.Construction);
-                //                            continue;
-                //                        }
-
-                //                        CreateShipText(_fleet.Ships[0], out string _shipText);
-                //                        // all other ships > AITypeUnit.SystemAttack
-                //                        if (_fleet.IsCombatant)
-                //                        {
-                //                            _fleet.AITypeUnit = AITypeUnit.SystemAttack;
-                //                            _text = "Step_3265:; " + _targetSystem.Location + " Set to SystemAttack > "
-                //                                    + homeSystem.Name + ", Owner= " + homeSystem.Owner
-                //                                    + _shipText
-                //                                    //+ " > ordered one more facility for > Industry"
-                //                                    ;
-                //                            if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //                            _fleet_Text += Environment.NewLine + _text;
-                //                        }
-
-                //                    }
-                //                    else
-                //                    {
-                //                        CreateShipText(_fleet.Ships[0], out string _shipText);
-                //                        // all other ships > AITypeUnit.SystemAttack
-                //                        if (_fleet.IsCombatant)
-                //                        {
-                //                            _fleet.AITypeUnit = AITypeUnit.SystemAttack;
-                //                            _text = "Step_3266:; " + _targetSystem.Location + " Set to SystemAttack > "
-                //                                    + homeSystem.Name + ", Owner= " + homeSystem.Owner
-                //                                    + _shipText
-                //                                    //+ " > ordered one more facility for > Industry"
-                //                                    ;
-                //                            if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //                            _fleet_Text += Environment.NewLine + _text;
-                //                        }
-                //                    }
-                //                }
-
-
-                //                if (_fleet.Location != homeSystem.Location && !_fleet.Route.Waypoints.Contains(homeSystem.Location))
-                //                {
-                //                    if (_fleet.IsScout)
-                //                    {
-                //                        // send scouts home
-                //                        _fleet.Route.Clear(); // stop exloring
-                //                        _fleet.SetOrder(new AvoidOrder());
-                //                        BuildAndSendFleet(_fleet, _civM, UnitActivity.Mission, AITypeUnit.Reserve, homeSystem.Sector);
-                //                        continue;
-                //                        // GameLog.Core.AI.DebugFormat("Ordering Scout & FastAttack {0} to explore from {1}", _fleet.ClassName, _fleet.Location);
-                //                    }
-                //                    else if (_fleet.Ships.Count() > 1)
-                //                    {
-                //                        int numberofships = _fleet.Ships.Count();
-                //                        //Fleet anotherFleet = new Fleet();
-                //                        _text = "Step_8789:; " + _fleets_Summary + " > Fleet is to separate into single ships > check the _fleet for crashes here "
-                //                                //+ _fleets_Summary
-                //                                ;
-                //                        if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //                        _fleet_Text += Environment.NewLine + _text;
-
-                //                        //try
-                //                        //{
-                //                        foreach (Ship currentship in _fleet.Ships)
-                //                        {
-                //                            //Ship currentship = _fleet.Ships[i];
-                //                            //Fleet anotherFleet = new Fleet();
-                //                            if (currentship != null && currentship.IsCombatant)
-                //                            {
-                //                                Fleet anotherFleet = new Fleet();
-                //                                _fleet.RemoveShip(currentship);
-                //                                anotherFleet.AddShip(currentship);
-                //                                BuildAndSendFleet(anotherFleet, _civM, UnitActivity.Mission, AITypeUnit.Reserve, homeSystem.Sector);
-                //                            }
-                //                        }
-                //                        //}
-                //                        //catch 
-                //                        //{
-                //                        //    _text = "Step_8789:; " + _fleets_Summary + " > Fleet is to separate into single ships > check the _fleet for crashes here "
-                //                        //            //+ _fleets_Summary
-                //                        //            ;
-                //                        //    if (_writeDirectly_Colony) Console.WriteLine(_text);
-                //                        //}
-                //                        //foreach (Ship _ship in _fleet.Ships) // is Colonizer still in _fleet or if not > Crash
-                //                        //{
-                //                        //    if (_ship.ShipType != ShipType.Colony || _ship.ShipType != ShipType.Construction || _ship.ShipType != ShipType.Medical)
-                //                        //    {
-                //                        //        _fleet.RemoveShip(_ship);
-                //                        //    }
-
-                //                        //    anotherFleet.AddShip(_ship);
-                //                        //    BuildAndSendFleet(anotherFleet, _civM, UnitActivity.Mission, AITypeUnit.Reserve, _ourHomeSystem.Sector);
-                //                        //    continue;
-                //                        //}
-                //                    }
-                //                }
-                //                else if (_fleet.Sector == homeSystem.Sector)
-                //                {
-                //                    List<Ship> listOfShips = _fleet.Ships.ToList();
-                //                    if (listOfShips.Count() > 0)
-                //                    {
-                //                        foreach (Ship _ship in listOfShips)
-                //                        {
-                //                            if (_ship.ShipType >= ShipType.Scout || _ship.ShipType == ShipType.Transport)
-                //                            {
-                //                                if (homeSystem.Sector.GetOwnedFleets(_civM).FirstOrDefault(o => o.AITypeUnit == AITypeUnit.SystemAttack) == null)
-                //                                //&& o.AITypeUnit == AITypeUnit.SystemAttack) == null)
-                //                                {
-                //                                    _fleet.AITypeUnit = AITypeUnit.SystemAttack;
-                //                                    _attackFleet = _fleet;
-                //                                }
-                //                                else
-                //                                {
-                //                                    _fleet.RemoveShip(_ship);
-                //                                    _attackFleet.AddShip(_ship);
-                //                                    //GameLog.Core.AI.DebugFormat("The {0} Attack Fleet adding _ship ={1} attack _fleet count ={2}"
-                //                                    //       , _civM.Name, _ship.Name, _attackFleet.Ships.Count());
-                //                                    //foreach (Ship nextShip in _attackFleet.Ships)
-                //                                    //{
-                //                                    //    GameLog.Core.AI.DebugFormat("Added The _ship ={0} {1}"
-                //                                    //        , nextShip.Name, nextShip.OrbitalDesign.ToString());
-                //                                    //}
-                //                                    //GameLog.Client.AI.DebugFormat("All _civM {0} _ship count{1}", _civM.Key, _all_Fleets_of_Civ.ToList().Count());
-                //                                    //foreach (var anotherFleet in _all_Fleets_of_Civ)
-                //                                    //{
-                //                                    //    foreach (Ship anotherShip in anotherFleet.Ships)
-                //                                    //    {
-                //                                    //        GameLog.Core.AI.DebugFormat("All _civM {0} _ship ={1} {2}"
-                //                                    //            , _civM.Name, anotherShip.Name, anotherShip.OrbitalDesign.ToString());
-                //                                    //    }
-                //                                    //}
-                //                                }
-                //                                _attackFleet.Location = homeSystem.Location;
-                //                                _attackFleet.AITypeUnit = AITypeUnit.SystemAttack;
-                //                                _attackFleet.Activity = UnitActivity.Hold;
-                //                                _attackFleet.Owner = _civM;
-                //                                _attackFleet.OwnerID = _civM.CivID;
-                //                                _attackFleet.SetOrder(new EngageOrder());
-                //                                continue;
-                //                                //GameLog.Core.AI.DebugFormat("## Attackfleet Ship Count={0}, {1}, {2}, {3}, {4},"
-                //                                //    , _attackFleet.Ships.Count, _attackFleet.Name, _attackFleet.Owner, _attackFleet.AITypeUnit.ToString(), _attackFleet.Location);
-                //                            }
-                //                        }
-                //                    }
-                //                }
-
-
-
-                //            }
-
-
-                //            // **** The non-combat ships, targetciv null or not null
-                //            if (_fleet.Ships.Count() > 0)
-                //            {
-                //                //_text = "Step_6240:; " + _fleets_Summary + " > #### _fleet.IsColonizer ";
-                //                if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //                //if (_fleet.IsColonizer)// || _fleet.AITypeUnit == AITypeUnit.Colonizer)
-                //                //{
-                //                //    _text = "Step_6301:; " + _fleets_Summary + " > _fleet.IsColonizer ";
-                //                //    if (_writeDirectly_Colony) Console.WriteLine(_text);
-                //                //    _fleet_Text += Environment.NewLine + _text;
-
-                //            }
-                //        End_Ships:;
-                //        } // End of foreach _ship = continues with the next
-
-                //        //}
-                //        // ** end of UnitAI _ship by _ship loop for _civM
-                //        if (_writeDirectly_Fleets) Console.WriteLine(_newline + "Fleet_Text: " + _fleet_Text);
-
-                //        if (_checkFleetOrders == true && _checkOnlyPlayersUnits)
-                //            _text += ""; // dummy
-
-                //        //End_Ships:;
-                //    }
-                //}
             }
+
+            //All_Done_UnitAI:;
+            //else
+            //{
+            //    if (_fleet.Ships.Where(o => o.ShipType == ShipType.Construction).Any())
+            //    {
+            //        GameLog.Core.AI.DebugFormat("Target null Constructor _fleet = {0}, Ships ={1}, {2}, {3}, {4}, {5}", _fleet.Ships[0].DesignName, _fleet.Ships.Count(), _fleet.Owner, _fleet.Sector.Name, _fleet.AITypeUnit, _fleet.Activity, _fleet.Location);
+            //        if (_fleet.Ships.Count() > 1)
+            //        {
+            //            GameLog.Core.AI.DebugFormat("Top-Target null Construct,first Ship {0} {1} route {2} Activity {3} UnitAI {4}", _fleet.Ships[0].Name, _fleet.Ships[0].DesignName, _fleet.Route.Length, _fleet.Activity, _fleet.AITypeUnit);
+            //            GameLog.Core.AI.DebugFormat("Top-Target null Construct,second Ship {0} {1} route {2} Activity {3} UnitAI {4}", _fleet.Ships[1].Name, _fleet.Ships[1].DesignName, _fleet.Route.Length, _fleet.Activity, _fleet.AITypeUnit);
+            //        }
+            //    }
+            //}
+
+            //} // no a) _civM.Assault_A_TargetCiv == null
+
+
+            //goto End_Ships;
+            // **** b) We have a target civilization
+            //            if (_civM.Assault_A_TargetCiv != null) // see Step_6260
+            //            {
+            //                Fleet _attackFleet = new Fleet();
+
+            //                StarSystem _targetSystem = homeSystem; // same as home until there is a target _civM
+            //                                                          // just report to Console + define _targetSystem
+            //                if (_civM.Assault_A_TargetCiv != null)
+            //                {
+            //                    _targetSystem = GameContext.Current.CivilizationManagers[_civM.Assault_A_TargetCiv].HomeSystem;
+
+            //                    _text = "Step_6150:; UnitAI = Fleets > "
+            //                        + homeSystem.Location
+            //                        + " " + _civM.Name
+            //                        + " has Assault_A_TargetCiv > " + _civM.Assault_A_TargetCiv.Name
+            //                        + " - HomeSystem at " + _targetSystem.Location;
+            //                    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //                    _fleet_Text += Environment.NewLine + _text;
+            //                }
+
+            //                //_fleet.AITypeUnit = AITypeUnit.SystemAttack; //2024-06-09
+            //                Print_Ships_of_Fleet(_fleet);
+
+            //                //foreach (var _ship in _fleet.Ships)
+            //                //{
+            //                //    CreateShipText(_ship, out string _shipText);
+            //                //    _text = "Step_3279:; " + GameEngine.LocationString(_targetSystem.Location.ToString())
+            //                //        + " Ship in Fleet= "
+            //                //                    //+ _targetSystem.Name + "; Owner= " + _targetSystem.Owner
+            //                //                    //+ "; Ship= " + _ship.ObjectID + "; Owner= " + _ship.Name
+            //                //                    //+ "; Ship= " + _ship.Design + "; Owner= " + _ship.Name
+            //                //                    + _shipText
+            //                //                    ;
+            //                //    if (_writeDirectly_Colony) Console.WriteLine(_text);
+            //                //    _fleet_Text += Environment.NewLine + _text;
+            //                //}
+
+
+            //                //goto End_Ships;
+
+            //                // To remove
+            //                //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //                //else 
+            //                if (_fleet.Ships.Any(o => o.ShipType >= ShipType.Scout || o.ShipType == ShipType.Transport))// No systemattack _fleet so make one
+            //                {
+            //                    //GameLog.Core.AI.DebugFormat("Combat Ships ={0} with target ={1}", _civM.Name, _civM.Assault_A_TargetCiv.Name);
+            //                    // non combat ships in a _fleet with escort
+            //                    if (_fleet.Ships.Count > 1 && _fleet.Ships.Any(o => o.ShipType < ShipType.Transport))
+            //                    {
+            //                        // Break up escorted _fleets to send combat _ship home
+            //                        if (_fleet.AITypeUnit == AITypeUnit.Colonizer)
+            //                        {
+            //                            RemoveEscortShips(_fleet, ShipType.Colony);
+            //                            continue;
+            //                        }
+            //                        if (_fleet.AITypeUnit == AITypeUnit.Constructor)
+            //                        {
+            //                            RemoveEscortShips(_fleet, ShipType.Construction);
+            //                            continue;
+            //                        }
+
+            //                        CreateShipText(_fleet.Ships[0], out string _shipText);
+            //                        // all other ships > AITypeUnit.SystemAttack
+            //                        if (_fleet.IsCombatant)
+            //                        {
+            //                            _fleet.AITypeUnit = AITypeUnit.SystemAttack;
+            //                            _text = "Step_3265:; " + _targetSystem.Location + " Set to SystemAttack > "
+            //                                    + homeSystem.Name + ", Owner= " + homeSystem.Owner
+            //                                    + _shipText
+            //                                    //+ " > ordered one more facility for > Industry"
+            //                                    ;
+            //                            if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //                            _fleet_Text += Environment.NewLine + _text;
+            //                        }
+
+            //                    }
+            //                    else
+            //                    {
+            //                        CreateShipText(_fleet.Ships[0], out string _shipText);
+            //                        // all other ships > AITypeUnit.SystemAttack
+            //                        if (_fleet.IsCombatant)
+            //                        {
+            //                            _fleet.AITypeUnit = AITypeUnit.SystemAttack;
+            //                            _text = "Step_3266:; " + _targetSystem.Location + " Set to SystemAttack > "
+            //                                    + homeSystem.Name + ", Owner= " + homeSystem.Owner
+            //                                    + _shipText
+            //                                    //+ " > ordered one more facility for > Industry"
+            //                                    ;
+            //                            if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //                            _fleet_Text += Environment.NewLine + _text;
+            //                        }
+            //                    }
+            //                }
+
+
+            //                if (_fleet.Location != homeSystem.Location && !_fleet.Route.Waypoints.Contains(homeSystem.Location))
+            //                {
+            //                    if (_fleet.IsScout)
+            //                    {
+            //                        // send scouts home
+            //                        _fleet.Route.Clear(); // stop exloring
+            //                        _fleet.SetOrder(new AvoidOrder());
+            //                        BuildAndSendFleet(_fleet, _civM, UnitActivity.Mission, AITypeUnit.Reserve, homeSystem.Sector);
+            //                        continue;
+            //                        // GameLog.Core.AI.DebugFormat("Ordering Scout & FastAttack {0} to explore from {1}", _fleet.ClassName, _fleet.Location);
+            //                    }
+            //                    else if (_fleet.Ships.Count() > 1)
+            //                    {
+            //                        int numberofships = _fleet.Ships.Count();
+            //                        //Fleet anotherFleet = new Fleet();
+            //                        _text = "Step_8789:; " + _fleets_Summary + " > Fleet is to separate into single ships > check the _fleet for crashes here "
+            //                                //+ _fleets_Summary
+            //                                ;
+            //                        if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //                        _fleet_Text += Environment.NewLine + _text;
+
+            //                        //try
+            //                        //{
+            //                        foreach (Ship currentship in _fleet.Ships)
+            //                        {
+            //                            //Ship currentship = _fleet.Ships[i];
+            //                            //Fleet anotherFleet = new Fleet();
+            //                            if (currentship != null && currentship.IsCombatant)
+            //                            {
+            //                                Fleet anotherFleet = new Fleet();
+            //                                _fleet.RemoveShip(currentship);
+            //                                anotherFleet.AddShip(currentship);
+            //                                BuildAndSendFleet(anotherFleet, _civM, UnitActivity.Mission, AITypeUnit.Reserve, homeSystem.Sector);
+            //                            }
+            //                        }
+            //                        //}
+            //                        //catch 
+            //                        //{
+            //                        //    _text = "Step_8789:; " + _fleets_Summary + " > Fleet is to separate into single ships > check the _fleet for crashes here "
+            //                        //            //+ _fleets_Summary
+            //                        //            ;
+            //                        //    if (_writeDirectly_Colony) Console.WriteLine(_text);
+            //                        //}
+            //                        //foreach (Ship _ship in _fleet.Ships) // is Colonizer still in _fleet or if not > Crash
+            //                        //{
+            //                        //    if (_ship.ShipType != ShipType.Colony || _ship.ShipType != ShipType.Construction || _ship.ShipType != ShipType.Medical)
+            //                        //    {
+            //                        //        _fleet.RemoveShip(_ship);
+            //                        //    }
+
+            //                        //    anotherFleet.AddShip(_ship);
+            //                        //    BuildAndSendFleet(anotherFleet, _civM, UnitActivity.Mission, AITypeUnit.Reserve, _ourHomeSystem.Sector);
+            //                        //    continue;
+            //                        //}
+            //                    }
+            //                }
+            //                else if (_fleet.Sector == homeSystem.Sector)
+            //                {
+            //                    List<Ship> listOfShips = _fleet.Ships.ToList();
+            //                    if (listOfShips.Count() > 0)
+            //                    {
+            //                        foreach (Ship _ship in listOfShips)
+            //                        {
+            //                            if (_ship.ShipType >= ShipType.Scout || _ship.ShipType == ShipType.Transport)
+            //                            {
+            //                                if (homeSystem.Sector.GetOwnedFleets(_civM).FirstOrDefault(o => o.AITypeUnit == AITypeUnit.SystemAttack) == null)
+            //                                //&& o.AITypeUnit == AITypeUnit.SystemAttack) == null)
+            //                                {
+            //                                    _fleet.AITypeUnit = AITypeUnit.SystemAttack;
+            //                                    _attackFleet = _fleet;
+            //                                }
+            //                                else
+            //                                {
+            //                                    _fleet.RemoveShip(_ship);
+            //                                    _attackFleet.AddShip(_ship);
+            //                                    //GameLog.Core.AI.DebugFormat("The {0} Attack Fleet adding _ship ={1} attack _fleet count ={2}"
+            //                                    //       , _civM.Name, _ship.Name, _attackFleet.Ships.Count());
+            //                                    //foreach (Ship nextShip in _attackFleet.Ships)
+            //                                    //{
+            //                                    //    GameLog.Core.AI.DebugFormat("Added The _ship ={0} {1}"
+            //                                    //        , nextShip.Name, nextShip.OrbitalDesign.ToString());
+            //                                    //}
+            //                                    //GameLog.Client.AI.DebugFormat("All _civM {0} _ship count{1}", _civM.Key, _all_Fleets_of_Civ.ToList().Count());
+            //                                    //foreach (var anotherFleet in _all_Fleets_of_Civ)
+            //                                    //{
+            //                                    //    foreach (Ship anotherShip in anotherFleet.Ships)
+            //                                    //    {
+            //                                    //        GameLog.Core.AI.DebugFormat("All _civM {0} _ship ={1} {2}"
+            //                                    //            , _civM.Name, anotherShip.Name, anotherShip.OrbitalDesign.ToString());
+            //                                    //    }
+            //                                    //}
+            //                                }
+            //                                _attackFleet.Location = homeSystem.Location;
+            //                                _attackFleet.AITypeUnit = AITypeUnit.SystemAttack;
+            //                                _attackFleet.Activity = UnitActivity.Hold;
+            //                                _attackFleet.Owner = _civM;
+            //                                _attackFleet.OwnerID = _civM.CivID;
+            //                                _attackFleet.SetOrder(new EngageOrder());
+            //                                continue;
+            //                                //GameLog.Core.AI.DebugFormat("## Attackfleet Ship Count={0}, {1}, {2}, {3}, {4},"
+            //                                //    , _attackFleet.Ships.Count, _attackFleet.Name, _attackFleet.Owner, _attackFleet.AITypeUnit.ToString(), _attackFleet.Location);
+            //                            }
+            //                        }
+            //                    }
+            //                }
+
+
+
+            //            }
+
+
+            //            // **** The non-combat ships, targetciv null or not null
+            //            if (_fleet.Ships.Count() > 0)
+            //            {
+            //                //_text = "Step_6240:; " + _fleets_Summary + " > #### _fleet.IsColonizer ";
+            //                if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //                //if (_fleet.IsColonizer)// || _fleet.AITypeUnit == AITypeUnit.Colonizer)
+            //                //{
+            //                //    _text = "Step_6301:; " + _fleets_Summary + " > _fleet.IsColonizer ";
+            //                //    if (_writeDirectly_Colony) Console.WriteLine(_text);
+            //                //    _fleet_Text += Environment.NewLine + _text;
+
+            //            }
+            //        End_Ships:;
+            //        } // End of foreach _ship = continues with the next
+
+            //        //}
+            //        // ** end of UnitAI _ship by _ship loop for _civM
+            //        if (_writeDirectly_Fleets) Console.WriteLine(_newline + "Fleet_Text: " + _fleet_Text);
+
+            //        if (_checkFleetOrders == true && _checkOnlyPlayersUnits)
+            //            _text += ""; // dummy
+
+            //        //End_Ships:;
+            //    }
+            //}
+
 
             //if (_civ.IsHuman)
             //{
@@ -717,22 +791,6 @@ namespace Supremacy.AI
             //}
 
             Do_8_SystemAssault(_civM, _civ);
-
-
-            //}
-            //}
-
-
-            //catch (Exception e)
-            //{
-            //    _text = "Step_9778:; #### problem at UnitAI.cs" + _newline + e.ToString();
-            //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
-            //    _fleet_Text += Environment.NewLine + _text;
-            //    if (_writeDirectly_Fleets) Console.WriteLine(_fleet_Text);
-            //    GameLog.Core.General.Error(e);
-            //}
-
-            //SoundPlayer soundPlayer = new SoundPlayer("Resources/SoundFX/sound001.wav");
         }
 
         private static void Report_is_playerCiv_AI_controlled(CivilizationManager _civM, bool _is_playerCiv_AI_controlled)
@@ -791,8 +849,9 @@ namespace Supremacy.AI
             if (_civM.Assault_Accumulate_Location_1 != null && _civM.Assault_Accumulate_Location_1.ToString() != "(0, 0)")
             {
 
-                _civM.Assault_Attack_Value = 0; // _civM.Assault_Attack_Value * -1; // it's a += so this sets to zero
-                                                //_civM.Assault_Attack_Value = 0; // no, it's always a +=
+                _civM.Assault_Attack_Value_at_Accumulate = 0; // Do_8_SystemAssault
+                // _civM.Assault_Attack_Value_at_Accumulate * -1; // it's a += so this sets to zero
+                //_civM.Assault_Attack_Value_at_Accumulate = 0; // no, it's always a +=
 
                 int _attackValue_at_Accumulate = 0;
 
@@ -805,7 +864,7 @@ namespace Supremacy.AI
 
                 StarSystem _targetSystem = new StarSystem();
 
-                List<Colony> _colonyTargets = GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_TargetCiv).ToList();
+                List<Colony> _colonyTargets = GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_A_TargetCiv).ToList();
 
                 string _possTargets = "";
                 foreach (var item in _colonyTargets)
@@ -845,10 +904,10 @@ namespace Supremacy.AI
                 }
 
 
-                if (_civM.Assault_Location != null && GameContext.Current.Civilizations[_civM.Assault_TargetCiv.CivID] != null)
+                if (_civM.Assault_Location != null && GameContext.Current.Civilizations[_civM.Assault_A_TargetCiv.CivID] != null)
                 {
-                    _targetLocation = GameContext.Current.CivilizationManagers[_civM.Assault_TargetCiv.CivID].HomeSystem.Location;
-                    _targetSystem = GameContext.Current.CivilizationManagers[_civM.Assault_TargetCiv.CivID].HomeSystem;
+                    _targetLocation = GameContext.Current.CivilizationManagers[_civM.Assault_A_TargetCiv.CivID].HomeSystem.Location;
+                    _targetSystem = GameContext.Current.CivilizationManagers[_civM.Assault_A_TargetCiv.CivID].HomeSystem;
                 }
                 //else
 
@@ -868,12 +927,12 @@ namespace Supremacy.AI
 
                     if (_fleet.IsCombatant) // && _fleetAtLocation.Ships.Any(o => o.ShipType == ShipType.Transport))
                     {
-                        _civM.Assault_Attack_Value += _fleet.Fire_power_fleet(); // 
+                        _civM.Assault_Attack_Value_at_Accumulate += _fleet.Fire_power_fleet(); // 
                     }
 
                     if (_fleet.IsTransport)
                     {
-                        _civM.Assault_Attack_Value += (int)_fleet.Ships[0].ShipDesign.WorkCapacity;
+                        _civM.Assault_Attack_Value_at_Accumulate += (int)_fleet.Ships[0].ShipDesign.WorkCapacity;
                     }
                 }
 
@@ -890,11 +949,11 @@ namespace Supremacy.AI
                     }
                 }
 
-                if (_civM.Assault_TargetCiv != null)
+                if (_civM.Assault_A_TargetCiv != null)
                 {
 
 
-                    //MapLocation _targetLocation = GameContext.Current.CivilizationManagers[_civM.Assault_TargetCiv.CivID].HomeSystem.Location;
+                    //MapLocation _targetLocation = GameContext.Current.CivilizationManagers[_civM.Assault_A_TargetCiv.CivID].HomeSystem.Location;
 
                     if (_civ.IsHuman)
                     {
@@ -936,14 +995,14 @@ namespace Supremacy.AI
                             + ", Owner= " + _targetSystem.Owner
                             //+ " > ordered one more facility for > Industry"
                             + " > Defense= " + _defenseSectorIntValue
-                            + " vs _FirePower_Total= " + _civM.Assault_Attack_Value
+                            + " vs _FirePower_Total= " + _civM.Assault_Attack_Value_at_Accumulate
                             + " vs _attackValue_at_Accumulate= " + _attackValue_at_Accumulate
 
                             ;
                     if (_writeDirectly_Fleets) Console.WriteLine(_text);
                     _fleet_Text += Environment.NewLine + _text;
 
-                    if (_attackValue_at_Accumulate > 0 && _attackValue_at_Accumulate + _civM.Assault_Attack_Value > _defenseSectorIntValue)
+                    if (_attackValue_at_Accumulate > 0 && _attackValue_at_Accumulate + _civM.Assault_Attack_Value_at_Accumulate > _defenseSectorIntValue)
                     {
                         foreach (var _fleet2 in _fleetsAtAccumulate)
                         {
@@ -959,7 +1018,7 @@ namespace Supremacy.AI
                         }
                     }
 
-                    if (_civM.Assault_Attack_Value > 0 && _civM.Assault_Attack_Value > _defenseSectorIntValue)
+                    if (_civM.Assault_Attack_Value_at_Accumulate > 0 && _civM.Assault_Attack_Value_at_Accumulate > _defenseSectorIntValue)
                     {
                         foreach (var _fleet2 in _fleetsAtLocation)
                         {
@@ -1000,7 +1059,7 @@ namespace Supremacy.AI
 
             CivilizationManager _civM = GameContext.Current.CivilizationManagers[_civ];
 
-            _civM.Assault_Attack_Value = 0;
+            _civM.Assault_Attack_Value_at_Accumulate = 0;
 
             if (_civ.IsHuman)
             {
@@ -1013,7 +1072,7 @@ namespace Supremacy.AI
             {
                 if (_fleet.IsCombatant) // && _fleetAtLocation.Ships.Any(o => o.ShipType == ShipType.Transport))
                 {
-                    _civM.Assault_Attack_Value += _fleet.Fire_power_fleet(); // 
+                    _civM.Assault_Attack_Value_at_Accumulate += _fleet.Fire_power_fleet(); // 
                     foreach (var item in _fleet.Ships)
                     {
                         _attackFleet.AddShip(item);
@@ -1022,7 +1081,7 @@ namespace Supremacy.AI
 
                 if (_fleet.IsTransport)
                 {
-                    _civM.Assault_Attack_Value += (int)_fleet.Ships[0].ShipDesign.WorkCapacity;
+                    _civM.Assault_Attack_Value_at_Accumulate += (int)_fleet.Ships[0].ShipDesign.WorkCapacity;
                     foreach (var item in _fleet.Ships)
                     {
                         _attackFleet.AddShip(item);
@@ -1051,11 +1110,11 @@ namespace Supremacy.AI
                 }
             }
 
-            if (_civM.Assault_Attack_Value > _defenseSector * 1.1) // 10% more attack power than defense
+            if (_civM.Assault_Attack_Value_at_Accumulate > _defenseSector * 1.1) // 10% more attack power than defense
             {
                 _text = "Step_3234:; "
                     + GameEngine.LocationString(_targetLocation.ToString())
-                     + " > AttackPower= " + _civM.Assault_Attack_Value
+                     + " > AttackPower= " + _civM.Assault_Attack_Value_at_Accumulate
                     + " vs " + _defenseSector + " DefenseSector "
                     ;
                 if (_writeDirectly_Fleets) Console.WriteLine(_text);
@@ -1081,7 +1140,7 @@ namespace Supremacy.AI
                 }
                 //GameLog.Core.AI.DebugFormat("## Do Invasion at Target system, _civM ={0}, targetCivilization ={1}", _
 
-                //GameLog.Core.AI.DebugFormat("## Do Invasion at Target system, _civM ={0}, targetCivilization ={1}", _civM.Name, _civM.Assault_TargetCiv.Name);
+                //GameLog.Core.AI.DebugFormat("## Do Invasion at Target system, _civM ={0}, targetCivilization ={1}", _civM.Name, _civM.Assault_A_TargetCiv.Name);
                 // send home and re-set AITypeUnit / can we already set ships to reserve here for return to home?
             }
         }
@@ -1225,10 +1284,10 @@ namespace Supremacy.AI
                 }
 
                 if (_fleet.IsScout)
-                    DoScout(_fleet);
+                    Do_Scout(_fleet);
 
                 if (_fleet.IsColonizer)
-                    DoColonyShip(_fleet);
+                    Do_ColonyShip(_fleet);
                 //}
             }
             else
@@ -1334,8 +1393,8 @@ namespace Supremacy.AI
                             _fleet_Text += Environment.NewLine + _text;
                         }
                     }
-                    //DoScout(_fleet);
-                    //DoColonyShip(_fleet);
+                    //Do_Scout(_fleet);
+                    //Do_ColonyShip(_fleet);
                 }
             }
         No_Accumulate:;
@@ -1388,16 +1447,16 @@ namespace Supremacy.AI
             }
 
             //_checkShips_Transport = true;
-            //DoTransportShip(_fleet); // once again at the end
+            //Do_TransportShip(_fleet); // once again at the end
 
-            if (_civM.Assault_TargetCiv == null)
+            if (_civM.Assault_A_TargetCiv == null)
             {
-                // do not Accumulate if one of these is part of a _fleet && Assault_TargetCiv == null
+                // do not Accumulate if one of these is part of a _fleet && Assault_A_TargetCiv == null
                 if (_fleet.IsScout) goto No_Accumulate;
                 if (_fleet.IsScience) goto No_Accumulate;
 
                 Do_2_Accumulate(_fleet); // Accumulate regulary
-                                         //DoTransportShip();
+                                         //Do_TransportShip();
 
             No_Accumulate:;
             }
@@ -1405,11 +1464,11 @@ namespace Supremacy.AI
             //No_Accumulate:;
 
 
-            //if (_civM.Assault_TargetCiv != null) // see Step_6260
+            //if (_civM.Assault_A_TargetCiv != null) // see Step_6260
             //{
             //    Sector _targetSector = _civM.HomeSystem.Sector;
             //    _targetSector = GetBestSystemFor_AccumulateFor_SystemAttack(
-            //        GameContext.Current.CivilizationManagers[_civM.Assault_TargetCiv.CivID].HomeSystem.Sector
+            //        GameContext.Current.CivilizationManagers[_civM.Assault_A_TargetCiv.CivID].HomeSystem.Sector
             //        , _civM.HomeSystem.Sector
             //        , out Sector _sectorToAccumulate);
             //    _civM.Assault_Accumulate_Sector_1 = _targetSector;
@@ -1422,9 +1481,9 @@ namespace Supremacy.AI
 
 
             // there is a Assault_Accumulate_Sector_1 + Target_Civ
-            if (_civM.Assault_TargetCiv != null && _civM.Assault_Accumulate_Sector_1 != _civM.HomeSystem.Sector) // see Step_6260
+            if (_civM.Assault_A_TargetCiv != null && _civM.Assault_Accumulate_Sector_1 != _civM.HomeSystem.Sector) // see Step_6260
             {
-                StarSystem _targetSystem = GameContext.Current.CivilizationManagers[_civM.Assault_TargetCiv.CivID].HomeSystem;  // same as home until there is a target _civM
+                StarSystem _targetSystem = GameContext.Current.CivilizationManagers[_civM.Assault_A_TargetCiv.CivID].HomeSystem;  // same as home until there is a target _civM
 
                 if (_targetSystem == null)
                 {
@@ -1452,7 +1511,7 @@ namespace Supremacy.AI
                     + CreateUpdateFleetText(_fleet, out _fleetText)
                     //+ " " + _civ.Name
                     //+ " at " + _ourHomeSystem.Location
-                    /*+ " has "*/ + " > TARGET-Civilization > " + _civM.Assault_TargetCiv.Name
+                    /*+ " has "*/ + " > TARGET-Civilization > " + _civM.Assault_A_TargetCiv.Name
                     + " - HomeSystem at " + _loc_otherHomeSystem
                     ;
                 if (_writeDirectly_Fleets) Console.WriteLine(_text);
@@ -1471,7 +1530,7 @@ namespace Supremacy.AI
                 //    _text = "Step_6153:; UnitAI = Fleets > "
                 //            //+ _ourHomeSystem.Location
                 //            + " " + _civM.Name
-                //            + " has * no * Assault_TargetCiv > " + _civM.Assault_TargetCiv.Name
+                //            + " has * no * Assault_A_TargetCiv > " + _civM.Assault_A_TargetCiv.Name
                 //            //+ " - HomeSystem at " + _targetSystem.Location
                 //            ;
 
@@ -1521,7 +1580,7 @@ namespace Supremacy.AI
                 // Invasion ??
 
                 //if ((_fleet.Location == _targetSystem.Location // _fleet is at target
-                //|| GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_TargetCiv).Any(o => o.Location == _fleet.Location))
+                //|| GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_A_TargetCiv).Any(o => o.Location == _fleet.Location))
                 //&& _fleet.Ships.Any(o => o.ShipType == ShipType.Transport)
                 //&& _fleet.Ships.Any(o => o.IsCombatant)
                 //)
@@ -1537,18 +1596,18 @@ namespace Supremacy.AI
                 //List<Fleet> _fleetsAtLocation = new List<Fleet>(GameContext.Current.Universe.Find<Fleet>(UniverseObjectType.Fleet))
                 //        .Where(f => f.Location == _civM.AccumulateLocation && f.OwnerID == _civ.CivID).ToList();
 
-                //_civM.Assault_Attack_Value = 0;
+                //_civM.Assault_Attack_Value_at_Accumulate = 0;
 
                 //foreach (var _fleet in _fleetsAtLocation)
                 //{
                 //    if (_fleet.IsCombatant) // && _fleetAtLocation.Ships.Any(o => o.ShipType == ShipType.Transport))
                 //    {
-                //        _civM.Assault_Attack_Value += _fleet.Fire_power_fleet()wer(); // 
+                //        _civM.Assault_Attack_Value_at_Accumulate += _fleet.Fire_power_fleet()wer(); // 
                 //    }
 
                 //    if (_fleet.IsTransport)
                 //    {
-                //        _civM.Assault_Attack_Value += (int)_fleet.Ships[0].ShipDesign.WorkCapacity;
+                //        _civM.Assault_Attack_Value_at_Accumulate += (int)_fleet.Ships[0].ShipDesign.WorkCapacity;
                 //    }
                 //}
 
@@ -1577,11 +1636,11 @@ namespace Supremacy.AI
                 //}
 
 
-                //if (_civM.Assault_Attack_Value > _defenseSectorIntValue * 1.1) // 10% more attack power than defense
+                //if (_civM.Assault_Attack_Value_at_Accumulate > _defenseSectorIntValue * 1.1) // 10% more attack power than defense
                 //{
                 //    _text = "Step_3234:; "
                 //        + _otherSystemText
-                //         + " > AttackPower= " + _civM.Assault_Attack_Value
+                //         + " > AttackPower= " + _civM.Assault_Attack_Value_at_Accumulate
                 //        + " vs " + _defenseSectorIntValue + " DefenseSector "
                 //        ;
                 //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
@@ -1606,7 +1665,7 @@ namespace Supremacy.AI
                 //    }
                 //    //GameLog.Core.AI.DebugFormat("## Do Invasion at Target system, _civM ={0}, targetCivilization ={1}", _
 
-                //    //GameLog.Core.AI.DebugFormat("## Do Invasion at Target system, _civM ={0}, targetCivilization ={1}", _civM.Name, _civM.Assault_TargetCiv.Name);
+                //    //GameLog.Core.AI.DebugFormat("## Do Invasion at Target system, _civM ={0}, targetCivilization ={1}", _civM.Name, _civM.Assault_A_TargetCiv.Name);
                 //    // send home and re-set AITypeUnit / can we already set ships to reserve here for return to home?
                 //}
                 //}
@@ -1667,7 +1726,7 @@ namespace Supremacy.AI
 
 
                     //_attackFleet.add = _fleet;
-                    //List<Colony> _colonyTargets = GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_TargetCiv).ToList();
+                    //List<Colony> _colonyTargets = GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_A_TargetCiv).ToList();
 
                     //foreach (var item in _colonyTargets)
                     //{
@@ -1689,7 +1748,7 @@ namespace Supremacy.AI
                     //    {
                     // send _fleet to other home system
                     //int civFirePower = Calculate_fire_power_ships_and_station(_civM);
-                    //int targetFirePower = Calculate_fire_power_ships_and_station(_civM.Assault_TargetCiv, _targetSystem);
+                    //int targetFirePower = Calculate_fire_power_ships_and_station(_civM.Assault_A_TargetCiv, _targetSystem);
                     //if (targetFirePower * 1.1 < civFirePower)
                     //{
                     //    //_fleet.Owner = _civM; 
@@ -1724,7 +1783,7 @@ namespace Supremacy.AI
                     //}
 
                     //GameLog.Core.AI.DebugFormat("Civ {0} now in SystemAttack AITypeUnit target ={1}, attack _fleet location ={2} Count() ={3}, Route length {4} "
-                    //    , _civM.Name, _civM.Assault_TargetCiv.Name, _attackFleet.Location, _attackFleet.Ships.Count, _attackFleet.Route.Length);
+                    //    , _civM.Name, _civM.Assault_A_TargetCiv.Name, _attackFleet.Location, _attackFleet.Ships.Count, _attackFleet.Route.Length);
                     //}
                     //}
 
@@ -1737,7 +1796,7 @@ namespace Supremacy.AI
 
                     // AccumulateLocation
                     //if (_fleet.Location == _civM.Assault_Accumulate_Location_1
-                    ////|| GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_TargetCiv).Any(o => o.Location == _fleet.Location))
+                    ////|| GameContext.Current.Universe.FindOwned<Colony>(_civM.Assault_A_TargetCiv).Any(o => o.Location == _fleet.Location))
                     ////&& (!_fleet.Ships.Any(n => n.ShipType == ShipType.Transport)
                     ////|| !_fleet.Ships.Any(n => n.IsCombatant))
                     //) // No Combat and no transport
@@ -1876,7 +1935,7 @@ namespace Supremacy.AI
 
 
                 //_checkShips_Transport = true;
-                //DoTransportShip(_fleet);
+                //Do_TransportShip(_fleet);
 
             }
 
@@ -1917,14 +1976,14 @@ namespace Supremacy.AI
                 //    + _fleet.Name + "; "
                 //    + _fleet.Owner + "; "
                 //    + _fleet.Location + "; "
-                //    + "Assault_TargetCiv=" + _civM.Assault_TargetCiv
+                //    + "Assault_A_TargetCiv=" + _civM.Assault_A_TargetCiv
                 //    ;
                 //if (_writeDirectly_Colony) Console.WriteLine(_text);
             }
         }
 
 
-        private static void DoScienceShip(Fleet _fleet)
+        private static void Do_ScienceShip(Fleet _fleet)
         {
             _fleet.AITypeUnit = UnitAIType.Science;
             //string _newline = Environment.NewLine;
@@ -2065,7 +2124,7 @@ namespace Supremacy.AI
             }
         }
 
-        private static void DoDiplomaticFleet(Fleet _fleet)
+        private static void Do_DiplomaticShip(Fleet _fleet)
         {
             string _fleetText;
             bool _is_owner_human = _fleet.Owner.IsHuman;
@@ -2156,7 +2215,7 @@ namespace Supremacy.AI
             }
         }
 
-        private static void DoSpy(Fleet _fleet)
+        private static void Do_SpyShip(Fleet _fleet)
         {
             _fleet.AITypeUnit = UnitAIType.Spy;
             bool _is_owner_human = _fleet.Owner.IsHuman;
@@ -2430,17 +2489,18 @@ namespace Supremacy.AI
 
             if (_fleet.Sector.Station != null)
             {
+                _fleet.Activity = UnitActivity.NoActivity;
                 goto SectorHasAlreadyStation;
             }
 
             //bool _checkShips_Construction = true;
             //if (_checkFleetOrders == true && _checkOnlyPlayersUnits && _checkShips_Construction)
 
-            if (_fleet.Owner.Key == "BORG")
-            {
-                DoConstructionShip_BORG(_fleet, _allConstructFleetsHere);
-                goto EndofConstructionShip;
-            }
+            //if (_fleet.Owner.Key == "BORG")
+            //{
+            //    Do_ConstructionShip_BORG(_fleet, _allConstructFleetsHere);
+            //    //goto EndofConstructionShip;
+            //}
 
             //// Borg + System in Sector + No station + No _location owner ( Borg can not colonize )
             //bool _bool_Borg_can_build_station = false;
@@ -2501,7 +2561,7 @@ namespace Supremacy.AI
 
             if (_is_owner_human)
             {
-                Debugger.Break();    //check construction ship // for search + finding this place
+                //Debugger.Break();    //check construction ship // for search + finding this place
             }
 
             // normally: Build a station if Activity is "build"
@@ -2520,8 +2580,9 @@ namespace Supremacy.AI
                     BuildStation(_fleet, _allConstructFleetsHere);  // Borg  > Build it 
                     _fleet.Route.Clear();
 
-                    _text += " - Order to build a station...";
-                    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                    _text = "Step_6510:; " + CreateUpdateFleetText(_fleet, out _fleetText) + " - Order to build a station...";
+                    if (_writeDirectly_Fleets)
+                        Console.WriteLine(_text);
                     _fleet_Text += Environment.NewLine + _text;
 
                     goto EndofConstructionShip;
@@ -2558,9 +2619,9 @@ namespace Supremacy.AI
                 //    _best_SectorForStation_Location = _best_SectorForStation.Location;
                 //}
 
-                _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars
-                    , new List<Sector> { _best_SectorForStation }));
-                _fleet.Activity = UnitActivity.Mission;
+                //_fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars
+                //    , new List<Sector> { _best_SectorForStation }));
+                //_fleet.Activity = UnitActivity.Mission;
 
                 //if (_civM.Locations_To_Build_Stations != null && _civM.Locations_To_Build_Stations.Count > 0)
                 //{
@@ -2822,7 +2883,7 @@ namespace Supremacy.AI
                         //GetFleetOwnerOutOfShips(_fleet);
 
                         // no more escorts !!
-                        //if (!_fleet.Ships.Any(s => s.ShipType >= ShipType.FastAttack) && _civM.Assault_TargetCiv == null)
+                        //if (!_fleet.Ships.Any(s => s.ShipType >= ShipType.FastAttack) && _civM.Assault_A_TargetCiv == null)
                         //{
                         //    //_text += "Step_6888:; LATER > bring back > GetFleetEscort";
                         //    //if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -2917,21 +2978,28 @@ namespace Supremacy.AI
             }
         EndofConstructionShip:;
 
+
+
             _text = "Step_6519:; " + CreateUpdateFleetText(_fleet, out _fleetText)
                     + " > End of Do_ConstructionShip"
                         ;
             //if (_writeDirectly_Fleets) 
-            Console.WriteLine(_text);
+            //Console.WriteLine(_text);
             _fleet_Text += Environment.NewLine + _text;
             //}
             //End of Do_ConstructionShip
         }
 
-        private static void DoConstructionShip_BORG(Fleet _fleet, List<Fleet> _allConstructFleetsHere)
+        private static void Do_ConstructionShip_BORG(Fleet _fleet)
         {
             // Borg + System in Sector + No station + No _location owner ( Borg can not colonize )
             bool _bool_Borg_can_build_station = false;
             string _text = "";
+            CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner.CivID];
+
+            List<Fleet> _allConstructFleetsHere = GameContext.Current.Universe.FindOwned<Fleet>(_civM.Civilization).ToList()
+            .Where(a => a.Sector == _fleet.Sector)
+            .Where(a => a.IsConstructor).ToList();// || (a.MultiFleetHasAConstructor && a.Ships.Count == 2)).ToList();
 
             if (_fleet.Owner.Key == "BORG"
                 //&& _fleet.Sector.Station == null > this was checked before
@@ -2953,6 +3021,13 @@ namespace Supremacy.AI
                 }
             }
 
+            if (_fleet.Sector.Station != null
+                && _fleet.Sector.Owner.HomeSystemName == _fleet.Owner.HomeSystemName
+                )
+            {
+                _bool_Borg_can_build_station = false;
+            }
+
             //&& !_fleet.Sector.IsOwned
             ////&& _fleet.Sector.IsOwned
             ////&& _fleet.Sector.Station == null
@@ -2967,7 +3042,8 @@ namespace Supremacy.AI
                 _fleet.Activity = UnitActivity.BuildStation; // Borg building
                 //_fleet.Order = FleetOrders.BuildStationOrder;
 
-                _text += " - Order to build a station...";
+                _text = "Step_6511:; " + CreateUpdateFleetText(_fleet, out string _fleetText)
+                    + " - Order to build a station...";
                 if (_writeDirectly_Fleets)
                 {
                     Console.WriteLine(_text);
@@ -3025,7 +3101,7 @@ namespace Supremacy.AI
                 _text = "Step_6521:; " + CreateUpdateFleetText(_fleet, out _fleet_Text)
                     + " > _best_SectorForStation_Location= " + _best_SectorForStation_Location;
                 //if (_writeDirectly_Fleets) 
-                    //Console.WriteLine(_text);
+                //Console.WriteLine(_text);
 
                 if (_bool_is_player_human)
                 {
@@ -3038,6 +3114,11 @@ namespace Supremacy.AI
                 //DoConstructionShip_new_destination_is_needed(_fleet, _allConstructFleetsHere
                 //    , out _best_SectorForStation);
             }
+
+            _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars
+                    , new List<Sector> { _best_SectorForStation }));
+            _fleet.Activity = UnitActivity.Mission;
+
             //return 
             //_best_SectorForStation;
         }
@@ -3054,7 +3135,7 @@ namespace Supremacy.AI
         //    Console.WriteLine(_text);
         //}
 
-        private static void DoScout(Fleet _fleet)
+        private static void Do_Scout(Fleet _fleet)
         {
             _fleet.AITypeUnit = UnitAIType.Explorer;
             _fleet.Activity = UnitActivity.Mission;
@@ -3191,10 +3272,10 @@ namespace Supremacy.AI
             }
 
 
-        } // End of DoScout(Fleet _fleet)
+        } // End of Do_Scout(Fleet _fleet)
 
 
-        private static void DoTransportShip(Fleet _fleet)
+        private static void Do_TransportShip(Fleet _fleet)
         {
             _fleet.AITypeUnit = UnitAIType.Transport;
             string _newline = Environment.NewLine;
@@ -3214,7 +3295,7 @@ namespace Supremacy.AI
 
             //CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner.CivID];
             _fleet.GetCivM(_fleet, out CivilizationManager _civM);
-            Civilization _targetCiv = _civM.Assault_TargetCiv;
+            Civilization _targetCiv = _civM.Assault_A_TargetCiv;
 
             //checkTransportShips = true;
             //if (_checkFleetOrders == true && _checkOnlyPlayersUnits && _checkShips_Transport)
@@ -3282,11 +3363,12 @@ namespace Supremacy.AI
                 //Debugger.Break();
             }
 
-        } // end of DoTransportShip 
+        } // end of Do_TransportShip 
 
-        private static void DoColonyShip(Fleet _fleet)
+        private static void Do_ColonyShip(Fleet _fleet)
         {
             _fleet.AITypeUnit = UnitAIType.Colonizer;
+            _fleet.GetCivM(_fleet, out CivilizationManager _civM);
 
             string _newline = Environment.NewLine;
             bool _is_owner_human = _fleet.Owner.IsHuman;
@@ -3303,10 +3385,11 @@ namespace Supremacy.AI
             bool _bool_is_human = _is_owner_human;
 
             string _text = /*_newline + */"Step_6420:; " + CreateUpdateFleetText(_fleet, out string _fleetText) + " > _fleet.IsColonizer "
-                + " > SystemIsColonizeable= " + _colonizeable
+                + " > " + _colonizeable + " for IsColonizeable "
             //+ ", SystemIsAlreadyTaken= " + SystemIsAlreadyTaken(_fleet)
             ;
-            //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //if (_writeDirectly_Fleets)
+            Console.WriteLine(_text);  // 
             _fleet_Text += Environment.NewLine + _text;
 
             //checkColonyShips = true;
@@ -3314,6 +3397,8 @@ namespace Supremacy.AI
             //if (_checkFleetOrders == true && _checkOnlyPlayersUnits && _checkShips_Colony)
             if (_bool_is_human)
             {
+                _text = "_break_6441 - just for info > checkColonyShips";
+                Console.WriteLine(_text);
                 //Debugger.Break();
             }
 
@@ -3355,74 +3440,78 @@ namespace Supremacy.AI
                 }
 
             }
-
-            //if (_fleet.Route.IsEmpty && _fleet.Sector.System != null)
-            //{
-            //    if (_fleet.Sector.System.IsInhabited)
-            //    {
-            //        _fleet.Activity = UnitActivity.NoActivity;
-            //    }
-            //    //else  // not tested
-            //    //{
-            //    //    _fleet.Activity = UnitActivity.AimReached; // does not help, I assume !
-            //    //}
-            //}
-
-
-
-            //if ((SystemIsColonizeable(_fleet) && SystemIsAlreadyTaken(_fleet))
-            //if (_fleet.Route.IsEmpty || _fleet.Route == null)
-            //{
-            //    _text = "Step_6460:; " + _fleets_Summary+ " > no colonizing possible here..." ;
-            //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
-            //    _fleet_Text += Environment.NewLine + _text;
-
-            if (GetBestSystemTo_Colonize(_fleet, out StarSystem bestSystemToColonize) && bestSystemToColonize != null)
+            else
             {
-                //GetFleetOwnerOutOfShips(_fleet);
-                //_fleet.Owner = _civM;
 
-                // 2025-01-12: PathOptions.IgnoreDanger instead SafeTerritory
-                _fleet.AITypeUnit = UnitAIType.Colonizer;
-                _fleet.SetOrder(new ColonizeOrder());
-                _fleet.Order = FleetOrders.MissionOrder;
-                _fleet.Activity = UnitActivity.Mission;
-                _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.IgnoreDanger, DeathStars, new List<Sector> { bestSystemToColonize.Sector }));
-                //    _text = "Step_6427:; " + CreateUpdateFleetText(_fleet, out _fleetText) + " > is new ordered "
-                //;
-                //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
-                //    _fleet_Text += Environment.NewLine + _text;
-            }
-            else // goto HomeSystem
-            {
-                //if (_fleet.Ships.Count > 1)
+                //if (_fleet.Route.IsEmpty && _fleet.Sector.System != null)
                 //{
-                //    RemoveEscortShips(_fleet, ShipType.Colony);
+                //    if (_fleet.Sector.System.IsInhabited)
+                //    {
+                //        _fleet.Activity = UnitActivity.NoActivity;
+                //    }
+                //    //else  // not tested
+                //    //{
+                //    //    _fleet.Activity = UnitActivity.AimReached; // does not help, I assume !
+                //    //}
                 //}
 
-                //CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner.CivID];
-                _fleet.GetCivM(_fleet, out CivilizationManager _civM);
 
-                if (_fleet.Route.IsEmpty || _fleet.Route == null)
+
+                //if ((SystemIsColonizeable(_fleet) && SystemIsAlreadyTaken(_fleet))
+                //if (_fleet.Route.IsEmpty || _fleet.Route == null)
+                //{
+                //    _text = "Step_6460:; " + _fleets_Summary+ " > no colonizing possible here..." ;
+                //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                //    _fleet_Text += Environment.NewLine + _text;
+
+                if (GetBestSystemTo_Colonize(_fleet, out StarSystem bestSystemToColonize) && bestSystemToColonize != null)
                 {
+                    // go to new aim
 
+                    //GetFleetOwnerOutOfShips(_fleet);
+                    //_fleet.Owner = _civM;
 
+                    // 2025-01-12: PathOptions.IgnoreDanger instead SafeTerritory
+                    _fleet.AITypeUnit = UnitAIType.Colonizer;
+                    _fleet.SetOrder(new ColonizeOrder());
+                    _fleet.Order = FleetOrders.MissionOrder;
+                    _fleet.Activity = UnitActivity.Mission;
+                    _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.IgnoreDanger, DeathStars, new List<Sector> { bestSystemToColonize.Sector }));
+                    //    _text = "Step_6427:; " + CreateUpdateFleetText(_fleet, out _fleetText) + " > is new ordered "
+                    //;
+                    //    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                    //    _fleet_Text += Environment.NewLine + _text;
+                }
+                else // goto HomeSystem
+                {
+                    //if (_fleet.Ships.Count > 1)
+                    //{
+                    //    RemoveEscortShips(_fleet, ShipType.Colony);
+                    //}
 
+                    //CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner.CivID];
+                    //_fleet.GetCivM(_fleet, out CivilizationManager _civM);
+
+                    //if (_fleet.Route.IsEmpty || _fleet.Route == null) // go home anytime if there is no new aim !!
+                    //{
                     //CivilizationManager _civM = _fleet.Owner.AccumulateSector;
                     //Sector _accumulate_Sector = _civM.HomeSystem.Sector;
                     //GetCivM(_fleet).AccumulateSector;
                     //_civM = _fleet.GetCiv(_fleet);
-                    _fleet.SetOrder(new AccumulateLocation_Go_There_Order());
-                    _fleet.Activity = UnitActivity.GoToAccumulateSector;
+                    //_fleet.SetOrder(new AccumulateLocation_Go_There_Order());
+                    _fleet.Activity = UnitActivity.GoToHOMESector;
                     _fleet.Order = FleetOrders.TravelOrder;
                     _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _civM.HomeSystem.Sector }));
 
                     //_fleet.AITypeUnit = AITypeUnit.NoUnitAI;
                     //continue;
-                    _text = "Step_6428:; " + CreateUpdateFleetText(_fleet, out _fleetText) + " > is new ordered "
+                    _text = "Step_6428:; " + CreateUpdateFleetText(_fleet, out _fleetText)
+                        + " > is new ordered "
                                 ;
-                    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                    //if (_writeDirectly_Fleets)
+                    Console.WriteLine(_text);
                     _fleet_Text += Environment.NewLine + _text;
+                    //}
                 }
 
                 if (_fleet.Sector == _civM.HomeSystem.Sector && _civM.Z_Ship_Colony_Available > 1) // and nothing to 
@@ -3469,7 +3558,7 @@ namespace Supremacy.AI
             //        {
             //            _fleet.AITypeUnit = AITypeUnit.Colonizer;
             //            _fleet.Activity = UnitActivity.Mission;
-            //            if (!_fleet.Ships.Any(s => s.ShipType >= ShipType.FastAttack) /*&& _civM.Assault_TargetCiv == null*/)
+            //            if (!_fleet.Ships.Any(s => s.ShipType >= ShipType.FastAttack) /*&& _civM.Assault_A_TargetCiv == null*/)
             //            {
             //                //_text += "Step_6889:; LATER > bring back > GetFleetEscort";
             //                //if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -3684,39 +3773,40 @@ namespace Supremacy.AI
         /// Get the best <see cref="StarSystem"/> for the given <see cref="Fleet"/>
         /// to colonize
         /// </summary>
-        /// <param name="fleet"></param>
-        /// <param name="result"></param>
+        /// <param name="_fleet"></param>
+        /// <param name="_result"></param>
         /// <returns></returns>
-        public static bool GetBestSystemTo_Colonize(Fleet fleet, out StarSystem result)
+        public static bool GetBestSystemTo_Colonize(Fleet _fleet, out StarSystem _result)
         {
 
             //GetFleetOwnerOutOfShips(_fleet);
-            if (fleet == null)
+            if (_fleet == null)
             {
                 Debugger.Break();
-                throw new ArgumentNullException(nameof(fleet));
+                throw new ArgumentNullException(nameof(_fleet));
             }
             string _text = "";
+            bool _is_owner_human = _fleet.Owner.IsHuman;
 
 
-            List<Fleet> colonizerFleets = GameContext.Current.Universe.FindOwned<Fleet>(fleet.Owner)
+            List<Fleet> colonizerFleets = GameContext.Current.Universe.FindOwned<Fleet>(_fleet.Owner)
                 .Where(o => o.IsColonizer || o.MultiFleetHasAColonizer).ToList();
-            List<Fleet> otherFleets = colonizerFleets.Where(o => o != fleet).ToList(); // other _colony ships
+            List<Fleet> otherFleets = colonizerFleets.Where(o => o != _fleet).ToList(); // other _colony ships
 
-            CivilizationManager _civM = GameContext.Current.CivilizationManagers[fleet.Owner];
+            CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner];
             CivilizationMapData mapData = _civM.MapData;
 
-            //Get a list of all systems that we can colonise
-            List<StarSystem> systems = GameContext.Current.Universe.Find<StarSystem>()
+            //Get a list of all _systems that we can colonise
+            List<StarSystem> _systems = GameContext.Current.Universe.Find<StarSystem>()
             //We need to know about it (no cheating)
 
             // AI: numbers of IsScanned && IsExplored might be low
             // test - .Where(r => _mapData.IsScanned(r.Location)) //&& _mapData.IsExplored(r.Location))
             .Where(s => !s.IsOwned /*|| s.Owner == _fleet.Owner*/)
             .Where(t => !t.IsInhabited && !t.HasColony)
-            .Where(u => u.IsHabitable(fleet.Owner.Race))
+            .Where(u => u.IsHabitable(_fleet.Owner.Race))
             .Where(v => v.StarType != StarType.RadioPulsar && v.StarType != StarType.NeutronStar)
-            .Where(w => FleetHelper.IsSectorWithinFuelRange(w.Sector, fleet))
+            .Where(w => FleetHelper.IsSectorWithinFuelRange(w.Sector, _fleet))
 
             .Where(x => !otherFleets.Any(f => x.Location == f.Location && f.Order is ColonizeOrder /*|| x.Location == f.Location && f.Order is ColonizeOrder*/))
             .Where(x => !otherFleets.Any(f => f.Route.Waypoints.LastOrDefault() == x.Location || x.Location == f.Location && f.Order is ColonizeOrder)
@@ -3731,14 +3821,14 @@ namespace Supremacy.AI
             //Where a _ship isn't there and colonizing
             .ToList();
 
-            // find out the reasons for low count of > available systems
+            // find out the reasons for low count of > available _systems
 
 
 
             List<StarSystem> systemsToControlList = GameContext.Current.Universe.Find<StarSystem>()
                 .Where(r => mapData.IsScanned(r.Location) && mapData.IsExplored(r.Location))
                 .Where(c => !c.IsInhabited)
-                .Where(w => FleetHelper.IsSectorWithinFuelRange(w.Sector, fleet))
+                .Where(w => FleetHelper.IsSectorWithinFuelRange(w.Sector, _fleet))
                 .ToList();
 
             int _systemsInhabited = 0;
@@ -3759,23 +3849,24 @@ namespace Supremacy.AI
                 //if (_writeDirectly_Fleets) Console.WriteLine(_text);
             }
 
-            _text = "Step_6160:; GetBestSystemTo_Colonize:; Available systems with FuelRange for " + fleet
+            _text = "Step_6160:; GetBestSystemTo_Colonize:; Available _systems with FuelRange for " + _fleet
                 + " > " + systemsToControlList.Count
                 + ", unhabited= " + " " + _uninhabitedText
                 + ", already inhabited= " + _systemsInhabited + " " + _inhabitedText
                 ;
-            //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //if (_writeDirectly_Fleets)
+            Console.WriteLine(_text);
 
             //if (_is_owner_human) Debugger.Break();
 
 
-            // systems is the original _result
-            if (systems.Count == 0)
+            // _systems is the original _result
+            if (_systems.Count == 0)
             {
-                _text = "Step_6190:; " + UnitAI.CreateUpdateFleetText(fleet, out _fleet_Text)
+                _text = "Step_6190:; " + UnitAI.CreateUpdateFleetText(_fleet, out _fleet_Text)
                     //+ GameEngine.LocationString(_fleet.Location.ToString())
                     //+ " " + _fleet.Name
-                    + " > Found nothing to colonize > systems.Count = 0 "
+                    + " > Found nothing to colonize > _systems.Count = 0 "
                     //+ ": " + _fleet.Location + " "
 
                     //+ " > Going to Order EXPLORE "
@@ -3786,16 +3877,16 @@ namespace Supremacy.AI
                 //_fleet.SetOrder(new ExploreOrder());
                 //_fleet.Order = FleetOrders.ExploreOrder;
 
-                result = null;
+                _result = null;
                 return false;
             }
 
             List<StarSystem> enemySystems = new List<StarSystem>() { _civM.HomeSystem };
             //StarSystem placeholder = enemySystems.FirstOrDefault();
-            foreach (StarSystem system in systems)
+            foreach (StarSystem system in _systems)
             {
                 //works
-                _text = "Step_6196:; Colonizing-Aim of " + systems.Count
+                _text = "Step_6196:; Colonizing-Aim of " + _systems.Count
                     + " > IsInhabited= " + system.IsInhabited
                     + ": " + system.Location
                     + " " + system.Name
@@ -3804,7 +3895,7 @@ namespace Supremacy.AI
 
                 //Console.WriteLine(_text);
 
-                if (system.Owner != null && GameContext.Current.Universe.FindAt<Orbital>(system.Location).Any(o => DiplomacyHelper.ArePotentialEnemies(fleet.Owner, system.Owner)))
+                if (system.Owner != null && GameContext.Current.Universe.FindAt<Orbital>(system.Location).Any(o => DiplomacyHelper.ArePotentialEnemies(_fleet.Owner, system.Owner)))
                 {
                     enemySystems.Add(system);
                 }
@@ -3812,39 +3903,43 @@ namespace Supremacy.AI
 
             foreach (StarSystem removeSystem in enemySystems)
             {
-                _text = "Step_6197:; Colonizing-Aim of " + systems.Count
+                _text = "Step_6197:; Colonizing-Aim of " + _systems.Count
                     + " (REMOVED): " + removeSystem.Location + " "
                     + removeSystem.Name
                     ;
                 //if (_writeDirectly_Fleets) Console.WriteLine(_text);
 
-                //_ = systems.Remove(removeSystem);  // enemySystems is first or default that is ONE, why remove - caused crashes as well
+                //_ = _systems.Remove(removeSystem);  // enemySystems is first or default that is ONE, why remove - caused crashes as well
             }
-            //foreach (var system in systems)
+            //foreach (var system in _systems)
             //{
             //    GameLog.Client.AI.DebugFormat("System ={0}, {1} Colony? ={2} owner ={3}, Habitable? ={4} starType {5} for {6}"
             //        , system.Name, system.Location, system.HasColony, system.Owner, system.IsHabitable(_fleet.Owner.Race), system.StarType, _fleet.Owner);
             //}
-            if (systems.Count == 0)
+            if (_systems.Count == 0)
             {
-                result = null;
+                _result = null;
                 return false;
             }
 
-            IOrderedEnumerable<StarSystem> sortResults = from system in systems
-                                                         orderby GetValue_Colonize(system, fleet)
+            IOrderedEnumerable<StarSystem> sortResults = from system in _systems
+                                                         orderby GetValue_Colonize(system, _fleet)
                                                          select system;
 
-            result = sortResults.Last();
-            _text = "Step_6198:; " + CreateUpdateFleetText(fleet, out string _fleetText)
-                    + " > GetBestColonyForColonize= >>> " + result.Location
-                    + " " + result.Name
-                    + ", Owner= " + result.Owner
+            _result = sortResults.Last();
+            _text = "Step_6198:; " + CreateUpdateFleetText(_fleet, out string _fleetText)
+                    + " > GetBestColonyForColonize= >>> " + _result.Location
+                    + " " + _result.Name
+                    + ", Owner= " + _result.Owner
                     ;
             //if (_writeDirectly_Fleets) Console.WriteLine(_text);
             //GameLog.Client.AI.DebugFormat("Best System for {0}, star ={1}, {2} {3}, value ={4}", _fleet.Owner, _result.Name, _result.StarType, _result.Location, GetValue_Colonize(_result, _fleet.Owner));
 
-            //if (_is_owner_human) Debugger.Break();
+            if (_is_owner_human)
+            {
+                Debugger.Break();
+            }
+
 
             return true;  // returns a true for success and the found system
         }
@@ -5384,7 +5479,7 @@ namespace Supremacy.AI
                 //We need to know about it (no cheating)
                 .Where(s => mapData.IsScanned(s.Location) && mapData.IsExplored(s.Location))
                 // Borg do not play well with others
-                .Where(d => d.Owner.Key == fleet.Owner.Key /*|| !d.Owner.IsEmpire*/)  // first own systems
+                .Where(d => d.Owner.Key == fleet.Owner.Key /*|| !d.Owner.IsEmpire*/)  // first own _systems
                                                                                       //.Where(d => d.Owner.Key != "BORG" && _fleet.Owner.Key != "BORG" && ) // old
                                                                                       //.Where(d => d.Owner.Key == "BORG" && _fleet.Owner.Key == "BORG")
                                                                                       //In fuel range
@@ -5594,7 +5689,7 @@ namespace Supremacy.AI
 
             if (_is_owner_human)
             {
-                Debugger.Break();
+                //Debugger.Break();
             }
 
             List<Fleet> diplomacyFleets = GameContext.Current.Universe.FindOwned<Fleet>(_fleet.Owner)
@@ -5655,7 +5750,7 @@ namespace Supremacy.AI
             //if (_checkFleetOrders == true && _checkOnlyPlayersUnits)
             if (_is_owner_human)
             {
-                Debugger.Break();
+                //Debugger.Break();
             }
             return true;
         }

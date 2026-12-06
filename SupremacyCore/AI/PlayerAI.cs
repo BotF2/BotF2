@@ -100,51 +100,78 @@ namespace Supremacy.AI
                     //Debugger.Break();
                 }
 
-                //if (_civM.Assault_TargetCiv != null && GameContext.Current.Civilizations[_civM.Assault_TargetCiv.CivID] != null)
-                if (_civM.Assault_Location != null && _civM.Assault_Accumulate_Location_1 != null 
+                //if (_civM.Assault_A_TargetCiv != null && GameContext.Current.Civilizations[_civM.Assault_A_TargetCiv.CivID] != null)
+                if (_civM.Assault_Location != null && _civM.Assault_Accumulate_Location_1 != null
                     && _civM.Assault_Location.ToString() != "(0, 0)" && _civM.Assault_Accumulate_Location_1.ToString() != "(0, 0)")
                 {
                     //TargetCiv_CheckFirePower(_civM);  // check every turn for a better target
-                    int civ_fire_Power_Accumulate_Location = Calculate_fire_power_ships_and_station(_civM.Assault_Accumulate_Location_1); // better: Colony.DefenseValue + Ships + Stations
-                    int targetFirePower = Calculate_fire_power_ships_and_station(_civM.Assault_Location);
+                    int _civ_fire_Power_Accumulate_Location = Calculate_fire_power_ships_and_station(_civM.Assault_Accumulate_Location_1); // better: Colony.DefenseValue + Ships + Stations
+                    int _target_fire_power = Calculate_fire_power_ships_and_station(_civM.Assault_Location);
 
-                    _text = "Step_1154:; "
-                        /*+ "civ_fire_Power_Accumulate_Location= "*/ + _civM.Civilization.Key + " at " + _civM.Assault_Accumulate_Location_1
-                        + " -civ_fire_Power_Accumulate_Location= * " + civ_fire_Power_Accumulate_Location
-                        + " vs " + targetFirePower + " * targetcivFirePower at " + _civM.Assault_Location
-                        ;
-                    Console.WriteLine(_text);
+                    //_text = "Step_1154:; "
+                    //    /*+ "_civ_fire_Power_Accumulate_Location= "*/ + _civM.Civilization.Key + " at " + _civM.Assault_Accumulate_Location_1
+                    //    + " -_civ_fire_Power_Accumulate_Location= * " + _civ_fire_Power_Accumulate_Location
+                    //    + " vs " + _target_fire_power + " * Defense=targetcivFirePower at " + _civM.Assault_Location
+                    //    ;
+                    //Console.WriteLine(_text);
 
-                    if (_civ.IsHuman)
+                    // if both are 0 then ?
+
+                    if (_civ_fire_Power_Accumulate_Location == _target_fire_power)
                     {
-                        Debugger.Break();  // PlayerAI.DoTurn
+                        _text = "Step_1157:; equal fire_power > do nothing > "
+                            /*+ "_civ_fire_Power_Accumulate_Location= "*/ + _civM.Civilization.Key + " at " + _civM.Assault_Accumulate_Location_1
+                            + " -_civ_fire_Power_Accumulate_Location= * " + _civ_fire_Power_Accumulate_Location
+                            + " vs " + _target_fire_power + " * Defense=targetcivFirePower at " + _civM.Assault_Location
+                            ;
+                        Console.WriteLine(_text);
                     }
 
-                    if (civ_fire_Power_Accumulate_Location < targetFirePower)
+                    // attacker = _civ_fire_Power_Accumulate_Location
+                    // defender = _target_fire_power
+
+                    if (_civ_fire_Power_Accumulate_Location < _target_fire_power)
                     {
-                        _civM.Assault_Location = _civM.HomeSystem.Location;
+                        if (_civ.IsHuman)
+                        {
+                            Debugger.Break();  // PlayerAI.DoTurn
+                        }
+
+                        //_civM.Assault_Location = _civM.HomeSystem.Location;
+                        // do nothing
                     }
-                    else if (IsCivDefeated(_civM.Assault_TargetCiv))
+                    else if (IsCivDefeated(_civM.Assault_A_TargetCiv))
                     {
+                        if (_civ.IsHuman)
+                        {
+                            Debugger.Break();  // PlayerAI.DoTurn
+                        }
+
                         _civM.Assault_Location = _civM.HomeSystem.Location;
                         // break down the fleet in UnitAI
                     }
 
-                    if (civ_fire_Power_Accumulate_Location > targetFirePower)
+                    if (_civ_fire_Power_Accumulate_Location > _target_fire_power /* + 100 */)
                     {
-                        // nothing ;  // assault + system_assault
+                        if (_civ.IsHuman)
+                        {
+                            Debugger.Break();  // PlayerAI.DoTurn
+                        }
+
+                        // new Accumulate directly at target
+                        _civM.Assault_Accumulate_Location_1 = _civM.Assault_Location;
                     }
                 }
 
                 //if it is AtWar, both sides can attack
                 if (/*_civ.Traits.Contains("Warlike") || */DiplomacyHelper.IsAtWar(_civ))
                 {
-                    //if (_civM.Assault_TargetCiv == null)
+                    //if (_civM.Assault_A_TargetCiv == null)
                     //{
                     //    TargetCiv_CheckFirePower(_civ);
                     //}
                     //else 
-                    //if (_civM.Assault_TargetCiv == null) //AI empire so look for invasion conditions
+                    //if (_civM.Assault_A_TargetCiv == null) //AI empire so look for invasion conditions
                     //{
                     if (_civM.Assault_Location == null || _civM.Assault_Location.ToString() == "(0, 0)")
                     {
@@ -170,7 +197,7 @@ namespace Supremacy.AI
             {
                 _civM.Assault_Location = _civM.HomeSystem.Location;
             }
-            else if (IsCivDefeated(_civM.Assault_TargetCiv))
+            else if (IsCivDefeated(_civM.Assault_A_TargetCiv))
             {
                 _civM.Assault_Location = _civM.HomeSystem.Location;
                 // break down the fleet in UnitAI
@@ -203,7 +230,7 @@ namespace Supremacy.AI
                     && !GameContext.Current.CivilizationManagers[_invasionCiv].IsHomeColonyDestroyed
                     && !DiplomacyHelper.AreAllied(_invasionCiv, _civ1)
                     && !DiplomacyHelper.IsMember(_invasionCiv, _civ1)
-                    && _invasionCivM.Assault_TargetCiv == null
+                    && _invasionCivM.Assault_A_TargetCiv == null
                     && _civ1 != _invasionCiv)
                 {
                     MapLocation empire = GameContext.Current.CivilizationManagers[_invasionCiv].HomeSystem.Location;
@@ -212,35 +239,35 @@ namespace Supremacy.AI
 
                     int civFirePower = Calculate_fire_power_ships_and_station(_invasionCivM.Assault_Location);
                     int targetFirePower = Calculate_fire_power_ships_and_station(_invasionCivM.Assault_Location);
-                    if (_invasionCivM.Assault_TargetCiv == null && targetFirePower * 1.1 < civFirePower)
+                    if (_invasionCivM.Assault_A_TargetCiv == null && targetFirePower * 1.1 < civFirePower)
                     {
                         if (curretRange < lastRange)
                         {
                             if (UnitAI.CanAllShipsGetThere(_civ1, _invasionCiv))
                             {
 
-                                _civM_1.Assault_TargetCiv = _invasionCiv;
+                                _civM_1.Assault_A_TargetCiv = _invasionCiv;
                                 lastRange = curretRange;
-                                if (!DiplomacyHelper.Status_AtWar(_civ1, _civM_1.Assault_TargetCiv))
+                                if (!DiplomacyHelper.Status_AtWar(_civ1, _civM_1.Assault_A_TargetCiv))
                                 {
-                                    _text = "Step_3321:; Declare War " + _civ1.Name + " on " + _civM_1.Assault_TargetCiv.Name
+                                    _text = "Step_3321:; Declare War " + _civ1.Name + " on " + _civM_1.Assault_A_TargetCiv.Name
                                         ;
                                     Console.WriteLine(_text);
-                                    //GameLog.Core.AI.DebugFormat("Declare War {0} on {1}", _civ1.Name, _civM_1.Assault_TargetCiv.Name);
+                                    //GameLog.Core.AI.DebugFormat("Declare War {0} on {1}", _civ1.Name, _civM_1.Assault_A_TargetCiv.Name);
                                     Diplomat diplomat = Diplomat.Get(_civ1);
-                                    ForeignPower foreignPower = diplomat.GetForeignPower(_civM_1.Assault_TargetCiv);
+                                    ForeignPower foreignPower = diplomat.GetForeignPower(_civM_1.Assault_A_TargetCiv);
                                     foreignPower.DeclareWar();
                                 }
-                                _text = "Step_3322:; " + _civ1.Name + " set Invasion! on " + _civM_1.Assault_TargetCiv.Name
+                                _text = "Step_3322:; " + _civ1.Name + " set Invasion! on " + _civM_1.Assault_A_TargetCiv.Name
                                            ;
                                 Console.WriteLine(_text);
-                                //GameLog.Client.AI.DebugFormat("{0} set Invasion! on {1} ", _civ1.Name, _civM_1.Assault_TargetCiv.Name);
+                                //GameLog.Client.AI.DebugFormat("{0} set Invasion! on {1} ", _civ1.Name, _civM_1.Assault_A_TargetCiv.Name);
                             }
                         }
                     }
                     else
                     {
-                        _civM_1.Assault_TargetCiv = null;
+                        _civM_1.Assault_A_TargetCiv = null;
                     }
                 }
             }
@@ -250,13 +277,16 @@ namespace Supremacy.AI
         {
             bool stillViable = false;
             if (GameContext.Current.CivilizationManagers[undefeatedCiv].MaintenanceCostLastTurn == 0
-                    || !GameContext.Current.CivilizationManagers[undefeatedCiv].ControlsHomeSystem
+                    || !GameContext.Current.CivilizationManagers[undefeatedCiv].VerifyHomeSystem
                     || GameContext.Current.CivilizationManagers[undefeatedCiv].IsHomeColonyDestroyed
                     || GameContext.Current.CivilizationManagers[undefeatedCiv].TotalPopulation.IsMinimized)
             {
                 stillViable = true;
             }
-
+            _text = "Step_3352:; " + undefeatedCiv.Name
+                + " > IsCivDefeated= " + stillViable
+                ;
+            Console.WriteLine(_text);
             return stillViable;
         }
 
@@ -522,7 +552,7 @@ namespace Supremacy.AI
             _text = "Step_1141:; Calculate_fire_power_ships_and_station > for location= " + _location.ToString()
                     ;
             //Console.WriteLine(_text);
-            
+
             if (_location == null || _location.ToString() == "(0, 0)")
             {
                 return 0;
@@ -531,19 +561,19 @@ namespace Supremacy.AI
             Sector _sector = new Sector(_location);
 
             //Supremacy.Orbitals.Fleet.
-                IList<Fleet> _fleets_at_location = GameContext.Current.Universe.FindAt<Fleet>(_location).ToList();
+            IList<Fleet> _fleets_at_location = GameContext.Current.Universe.FindAt<Fleet>(_location).ToList();
             //.Where(_f => _f.Location == _location)
             //.ToList()
             //; 
 
-            _text = "Step_1133:; _location= " + _location.ToString()
+            _text = "Step_1134:; Calculate_fire_power_ships_and_station > _location= " + _location.ToString()
                 + " - _fleets_at_location.Count= " + _fleets_at_location.Count
                 ;
             Console.WriteLine(_text);
 
             foreach (Fleet civFleet in _fleets_at_location)
-                //.Where(_f => _f.Location == _location)
-                //.ToList())
+            //.Where(_f => _f.Location == _location)
+            //.ToList())
             {
                 foreach (Ship ship in civFleet.Ships.ToList())
                 {
@@ -551,7 +581,7 @@ namespace Supremacy.AI
 
                     _text = "Step_1147:; " + UnitAI.CreateShipText(ship, out string shiptext) + " > FirePow= " + firePower;
                     Console.WriteLine(_text);
-                    
+
                     // GameLog.Client.AI.DebugFormat("A ship all attack ships {0} location ={1}", ship.Name, ship.Location );
                 }
             }

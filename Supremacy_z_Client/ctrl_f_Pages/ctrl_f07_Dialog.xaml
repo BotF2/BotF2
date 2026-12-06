@@ -631,8 +631,11 @@ K >
 <Hyperlink NavigateUri="https://memory-alpha.fandom.com/de/wiki/Lurianer" 
 > Lurians </Hyperlink>
 
--
-<Hyperlink NavigateUri="https://memory-alpha.fandom.com/de/wiki/Malcorianer" 
+            </TextBlock>
+
+            <TextBlock TextWrapping="Wrap">
+              M >
+              <Hyperlink NavigateUri="https://memory-alpha.fandom.com/de/wiki/Malcorianer" 
 > Malcorians </Hyperlink>
 
 -

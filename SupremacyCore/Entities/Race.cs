@@ -7,19 +7,17 @@
 //
 // All other rights reserved.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Xml.Linq;
-
 using Supremacy.Annotations;
 using Supremacy.Encyclopedia;
 using Supremacy.IO.Serialization;
 using Supremacy.Resources;
 using Supremacy.Universe;
 using Supremacy.Utility;
-
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 
 namespace Supremacy.Entities
 {
@@ -61,9 +59,9 @@ namespace Supremacy.Entities
         public string Name => PluralName;
 
         /// <summary>
-        /// Gets or sets the description of this <see cref="Race"/>.
+        /// Gets or sets the _ency_text of this <see cref="Race"/>.
         /// </summary>
-        /// <value>The description.</value>
+        /// <value>The _ency_text.</value>
         public string Description { get; set; }
 
         /// <summary>
@@ -218,19 +216,69 @@ namespace Supremacy.Entities
         {
             get
             {
-                string description = Description;
+                string _race = EncyclopediaHeading;
+                _race = _race.ToUpper();
+                string _description_key = "RACE_DESCRIPTION_" + _race;
+                string _de_description_key = "DE_RACE_DESCRIPTION_" + _race;
+                /*Test*/
+                //_description_key = "SAVE_GAME_DIALOG_HEADER";
+
+                string _ency_text = Description;
+                string _de_ency_text = Description;
+
+                _ency_text += "HomePlanetType= " + HomePlanetType;
+
+                _ency_text = string.Format(ResourceManager.GetString(_description_key));
+                _de_ency_text = string.Format(ResourceManager.GetString(_de_description_key));
+                //_ency_text = ResourceManager.GetString(_description_key);
+
 
                 /*
-                   No sense in doing a potentially long string comparison to look up the description text
+                   No sense in doing a potentially long string comparison to look up the _ency_text text
                    when we already have it.
                  */
-                if (description != null &&
-                    description.Length > ResourceManager.MaxStringKeyLength)
+                if (_ency_text != null &&
+                    _ency_text.Length > ResourceManager.MaxStringKeyLength)
                 {
-                    return description;
+                    if (_de_ency_text != null /*&& AddGermanTextSetting*/)
+
+                        return _ency_text
+                                + Environment.NewLine
+                                + Environment.NewLine
+                                + _de_ency_text
+                                ;
                 }
 
-                return ResourceManager.GetString(description);
+                //_ency_text = ResourceManager.GetString(_ency_text);
+
+                return _ency_text;
+            }
+        }
+
+        public string EncyclopediaDescriptionText         // old > now EncyclopediaDescriptionText out of en.txt
+        {
+            get
+            {
+                string _ency_text = Description;
+
+                _ency_text += "HomePlanetType= " + HomePlanetType;
+
+                //_ency_text = string.Format(ResourceManager.GetString("COMBAT_POWER"));
+
+
+                /*
+                   No sense in doing a potentially long string comparison to look up the _ency_text text
+                   when we already have it.
+                 */
+                if (_ency_text != null &&
+                    _ency_text.Length > ResourceManager.MaxStringKeyLength)
+                {
+                    return _ency_text;
+                }
+
+                _ency_text = ResourceManager.GetString(_ency_text);
+
+                return _ency_text;
             }
         }
 

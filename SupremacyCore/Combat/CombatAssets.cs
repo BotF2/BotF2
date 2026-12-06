@@ -7,13 +7,12 @@
 //
 // All other rights reserved.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 using Supremacy.Entities;
 using Supremacy.Game;
 using Supremacy.Universe;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Supremacy.Combat
 {
@@ -49,23 +48,29 @@ namespace Supremacy.Combat
 
         public MapLocation Location { get; }
 
-        public string All_info_CombatAssets 
+        public string All_info_CombatAssets
         {
             get
             {
-                return this.Location + " > " + Owner 
+                string _station_text = "0";
+                if (Station != null)
+                {
+                    _station_text = Station.ToString();
+                }
+
+                return this.Location + " > " + Owner
                     + ": CS= " + Ships_Combat.Count
                     + ", NCS= " + Ships_NonCombat.Count
                     + ", KILL= " + this.Ships_Destroyed.Count
                     //+ ", RET= " + this.re.Count
                     + ", ESC= " + this.Ships_Escaped.Count
                     + ", ASSIMI= " + this.Ships_Assimilated.Count
-                    + ", STATION= " + Station
+                    + ", STATION= " + _station_text
                     //+ ", ASSIMI= " + this..Count
 
                     ;
-            } 
-        
+            }
+
         }
 
         public Sector Sector => GameContext.Current.Universe.Map[Location];
@@ -86,15 +91,15 @@ namespace Supremacy.Combat
         {
             get
             {
-                    if (Ships_Combat.Any(cs => cs.Source != null && cs.Source.OrbitalDesign.ShipType == "Transport"))
-                    {
-                        return true;
-                    }
+                if (Ships_Combat.Any(cs => cs.Source != null && cs.Source.OrbitalDesign.ShipType == "Transport"))
+                {
+                    return true;
+                }
 
-                    if (Ships_NonCombat.Any(ncs => ncs.Source != null && ncs.Source.OrbitalDesign.ShipType == "Transport"))
-                    {
-                        return true;
-                    }
+                if (Ships_NonCombat.Any(ncs => ncs.Source != null && ncs.Source.OrbitalDesign.ShipType == "Transport"))
+                {
+                    return true;
+                }
 
                 return false;
             }

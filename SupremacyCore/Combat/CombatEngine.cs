@@ -7,7 +7,6 @@
 //
 // All other rights reserved.
 
-using Supremacy.Client;
 using Supremacy.Collections;
 using Supremacy.Diplomacy;
 using Supremacy.Entities;
@@ -24,7 +23,7 @@ using System.Linq;
 
 namespace Supremacy.Combat
 {
-    public delegate void NotifyCombatEndedCallback(CombatEngine engine);    
+    public delegate void NotifyCombatEndedCallback(CombatEngine engine);
     public delegate void SendCombatUpdateCallback(CombatEngine engine, CombatUpdate update);
 
 
@@ -43,11 +42,13 @@ namespace Supremacy.Combat
         protected Tuple<CombatUnit, CombatWeapon[]> _combatStation;
         protected readonly Dictionary<int, Civilization> _targetOneData;
         protected int _roundNumber;
+        private bool _combatEngine_ready;
         private bool _running;
         private bool _bool_running_target_1;
         private bool _bool_running_target_2;
+
         private readonly bool _allSidesStandDown;
-        private bool _ready;
+
         protected readonly List<CombatAssets> _assets;
         private readonly SendCombatUpdateCallback _updateCallback;
         private readonly NotifyCombatEndedCallback _combatEndedCallback;
@@ -57,6 +58,7 @@ namespace Supremacy.Combat
         protected Dictionary<int, int> _empireStrengths; // civID and int is total fire power of civ
         protected Dictionary<int, int> _civDurabilities; // cidID and int is total fire power of civ
 
+        //private readonly Supremacy.Client.IClientContext.IAppContext _appContext;
         //private readonly IAppContext _appContext;
 
         [NonSerialized]
@@ -96,10 +98,12 @@ namespace Supremacy.Combat
             {
                 lock (SyncLock)
                 {
+                    _running = _combatEngine_ready; // just a dummy - please do not delete
+
                     _running = value;
                     if (_running)
                     {
-                        _ready = false;
+                        _combatEngine_ready = false;
                     }
                 }
             }
@@ -121,7 +125,7 @@ namespace Supremacy.Combat
                     _bool_running_target_1 = value;
                     if (_bool_running_target_1)
                     {
-                        _ready = false;
+                        _combatEngine_ready = false;
                     }
                 }
             }
@@ -143,7 +147,7 @@ namespace Supremacy.Combat
                     _bool_running_target_2 = value;
                     if (_bool_running_target_2)
                     {
-                        _ready = false;
+                        _combatEngine_ready = false;
                     }
                 }
             }
@@ -194,7 +198,7 @@ namespace Supremacy.Combat
                     return true;
                 }
 
-                return false;
+                return false;  // before false
 
                 //    int counter = 0;
                 //TryAgain:
@@ -228,18 +232,23 @@ namespace Supremacy.Combat
 
         }
 
-        public bool Ready
+        public bool CombatEngine_Ready
         {
             get
             {
                 lock (SyncLock)
                 {
-                    if (Running || IsCombatOver) // RunningTargetOne || RunningTargetTwo)
+                    string _text = "Step_1398:; " + DateTime.Now + " > CombatEngine_Ready ??";
+                    Console.WriteLine(_text);
+                    if (Running || IsCombatOver || RunningTargetOne || RunningTargetTwo)
                     {
+                        _text = "Step_1399:; > CombatEngine_Ready ?? > NO !!";
+                        Console.WriteLine(_text);
                         return false;
                     }
 
-                    return _ready;
+                    return true;
+                    //return _combatEngine_ready;
                 }
             }
         }
@@ -274,9 +283,9 @@ namespace Supremacy.Combat
             _assets = assets ?? throw new ArgumentNullException(nameof(assets));
             _updateCallback = updateCallback ?? throw new ArgumentNullException(nameof(updateCallback));
             _combatEndedCallback = combatEndedCallback ?? throw new ArgumentNullException(nameof(combatEndedCallback));
-            _orders = new Dictionary<int, CombatOrders>(); 
+            _orders = new Dictionary<int, CombatOrders>();
             // in CombatOrders class there is the orders dictionary of int object orbital id and value enum combat order. Here int is OwnerID
-            
+
             _empireStrengths = new Dictionary<int, int>();
             _civDurabilities = new Dictionary<int, int>();
             _target_1_by_civ = new Dictionary<int, CombatTargetPrimaries>();
@@ -289,11 +298,11 @@ namespace Supremacy.Combat
 
             _sectorString = GameEngine.LocationString(_assets[0].Location.ToString())/* + " > "*/;
 
-            _text = "Step_3017:; " + _sectorString + " > cEngine > _combatId = " + CombatID + ", _roundNumber = " + _roundNumber 
+            _text = "Step_3017:; " + _sectorString + " > cEngine > _combatId = " + CombatID + ", _roundNumber = " + _roundNumber
                 + ", _target_1_by_civ= count= " + _target_1_by_civ.Count
                 + ", _target_2_by_civ= count= " + _target_2_by_civ.Count
                 ;
-                                                                                                                     
+
             //if (_combatWriteDirectly) 
             Console.WriteLine(_text);
             _combatEngine_full_Report += _newline + _text;
@@ -328,8 +337,8 @@ namespace Supremacy.Combat
         public void SubmitOrders(CombatOrders orders)
         {
             string _text = "";
-                //Lock is the keyword in C# that will ensure one thread is executing a piece of code at one time.
-            lock (SyncLock) 
+            //Lock is the keyword in C# that will ensure one thread is executing a piece of code at one time.
+            lock (SyncLock)
 
             {
                 this._orders[888] = orders;
@@ -351,7 +360,7 @@ namespace Supremacy.Combat
                 List<int> _outstandingOrders = _assets.Select(assets => assets.OwnerID).ToList(); // list of OwnerIDs, ints
                 List<int> _dummyIDs = new List<int>
                 {
-                    777 
+                    777
                     , 888
                     //, 999
                 };
@@ -366,7 +375,7 @@ namespace Supremacy.Combat
 
                     if (_outstandingOrders.Count == 0)
                     {
-                        _ready = true;
+                        _combatEngine_ready = true;
                     }
                 }
             }
@@ -392,7 +401,7 @@ namespace Supremacy.Combat
 
                     if (outstandingTargets.Count == 0)
                     {
-                        _ready = true;
+                        _combatEngine_ready = true;
                     }
                 }
             }
@@ -418,7 +427,7 @@ namespace Supremacy.Combat
 
                     if (outstandingTargets.Count == 0)
                     {
-                        _ready = true;
+                        _combatEngine_ready = true;
                     }
                 }
             }
@@ -459,20 +468,20 @@ namespace Supremacy.Combat
 
                 //if (GameContext.Current.GameOptions.BorgPlayable == EmpirePlayable.Yes)
                 //{
-                    PerformAssimilation();
+                PerformAssimilation();
                 //}
 
 
-                _text = "Step_3194:; " + _sectorString + "_combatId = " + CombatID + " > ResolveCombatRound - at PerformRetreat";
-                if (_combatWriteDirectly) 
+                _text = "Step_3194:; " + _sectorString + " _combatId = " + CombatID + " > ResolveCombatRound - at PerformRetreat";
+                if (_combatWriteDirectly)
                     Console.WriteLine(_text);
                 _combatEngine_full_Report += _newline + _text;
                 //GameLog.Core.CombatDetails.DebugFormat(_text);
 
                 PerformRetreat();
 
-                _text = "Step_3196:; " + _sectorString + "_combatId = " + CombatID + " > ResolveCombatRound - at UpdateOrbitals";
-                if (_combatWriteDirectly) 
+                _text = "Step_3196:; " + _sectorString + " _combatId = " + CombatID + " > ResolveCombatRound - at UpdateOrbitals";
+                if (_combatWriteDirectly)
                     Console.WriteLine(_text);
                 _combatEngine_full_Report += _newline + _text;
                 //GameLog.Core.CombatDetails.DebugFormat(_text);
@@ -507,7 +516,7 @@ namespace Supremacy.Combat
 
             SendUpdates();  // each each turn
 
-            
+
 
             DoSitRepsAboutCombat(_assets);
 
@@ -682,7 +691,7 @@ namespace Supremacy.Combat
 
                         + " > Hull= " + item.Station.HullIntegrity
                         + ", Shields= " + item.Station.ShieldIntegrity
-                        +" > STATION > " + item.Station.Name
+                        + " > STATION > " + item.Station.Name
 
                         ;
                     _leftSideCivM.SitRepEntries.Add(new ReportEntry_CoS(_leftSideCiv, _loc, _allHostileAssetsText, "", "", SitRepPriority.Yellow));
@@ -730,7 +739,7 @@ namespace Supremacy.Combat
                 }
             }
             _text = "Step_309e:; end DoSitRepsAboutCombat..";
-            if (_combatWriteDirectly) 
+            if (_combatWriteDirectly)
                 Console.WriteLine(_text);
         }
 
@@ -745,9 +754,9 @@ namespace Supremacy.Combat
             foreach (CombatAssets civAssets in _assets)
             {
                 // Combat ships
-                if (civAssets.Ships_Combat.Select(unit => GetCombatOrder(unit.Source)).Any(order => order == CombatOrder.Engage 
+                if (civAssets.Ships_Combat.Select(unit => GetCombatOrder(unit.Source)).Any(order => order == CombatOrder.Engage
                     || order == CombatOrder.Rush // Ships_Combat
-                    || order == CombatOrder.Transports 
+                    || order == CombatOrder.Transports
                     || order == CombatOrder.Formation
                 ))
                 {
@@ -758,9 +767,9 @@ namespace Supremacy.Combat
                     return false;
                 }
                 // Non-combat ships
-                if (civAssets.Ships_NonCombat.Select(unit => GetCombatOrder(unit.Source)).Any(order => order == CombatOrder.Engage 
+                if (civAssets.Ships_NonCombat.Select(unit => GetCombatOrder(unit.Source)).Any(order => order == CombatOrder.Engage
                     || order == CombatOrder.Rush // Ships_NonCombat
-                    || order == CombatOrder.Transports 
+                    || order == CombatOrder.Transports
                     || order == CombatOrder.Formation
                 ))
                 {
@@ -772,9 +781,9 @@ namespace Supremacy.Combat
                     return false;
                 }
                 // Station
-                if ((civAssets.Station != null) 
-                        && (GetCombatOrder(civAssets.Station.Source) == CombatOrder.Engage 
-                        || GetCombatOrder(civAssets.Station.Source) == CombatOrder.Transports 
+                if ((civAssets.Station != null)
+                        && (GetCombatOrder(civAssets.Station.Source) == CombatOrder.Engage
+                        || GetCombatOrder(civAssets.Station.Source) == CombatOrder.Transports
                         || GetCombatOrder(civAssets.Station.Source) == CombatOrder.Rush // Station
                         || GetCombatOrder(civAssets.Station.Source) == CombatOrder.Formation
                         ))
@@ -813,14 +822,14 @@ namespace Supremacy.Combat
         {
             Civilization _leftSideCiv;
 
-            List <CombatAssets> _friendlyAssets = new List<CombatAssets>(); // only CombatAssets
+            //List<CombatAssets> _friendlyAssets = new List<CombatAssets>(); // only CombatAssets
             List<CombatAssets> _hostileAssets = new List<CombatAssets>(); // only CombatAssets
 
-            List<CombatAssets> _leftOutAssets = new List<CombatAssets>();
+            //List<CombatAssets> _leftOutAssets = new List<CombatAssets>();
 
             string _text = "Step_3010:; cEngine > SendUpdates > _assets.Count= " + _assets.Count; // Step_3020 is enough
-                        //if (_combatWriteDirectly) 
-            //    Console.WriteLine(_text);
+                                                                                                  //if (_combatWriteDirectly) 
+                                                                                                  //    Console.WriteLine(_text);
             bool _combatWriteDirectly = true;
             string _newline = Environment.NewLine;
 
@@ -828,10 +837,6 @@ namespace Supremacy.Combat
             string _loc_string = GameEngine.LocationString(_loc.ToString());
 
             //IAppContext _appContext = AppContext.Current;
-
-
-
-
 
             //CivilizationManager _leftSideCivM = GameContext.Current.CivilizationManagers[/*AppContext.GetData CombatWindow*/_appContext.LocalPlayer.CivID];
 
@@ -848,63 +853,216 @@ namespace Supremacy.Combat
             //_combatEngine_full_Report += _newline + _text; // > less output !!
             //GameLog.Core.CombatDetails.DebugFormat(_text);
 
-            foreach (CombatAssets _leftSideAssets in _assets) // _assets is list of current player (friend) assets so one list for our friends, friend's and other's asset are in asset (not _assets)
+            _leftSideCiv = _assets[0].Owner;
+
+            foreach (CombatAssets _assets_left_side in _assets) // _assets is list of
+                                                                // current player (friend) assets so one list for our friends, friend's and other's asset are in asset (not _assets)
             {
-                _leftSideCiv = _leftSideAssets.Owner;
+                //_friendlyAssets.Clear();
+                //_hostileAssets.Clear();
+
+                //_leftSideCiv = _assets_left_side.Owner; // see above
+
+                //if (_assets_left_side.Owner == GameContext.Current.)
+                //{
                 CivilizationManager _leftSideCivM = GameContext.Current.CivilizationManagers[_leftSideCiv.CivID];
+                //}
 
-                _text = "Step_3003:; " + _loc_string + " > cEngine > SendUpdates > _leftSideCiv= " + _leftSideCiv.Key;
+
+                _text = "Step_3003:; " + _loc_string + " > cEngine > SendUpdates > for " + _assets_left_side.Owner.Key;
+                // Step_3020 is enough
+
+                List<CombatAssets> _friendlyAssets = new List<CombatAssets>();
+
+                //if (_combatWriteDirectly) 
+                Console.WriteLine(_text);
+
+                //if (_friendlyAssets.Contains(_assets_left_side))  // otherwise it is _rightSideAssets  !!
+                //{
+                //    //_friendlyAssets.Add(_assets_left_side);
+                //    //_friendlyAssets.Distinct().ToList();
+                //    continue;
+                //}
+                //else
+                //{
+                _friendlyAssets.Add(_assets[0]);
+                _friendlyAssets.Distinct().ToList();
+                //}
+
+                //if (CombatHelper.WillFightAlongside(_leftSideCiv, _assets_left_side.Owner))
+                //{
+                //    _friendlyAssets.Add(_assets_left_side);
+                //    //_friendlyAssets = _friendlyAssets.Distinct().ToList();
+                //    _text = "Step_3113:; " + _loc_string + " > cEngine > one assets added to > _friendlyAssets for "
+                //        + _assets_left_side.Owner.Key
+                //        + " > " + _assets_left_side.All_info_CombatAssets;
+                //    Console.WriteLine(_text);
+
+                //}
+                //else
+                //{
+                //    _hostileAssets.Add(_assets_left_side);
+                //    _hostileAssets = _hostileAssets.Distinct().ToList();
+                //    _text = "Step_3115:; " + _loc_string
+                //        + " > cEngine >  one assets added to > _hostileAssets.Count= "
+                //        + GameEngine.Do_x_String(12, _hostileAssets.Count.ToString())
+                //        + " > " + _assets_left_side.All_info_CombatAssets
+                //        ;
+                //    Console.WriteLine(_text);
+                //}
+
+                //_friendlyAssets.Add(_assets_left_side);
+
+                //_friendlyAssets = _hostileAssets;
+
+                _friendlyAssets.Distinct().ToList();
+                _hostileAssets.Distinct().ToList();
+
+                _text = "Step_3013:; " + _loc_string + " > cEngine > SendUpdates > _assets.Count= " + _assets.Count;
                 // Step_3020 is enough
 
                 //if (_combatWriteDirectly) 
                 Console.WriteLine(_text);
 
-                _friendlyAssets.Add(_leftSideAssets);
-                _text = "Step_3013:; " + _loc_string + " > cEngine > SendUpdates > _assets.Count= " + _assets.Count; 
-                // Step_3020 is enough
-                                                                                               
-                //if (_combatWriteDirectly) 
+                _text = "Step_3111:; " + _loc_string + " > cEngine > assets added to > _friendlyAssets for "
+                    + GameEngine.Do_x_String(12, _assets_left_side.Owner.Key)
+                    + " > " + _assets_left_side.All_info_CombatAssets;
                 Console.WriteLine(_text);
-
-                _text = "Step_3111:; " + _loc_string + "one assets added to > _friendlyAssets for " + _leftSideAssets.Owner.Key;
 
                 // on each looping arbitrary one side or the other is 'friendly' for combatwindow right and left side
 
-                if (_leftSideCiv.IsHuman)
+                if (_assets_left_side.Owner.IsHuman)
                 {
-                    Debugger.Break();
+                    //Debugger.Break();
                 }
 
                 int _civDurability = 0;
-                foreach (CombatAssets _rightsideAssets in _assets) // _assets is all combat assest in sector while "_rightsideAssets" is not of type "friendly" first asset
+                foreach (CombatAssets _otherAssets in _assets) // _assets is all combat assest in sector while "_otherAssets" is not of type "friendly" first asset
                 {
-                    if (_rightsideAssets == _leftSideAssets)  // otherwise it is _rightSideAssets  !!
+
+                    if (_otherAssets == _assets_left_side)  // otherwise it is _rightSideAssets  !!
                     {
                         continue;
                     }
 
-                    if (CombatHelper.WillFightAlongside(_leftSideCiv, _rightsideAssets.Owner))
+                    if (CombatHelper.WillFightAlongside(_leftSideCiv, _otherAssets.Owner))
                     {
-                        _friendlyAssets.Add(_rightsideAssets);
-                        //_friendlyAssets = _friendlyAssets.Distinct().ToList();
-                        _text = "Step_3113:; "+_loc_string+"one assets added to > _friendlyAssets for " + _rightsideAssets.Owner.Key;
-                        
+                        //if (_friendlyAssets)
+                        _friendlyAssets.Add(_otherAssets);
+                        _friendlyAssets = _friendlyAssets.Distinct().ToList();
+                        //_text = "Step_3113:; " + _loc_string + " > cEngine > one assets added to > _friendlyAssets for " + _otherAssets.Owner.Key
+                        //    + " > " + _otherAssets.All_info_CombatAssets;
+                        //Console.WriteLine(_text);
+
                     }
                     else
                     {
-                        _hostileAssets.Add(_rightsideAssets);
-                        //_hostileAssets = _hostileAssets.Distinct().ToList();
-                        _text = "Step_3115:; "+_loc_string+" > one assets added to > _hostileAssets for " + _rightsideAssets.Owner.Key;
+                        if (!_friendlyAssets.Contains(_otherAssets))
+                        {
+                            _hostileAssets.Add(_otherAssets);
+                            _hostileAssets = _hostileAssets.Distinct().ToList();
+                            _text = "Step_3116:; " + _loc_string
+                                + " > cEngine > assets added to > _hostileAssets for "
+                                + GameEngine.Do_x_String(12, _otherAssets.Owner.Key)
+                                + " > " + _otherAssets.All_info_CombatAssets;
+                            Console.WriteLine(_text);
+                        }
                     }
-                    if (_combatWriteDirectly) 
-                        Console.WriteLine(_text);
+
+                    //if (_combatWriteDirectly)
+                    //    Console.WriteLine(_text);
+                    //}
+
+                    // Distinct and 
+                    _friendlyAssets = _friendlyAssets.Distinct().ToList();
+                    _hostileAssets = _hostileAssets.Distinct().ToList();
+
+                    List<string> _civNameList = new List<string>();
+                    List<string> _civStatusList = new List<string>();
+                    List<Civilization> _civList = new List<Civilization>();
+                    foreach (var item in _hostileAssets)
+                    {
+                        _civNameList.Add(item.Owner.Name);
+                        _civList.Add(GameContext.Current.Civilizations[item.Owner.CivID]);
+                    }
+
+                    _civList = _civList.Distinct().ToList();
+                    _civNameList = _civNameList.Distinct().ToList();
+
+                    //Debugger.Break();
+
+                    foreach (var item in _civList)
+                    {
+                        Diplomat _diplomat = Diplomat.Get(item);
+                        string _status = _diplomat.GetForeignPower(GameContext.Current.Civilizations[item.CivID]).DiplomacyData.Status.ToString();
+                        //ForeignPower _foreignPower = _diplomat.GetForeignPower(item.Owner);
+
+                        _civStatusList.Add(_status);
+                    }
+
+                    _civStatusList = _civStatusList.Distinct().ToList();
+
+
+                    //string _civName1 = "";
+                    //string _civName2 = "";
+                    //string _civName3 = "";
+                    //string _civName4 = "";
+
+                    //string _civStatus2 = "";
+                    //string _civStatus3 = "";
+                    //string _civStatus4 = "";
+
+                    //string _civInsigniaOther1 = "BlackInsignia";
+                    //string _civInsigniaOther2 = "BlackInsignia";
+                    //string _civInsigniaOther3 = "BlackInsignia";
+                    //string _civInsigniaOther4 = "BlackInsignia";
+
+                    //Debugger.Break();
+
+                    //for (int i = 0; i < _civNameList.Count; i++)
+                    //{
+                    //    if (_civNameList[i] != null)
+                    //    {
+                    //        switch (i)
+
+                    //        //if (i == 0) 
+                    //        {
+                    //            case 0:
+                    //                _civName1 = _civNameList[i];
+                    //                _civInsigniaOther1 = _civNameList[i];
+                    //                _civInsigniaOther1 = _civInsigniaOther1.Replace(" ", "");
+                    //                break;
+                    //            //}
+                    //            //if (i == 1)
+                    //            //{
+                    //            case 1:
+                    //                _civName2 = _civNameList[i];
+                    //                _civInsigniaOther2 = _civNameList[i]; _civInsigniaOther2 = _civInsigniaOther2.Replace(" ", "");
+                    //                _civStatus2 = _civStatusList[i - 1];
+                    //                //Civ_right_2_Status = _civStatus2;
+                    //                break;
+                    //            //}
+                    //            //if (i == 2)
+                    //            //{
+                    //            case 2:
+                    //                _civName3 = _civNameList[i];
+                    //                _civInsigniaOther3 = _civNameList[i - 1]; _civInsigniaOther3 = _civInsigniaOther3.Replace(" ", "");
+                    //                //_civStatus3 = Civ_right_3_Status;
+                    //                break;
+                    //            //}
+                    //            //if (i == 3)
+                    //            //{
+                    //            case 3:
+                    //                _civName4 = _civNameList[i];
+                    //                _civInsigniaOther4 = _civNameList[i - 1]; _civInsigniaOther4 = _civInsigniaOther4.Replace(" ", "");
+                    //                //_civStatus4 = Civ_right_4_Status;
+                    //                break;
+                    //        }
+                    //    }
+                    //}
                 }
 
-                // Distinct
-                _friendlyAssets = _friendlyAssets.Distinct().ToList();
-                _hostileAssets = _hostileAssets.Distinct().ToList();
-
-                CombatHelper.CivName_GetOthers(_hostileAssets.ToList());
+                //CombatHelper.CivName_GetOthers(_hostileAssets.ToList());
                 CombatHelper.CivFirePowerText_GetOthers(_hostileAssets.ToList());
 
                 //goto AfterCalculate_CivStrength_and_Durability;
@@ -912,7 +1070,7 @@ namespace Supremacy.Combat
                 foreach (CombatAssets _civAsset in _assets.Distinct().ToList())
                 {
                     _text = "Step_3002:; beginning calculating empireStrengths for "
-                        + _leftSideCiv.Key
+                        + _assets_left_side.Owner.Key
                         //+ "{0} , current value =  for {0} {1} ({2}) = {3}", )
 
                         ;
@@ -984,26 +1142,26 @@ namespace Supremacy.Combat
                     //_combatEngine_full_Report += _newline + _text;
                     //GameLog.Core.CombatDetails.DebugFormat(_text);
 
-                    //_leftSideAssets = _leftSideAssets;
+                    //_assets_left_side = _assets_left_side;
 
 
 
                     //string _civ2 = "";
-                    //        if (update.CivName2 != "")
+                    //        if (update.Civ_right_2_Name != "")
                     //        {
-                    //            _civ2 = update.CivName2;
+                    //            _civ2 = update.Civ_right_2_Name;
                     //        }
 
                     //        string _civ3 = "";
-                    //        if (update.CivName3 != "")
+                    //        if (update.Civ_right_3_Name != "")
                     //        {
-                    //            _civ3 = update.CivName3;
+                    //            _civ3 = update.Civ_right_3_Name;
                     //        }
 
                     //        string _civ4 = "";
-                    //        if (update.CivName4 != "")
+                    //        if (update.Civ_right_4_Name != "")
                     //        {
-                    //            _civ4 = update.CivName4;
+                    //            _civ4 = update.Civ_right_4_Name;
                     //        }
 
                     //bool _allreadySitRepDONE = false;
@@ -1015,24 +1173,25 @@ namespace Supremacy.Combat
 
                     //    + " = " + item.Value;
                     //Console.WriteLine(_text);
-                
 
-                _text = "Step_3020:; " + _sectorString
-                    + " > cEngine > SendUpdates for  "
-                    + GameEngine.Do_x_String(14, GameContext.Current.CivilizationManagers[item.Key].Civilization.Key)
-                    + " > Durability=  " + item.Value
-                    ;
-                //if (_combatWriteDirectly) 
-                Console.WriteLine(_text);
-                //;
-            }
+
+                    _text = "Step_3020:; " + _sectorString
+                        + " > cEngine > SendUpdates for  "
+                        + GameEngine.Do_x_String(14, GameContext.Current.CivilizationManagers[item.Key].Civilization.Key)
+                        + " > Durability=  " + item.Value
+                        ;
+                    //if (_combatWriteDirectly) 
+                    Console.WriteLine(_text);
+                    //;
+                }
 
                 //AfterCalculate_CivStrength_and_Durability:;
 
-                //List<CombatAssets> _leftOutAssets = new List<CombatAssets>();
+                List<CombatAssets> _leftOutAssets = new List<CombatAssets>();
                 foreach (CombatAssets _missedAsset1 in _assets)
                 {
-                    if (!_friendlyAssets.Contains(_missedAsset1) && !_hostileAssets.Contains(_missedAsset1))
+                    if (!_friendlyAssets.Contains(_missedAsset1)
+                        && !_hostileAssets.Contains(_missedAsset1))
                     {
                         _leftOutAssets.Add(_missedAsset1);
                         Debugger.Break();
@@ -1053,6 +1212,7 @@ namespace Supremacy.Combat
                         }
                     }
                 }
+                //}
 
                 //_allSidesStandDown = true; // cheat
 
@@ -1061,7 +1221,7 @@ namespace Supremacy.Combat
                     _roundNumber,
                     _allSidesStandDown,
                     _leftSideCiv,
-                    _leftSideAssets.Location,
+                    _loc,
                     _friendlyAssets,
                     _hostileAssets
                     );
@@ -1075,21 +1235,21 @@ namespace Supremacy.Combat
                 // sends data back to combat window
 
                 // ToDo>try to build in here the Sitreps
-                //if (_leftSideAssets.Ships_Destroyed.Count > 0)
+                //if (_assets_left_side.Ships_Destroyed.Count > 0)
                 //    _destroyedString = ", some ships got destroyed"
                 //        ;
-                //if (_leftSideAssets.Ships_Escaped.Count > 0)
+                //if (_assets_left_side.Ships_Escaped.Count > 0)
                 //    _escapedString = ", some ships escaped"
                 //        ;
-                //if (_leftSideAssets.Ships_Combat.Count > 0)
+                //if (_assets_left_side.Ships_Combat.Count > 0)
                 //    _combatString = ", combat ships survived"
                 //        ;
-                //if (_leftSideAssets.Ships_NonCombat.Count > 0)
+                //if (_assets_left_side.Ships_NonCombat.Count > 0)
                 //    _nonCombatString = ", non-combat ships survived"
                 //        ;
 
                 //_text = 
-                //    //_leftSideAssets.Location.ToString()
+                //    //_assets_left_side.Location.ToString()
                 //    /*+ */"Strength " + update.FriendlyEmpireStrength + " vs " + update.AllHostileEmpireStrength
                 //    + _escapedString
                 //    + _destroyedString
@@ -1097,13 +1257,17 @@ namespace Supremacy.Combat
 
                 //GameContext.Current.CivilizationManagers[_leftSideCiv].SitRepEntries.Add(new ReportEntry_CoS(_leftSideCiv, _loc, _text, "", "", SitRepPriority.Red));
 
-
+                //if (update.Owner.IsHuman)
+                //{
                 AsyncHelper.Invoke(_updateCallback, this, update);
+                //}
+
 
                 // to often
                 //_text = "Step_3048:; _updateCallback for " + _leftSideCiv;
                 //if (_combatWriteDirectly) Console.WriteLine(_text);
                 //_combatEngine_full_Report += _newline + _text;
+
             }
         }
 
@@ -1112,7 +1276,7 @@ namespace Supremacy.Combat
             string _ownerString = _ship.Owner.ShortName;
             if (_ownerString.Length > 15)
             {
-                _ownerString = _ownerString.Substring(0,14) + ".";
+                _ownerString = _ownerString.Substring(0, 14) + ".";
             }
 
             while (_ownerString.Length < 16)
@@ -1123,11 +1287,11 @@ namespace Supremacy.Combat
             _shipText = /*Environment.NewLine +*/
                 "Red Alert at " + _ship.Source.Location
         + " > " + _ownerString
-        + " > H: " + GameEngine.Do_x_Digit_String( 3, _ship.HullIntegrity.ToString())
-        + ", S: " + GameEngine.Do_x_Digit_String( 3, _ship.ShieldIntegrity.ToString())
+        + " > H: " + GameEngine.Do_x_Digit_String(3, _ship.HullIntegrity.ToString())
+        + ", S: " + GameEngine.Do_x_Digit_String(3, _ship.ShieldIntegrity.ToString())
         + " - " + _ship.Source.OrbitalDesign.Key
 
-        + " > " + GameEngine.Do_x_Digit_String( 5, _ship.Source.ObjectID.ToString())
+        + " > " + GameEngine.Do_x_Digit_String(5, _ship.Source.ObjectID.ToString())
 
         + " - " + _ship.Source.Name /*+ " > "*/;
             return _shipText;
@@ -1205,7 +1369,7 @@ namespace Supremacy.Combat
         /// <returns></returns>
         private void CalculateEmpireStrengths()
         {
-            _empireStrengths = new Dictionary<int, int>{ { 888,888} };
+            _empireStrengths = new Dictionary<int, int> { { 888, 888 } };
             string _text = "";
             string _strength_text = _sectorString + " > Durability ";
 
@@ -1312,7 +1476,7 @@ namespace Supremacy.Combat
         {
             try // CHANGE X
             {
-                string _text = "Step_3093:; " + _sectorString + "_combatId = " + CombatID + " > PerformRetreat begins";
+                string _text = "Step_3093:; " + _sectorString + " cEngine > _combatId = " + CombatID + " > PerformRetreat begins";
                 Console.WriteLine(_text);
                 //GameLog.Core.CombatDetails.DebugFormat(_text);
 

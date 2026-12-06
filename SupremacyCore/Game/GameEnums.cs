@@ -147,6 +147,7 @@ namespace Supremacy.Game
         Explore,
         EscortAnotherOne,
         GoToAccumulateSector,
+        GoToHOMESector,
         Mission,
         BuildStation,
         AimReached

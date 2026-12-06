@@ -42,25 +42,28 @@ namespace Supremacy.Combat
 
         //private Dictionary<string, int> civStrengthValues;
         //private string _newline = Environment.NewLine;
-        private string _civName1 = "";
-        private string _civName2 = "";
-        private string _civName3 = "";
-        private string _civName4 = "";
-        private string _civInsigniaOther1 = "";
-        private string _civInsigniaOther2 = "";
-        private string _civInsigniaOther3 = "";
-        private string _civInsigniaOther4 = "";
+        public string _civ_right_1_Name = "";
+        public string _civ_right_2_Name = "";
+        public string _civ_right_3_Name = "";
+        public string _civ_right_4_Name = "";
+        public string _civ_right_1_Insignia = "BlackInsignia";
+        public string _civ_right_2_Insignia = "BlackInsignia";
+        public string _civ_right_3_Insignia = "BlackInsignia";
+        public string _civ_right_4_Insignia = "BlackInsignia";
         //private int _civFirePowers1;
         //private int _civFirePowers2;
         //private int _civFirePowers3;
         //private int _civFirePowers4;
-        private string _civFirePowers1Text = "";
-        private string _civFirePowers2Text = "";
-        private string _civFirePowers3Text = "";
-        private string _civFirePowers4Text = "";
+        public string _civ_right_1_FirePower_Text = "";
+        public string _civ_right_2_FirePower_Text = "";
+        public string _civ_right_3_FirePower_Text = "";
+        public string _civ_right_4_FirePower_Text = "";
         //private string _civStatus2;// = "";
         //private string _civStatus3;// = "";
-        //private string _civStatus4;// = "";
+        public string _civ_right_1_Status = "";
+        public string _civ_right_2_Status = "";
+        public string _civ_right_3_Status = "";
+        public string _civ_right_4_Status = "";
 
         //private bool _anyAsset;
         //#pragma warning disable IDE0052 // Remove unread private members
@@ -77,15 +80,15 @@ namespace Supremacy.Combat
                 throw new ArgumentNullException(nameof(owner));
             }
 
-            CombatHelper.CivName_GetOthers(hostileAssets.ToList());
-            CombatHelper.CivFirePowerText_GetOthers(hostileAssets.ToList());
+            //CombatHelper.CivName_GetOthers(hostileAssets.ToList());
+            //CombatHelper.CivFirePowerText_GetOthers(hostileAssets.ToList());
 
             bool yesStandoff;
             if (hostileAssets.Count == 0)
             {
                 CombatAssets changeSides = friendlyAssets.Last();
-                _ = friendlyAssets.Remove(changeSides);
-                hostileAssets.Add(changeSides);
+                //_ = friendlyAssets.Remove(changeSides);
+                //hostileAssets.Add(changeSides);
                 yesStandoff = true;
             }
             else
@@ -98,8 +101,8 @@ namespace Supremacy.Combat
             IsStandoff = yesStandoff;
             OwnerID = owner.CivID;
             Location = location;
-            FriendlyAssets = friendlyAssets ?? throw new ArgumentNullException(nameof(friendlyAssets));
-            HostileAssets = hostileAssets ?? throw new ArgumentNullException(nameof(hostileAssets));
+            Assets_Friendly = friendlyAssets ?? throw new ArgumentNullException(nameof(friendlyAssets));
+            Assets_Hostile = hostileAssets ?? throw new ArgumentNullException(nameof(hostileAssets));
 
             //CivName_GetOthers(hostileAssets.ToList());
             //CivFirePowerText_GetOthers(hostileAssets.ToList());
@@ -109,16 +112,19 @@ namespace Supremacy.Combat
             string _text = ""; // _newline; // dummy - please keep
             _text = "Step_3199:; "
                 + GameEngine.LocationString(location.ToString())
-                + " cUpda > ### combatId " + combatId
+                + " > cUpda > ### combatId " + combatId
                 + " Round " + this.RoundNumber
                 + ", standoff= " + standoff
-                + ", CIVs friendly= " + friendlyAssets.Count
+                + ", " + friendlyAssets[0].Owner
+                + " = friendly= " + friendlyAssets.Count
+
                 + " vs hostile= " + hostileAssets.Count
+                + " = " + hostileAssets[0].Owner
                 + " > update for civID= " + owner.CivID
                 + " = " + owner.Key + "  << ####################"
                 ;
             //if (Write_Combat_Directly) 
-            //    Console.WriteLine(_text);
+            Console.WriteLine(_text);
             _CombatUpdate_Text += _text;
             //GameLog.Core.CombatDetails.DebugFormat(_text);
 
@@ -134,10 +140,10 @@ namespace Supremacy.Combat
                 string _sectorString = "";
                 int _friendlyEmpireStrength = 0;
 
-                foreach (CombatAssets fa in FriendlyAssets)
+                foreach (CombatAssets fa in Assets_Friendly)
                 {
                     Civilization civ = GameContext.Current.Civilizations.First();
-                    _sectorString = FriendlyAssets.First().Location.ToString();
+                    _sectorString = Assets_Friendly.First().Location.ToString();
 
                     // Update X 25 june 2019 Added this foreach for noncombatships because other empires has it too, i considered the noncombatships weapons to be missing, so i inserted them
                     foreach (CombatUnit ncs in fa.Ships_NonCombat)   // only NonCombat ships 
@@ -193,7 +199,7 @@ namespace Supremacy.Combat
                     //        ;
                     //Console.WriteLine(_text);
                     GameContext.Current.CivilizationManagers[civ].SitRepEntries.Add(
-                        new ReportEntry_CoS(civ, FriendlyAssets.First().Location
+                        new ReportEntry_CoS(civ, Assets_Friendly.First().Location
                         , _sectorString + " > Combat Durability Friendly Assets = " + _friendlyEmpireStrength
                             + " vs " + _hostStrength
                         , "", "", SitRepPriority.Red));
@@ -211,10 +217,10 @@ namespace Supremacy.Combat
                 string _sectorString = "";
                 int _allHostileEmpireStrength = 0;
 
-                foreach (CombatAssets ha in HostileAssets)
+                foreach (CombatAssets ha in Assets_Hostile)
                 {
                     Civilization civ = GameContext.Current.Civilizations.First();
-                    _sectorString = HostileAssets.First().Location.ToString();
+                    _sectorString = Assets_Hostile.First().Location.ToString();
 
                     foreach (CombatUnit ncs in ha.Ships_NonCombat)   // only NonCombat ships 
                     {
@@ -265,7 +271,7 @@ namespace Supremacy.Combat
                         //    _ha.Station.Name, _hostileEmpireStrength); 
                     }
                     //_text = _sectorString + " cUpda > Combat Durability Hostile Assets = " + _allHostileEmpireStrength;
-                    GameContext.Current.CivilizationManagers[civ].SitRepEntries.Add(new ReportEntry_CoS(civ, HostileAssets.First().Location
+                    GameContext.Current.CivilizationManagers[civ].SitRepEntries.Add(new ReportEntry_CoS(civ, Assets_Hostile.First().Location
                         , _sectorString + " > Combat Durability Hostile Assets = " + _allHostileEmpireStrength
                         , "", "", SitRepPriority.Red));
                 }
@@ -275,15 +281,15 @@ namespace Supremacy.Combat
         #endregion
 
         #region Properties for other civilization insignias
-        public string CivInsigniaOther1 => _civInsigniaOther1; // 
+        public string Civ_right_1_Insignia => _civ_right_1_Insignia; // 
         //{
         //    get
         //    {
-        //        CombatAssets _asset = HostileAssets.FirstOrDefault();
+        //        CombatAssets _asset = Assets_Hostile.FirstOrDefault();
         //        Civilization _civ_owner = _asset.Owner;
         //        string civKey = _asset.Owner.Key;
         //        List<object> civList = new List<object>();
-        //        foreach (CombatAssets _ha in HostileAssets)
+        //        foreach (CombatAssets _ha in Assets_Hostile)
         //        {
         //            civList.Add(_ha.Owner);
         //            _ = civList.Distinct().ToList();
@@ -294,11 +300,11 @@ namespace Supremacy.Combat
         //    }
         //}
 
-        public string CivInsigniaOther2 => _civInsigniaOther2; // CivInsignias_GetOthers();
+        public string Civ_right_2_Insignia => _civ_right_2_Insignia; // CivInsignias_GetOthers();
 
-        public string CivInsigniaOther3 => _civInsigniaOther3; // CivInsignias_GetOthers();
+        public string Civ_right_3_Insignia => _civ_right_3_Insignia; // CivInsignias_GetOthers();
 
-        public string CivInsigniaOther4 => _civInsigniaOther4; // CivInsignias_GetOthers();
+        public string Civ_right_4_Insignia => _civ_right_4_Insignia; // CivInsignias_GetOthers();
         #endregion
 
         //public string CivInsignias_GetOthers()
@@ -315,25 +321,25 @@ namespace Supremacy.Combat
 
         #region other Civ name
 
-        public string CivName1 => _civName1; // CivName_GetOthers();
+        public string Civ_right_1_Name => _civ_right_1_Name; // CivName_GetOthers();
         //{
         //    get
-        //    {
+        //    { return _
         //        try
         //        {
-        //            _civName1 = _hostileAssets[0].Owner.ToString();
+        //            _civ_right_1_Name = _hostileAssets[0].Owner.ToString();
         //        }
         //        catch
         //        {
-        //            _civName1 = "xyz";
+        //            _civ_right_1_Name = "xyz";
         //        }
-        //        return _civName1;
+        //        return _civ_right_1_Name;
         //    }
         //}
-        //        CombatAssets _h_assets = HostileAssets.FirstOrDefault();
+        //        CombatAssets _h_assets = Assets_Hostile.FirstOrDefault();
         //        string _civ_short_name = _h_assets.Owner.ShortName;
         //        List<string> _civ_name_list = new List<string>();
-        //        foreach (CombatAssets _ha in HostileAssets)
+        //        foreach (CombatAssets _ha in Assets_Hostile)
         //        {
         //            _civ_name_list.Add(_ha.Owner.ShortName);
         //            _ = _civ_name_list.Distinct().ToList();
@@ -352,11 +358,11 @@ namespace Supremacy.Combat
         //    }
         //}
 
-        public string CivName2 => _civName2; // CivName_GetOthers();
+        public string Civ_right_2_Name => _civ_right_2_Name; // CivName_GetOthers();
 
-        public string CivName3 => _civName3; // CivName_GetOthers();
+        public string Civ_right_3_Name => _civ_right_3_Name; // CivName_GetOthers();
 
-        public string CivName4 => _civName4; // CivName_GetOthers();
+        public string Civ_right_4_Name => _civ_right_4_Name; // CivName_GetOthers();
         #endregion
 
         //public string CivName_GetOthers(List<CombatAssets> _hostileAssets)
@@ -388,43 +394,43 @@ namespace Supremacy.Combat
         //        //_civStatusList = _civStatusList.Distinct().ToList();
 
 
-        //    _civName1 = "";
-        //    _civName2 = "";
-        //    _civName3 = "";
-        //    _civName4 = "";
+        //    _civ_right_1_Name = "";
+        //    _civ_right_2_Name = "";
+        //    _civ_right_3_Name = "";
+        //    _civ_right_4_Name = "";
 
         //    _civStatus2 = "";
         //    _civStatus3 = "";
         //    _civStatus4 = "";
 
-        //    _civInsigniaOther1 = "BlackInsignia";
-        //    _civInsigniaOther2 = "BlackInsignia";
-        //    _civInsigniaOther3 = "BlackInsignia";
-        //    _civInsigniaOther4 = "BlackInsignia";
+        //    _civ_right_1_Insignia = "BlackInsignia";
+        //    _civ_right_2_Insignia = "BlackInsignia";
+        //    _civ_right_3_Insignia = "BlackInsignia";
+        //    _civ_right_4_Insignia = "BlackInsignia";
 
         //    for (int i = 0; i < _civNameList.Count; i++)
         //    {
         //        if (_civNameList[i] != null)
         //        {
-        //            if (i == 0) { _civName1 = _civNameList[i]; _civInsigniaOther1 = _civNameList[i]; _civInsigniaOther1 = _civInsigniaOther1.Replace(" ", ""); }
+        //            if (i == 0) { _civ_right_1_Name = _civNameList[i]; _civ_right_1_Insignia = _civNameList[i]; _civ_right_1_Insignia = _civ_right_1_Insignia.Replace(" ", ""); }
         //            if (i == 1)
         //            {
-        //                _civName2 = _civNameList[i];
-        //                _civInsigniaOther2 = _civNameList[i]; _civInsigniaOther2 = _civInsigniaOther2.Replace(" ", "");
+        //                _civ_right_2_Name = _civNameList[i];
+        //                _civ_right_2_Insignia = _civNameList[i]; _civ_right_2_Insignia = _civ_right_2_Insignia.Replace(" ", "");
         //                _civStatus2 = _civStatusList[i-1];
-        //                //CivStatus2 = _civStatus2;
+        //                //Civ_right_2_Status = _civStatus2;
         //            }
         //            if (i == 2)
         //            {
-        //                _civName3 = _civNameList[i];
-        //                _civInsigniaOther3 = _civNameList[i-1]; _civInsigniaOther3 = _civInsigniaOther3.Replace(" ", "");
-        //                _civStatus3 = CivStatus3;
+        //                _civ_right_3_Name = _civNameList[i];
+        //                _civ_right_3_Insignia = _civNameList[i-1]; _civ_right_3_Insignia = _civ_right_3_Insignia.Replace(" ", "");
+        //                _civStatus3 = Civ_right_3_Status;
         //            }
         //            if (i == 3)
         //            {
-        //                _civName4 = _civNameList[i];
-        //                _civInsigniaOther4 = _civNameList[i-1]; _civInsigniaOther4 = _civInsigniaOther4.Replace(" ", "");
-        //                _civStatus4 = CivStatus4;
+        //                _civ_right_4_Name = _civNameList[i];
+        //                _civ_right_4_Insignia = _civNameList[i-1]; _civ_right_4_Insignia = _civ_right_4_Insignia.Replace(" ", "");
+        //                _civStatus4 = Civ_right_4_Status;
         //            }
         //        }
         //    }
@@ -438,20 +444,25 @@ namespace Supremacy.Combat
 
         #region other Civ Status
 
-        public string CivStatus1
+        public string Civ_right_1_Status
         {
             get
             {
-                CombatAssets _asset = HostileAssets.FirstOrDefault();
+                CombatAssets _asset = Assets_Hostile.FirstOrDefault();
                 Civilization _current_owner = _asset.Owner;
                 List<Civilization> _civ_owner = new List<Civilization>();
+                string _targetCiv1Status = "";
 
-                string _targetCiv1Status = GameContext.Current.DiplomacyData[Owner, _asset.Owner].Status.ToString();
-                //GameLog.Core.CombatDetails.DebugFormat("Status Target 1: Status = {2} for Owner = {0} vs _others = {1}", 
-                //Owner, _h_assets.Owner, _targetCiv1Status);
+                if (Owner != _asset.Owner)
+                {
+                    _targetCiv1Status = GameContext.Current.DiplomacyData[Owner, _asset.Owner].Status.ToString();
+                    //GameLog.Core.CombatDetails.DebugFormat("Status Target 1: Status = {2} for Owner = {0} vs _others = {1}", 
+                    //Owner, _h_assets.Owner, _targetCiv1Status);                    
+                }
+
 
                 //_ = new List<string>();  // list of Status
-                foreach (CombatAssets ha in HostileAssets)
+                foreach (CombatAssets ha in Assets_Hostile)
                 {
                     _civ_owner.Add(ha.Owner);
                     _civ_owner = _civ_owner.Distinct().ToList();
@@ -463,8 +474,8 @@ namespace Supremacy.Combat
             }
         }
 
-        //public string CivStatus2 => CivStatus_GetOthers(out string _status);
-        public string CivStatus2
+        //public string Civ_right_2_Status => CivStatus_GetOthers(out string _status);
+        public string Civ_right_2_Status
         {
             get
             {
@@ -473,7 +484,7 @@ namespace Supremacy.Combat
                 {
                     if (_civList != null && _civList[1] != null)
                     {
-                    _return = GameContext.Current.DiplomacyData[Owner, (Civilization)_civList[1]].Status.ToString();
+                        _return = GameContext.Current.DiplomacyData[Owner, (Civilization)_civList[1]].Status.ToString();
                     }
 
                 }
@@ -493,7 +504,7 @@ namespace Supremacy.Combat
         //    }
         //}
 
-        public string CivStatus3
+        public string Civ_right_3_Status
         {
 
             get
@@ -513,9 +524,9 @@ namespace Supremacy.Combat
                 return _return;
             }
         }
-        //public string CivStatus3 => CivStatus_GetOthers(out string _status);
+        //public string Civ_right_3_Status => CivStatus_GetOthers(out string _status);
 
-        public string CivStatus4
+        public string Civ_right_4_Status
         {
             get
             {
@@ -535,7 +546,7 @@ namespace Supremacy.Combat
             }
         }
         //=> _civStatus4;
-        //public string CivStatus4 => CivStatus_GetOthers(out string _status);
+        //public string Civ_right_4_Status => CivStatus_GetOthers(out string _status);
         #endregion
 
         public string CivStatus_GetOthers(out string _targetCivStatus)
@@ -567,37 +578,41 @@ namespace Supremacy.Combat
 
         private string ReturnTextOfStatus(string status)
         {
-            switch ((ForeignPowerStatus)Enum.Parse(typeof(ForeignPowerStatus), status))
+            if (status != "")
             {
-                case ForeignPowerStatus.NoContact:
-                    return "First Contact";
-                case ForeignPowerStatus.CounterpartyIsSubjugated:
-                    return "Subjugated";
-                case ForeignPowerStatus.AtWar:
-                    return "War";
-                case ForeignPowerStatus.CounterpartyIsUnreachable:
-                    return "Undefined";
-                default:
-                    return status;
+                switch ((ForeignPowerStatus)Enum.Parse(typeof(ForeignPowerStatus), status))
+                {
+                    case ForeignPowerStatus.NoContact:
+                        return "First Contact";
+                    case ForeignPowerStatus.CounterpartyIsSubjugated:
+                        return "Subjugated";
+                    case ForeignPowerStatus.AtWar:
+                        return "War";
+                    case ForeignPowerStatus.CounterpartyIsUnreachable:
+                        return "Undefined";
+                    default:
+                        return status;
+                }
             }
+            return "";
         }
 
         #region Properties for civ firepowers
 
-        //public int CivFirePowers1 => CivFirePower_GetOthers();
+        //public int Civ_right_1_FirePowers => CivFirePower_GetOthers();
 
-        public int CivFirePowers1
+        public int Civ_right_1_FirePowers
         {
             get
             {
 
-                CombatAssets asset = HostileAssets.FirstOrDefault();
+                CombatAssets asset = Assets_Hostile.FirstOrDefault();
                 string civShortName = asset.Owner.ShortName;
                 //Dictionary<string, int> civStrengthValues;// = new Dictionary<string, int>();
                 //protected Dictionary<string, int>
                 //civStrengthValues = new Dictionary<string, int>();
                 List<string> civNameList = new List<string>();
-                foreach (CombatAssets ha in HostileAssets)
+                foreach (CombatAssets ha in Assets_Hostile)
                 {
                     civNameList.Add(ha.Owner.ShortName);
                     civNameList = civNameList.Distinct().ToList();
@@ -622,9 +637,9 @@ namespace Supremacy.Combat
                 //#pragma warning disable CS0219 // Variable is assigned but its value is never used
                 int _otherCivStrength = 0; // this is needed
                                            //#pragma warning restore CS0219 // Variable is assigned but its value is never used
-                List<CombatAssets> _otherAssetsLocal = HostileAssets.ToList();
+                List<CombatAssets> _otherAssetsLocal = Assets_Hostile.ToList();
 
-                foreach (CombatAssets ha in HostileAssets)
+                foreach (CombatAssets ha in Assets_Hostile)
                 {
                     foreach (CombatUnit _cs in ha.Ships_Combat)   // only combat ships 
                     {
@@ -665,10 +680,10 @@ namespace Supremacy.Combat
                 }
 
 
-                //if (CivName2)
+                //if (Civ_right_2_Name)
 
-                //    _otherCivStrength = civStrengthValues.Where(c => c.Key == CivName1).
-                //var _other_civ_strength = civStrengthValues[CivName1].va
+                //    _otherCivStrength = civStrengthValues.Where(c => c.Key == Civ_right_1_Name).
+                //var _other_civ_strength = civStrengthValues[Civ_right_1_Name].va
 
                 //works
                 //_text = "Step_7345:; A _civ with firepower " + _otherCivStrength;
@@ -676,7 +691,7 @@ namespace Supremacy.Combat
                 //_CombatUpdate_Text += _text;
 
                 //GameLog.Core.CombatDetails.DebugFormat(_text);
-                return 0; //.ToString("N0") + " " + string.Format(ResourceManager.GetString("COMBAT_POWER"));
+                return _otherCivStrength; //.ToString("N0") + " " + string.Format(ResourceManager.GetString("COMBAT_POWER"));
             }
         }
 
@@ -703,23 +718,53 @@ namespace Supremacy.Combat
                     * (1 + (Convert.ToDouble(cs.Source.OrbitalDesign.Maneuverability) / 0.24 / 100))));
         }
 
+        public string Durability_Text => string.Format(ResourceManager.GetString("COMBAT_POWER")) + ": ";
+        public string Civ_right_2_FirePower_Text // getting from the int value 
+        {
+            get
+            {
+                if (Civ_right_2_Insignia != "BlackInsignia")
+                    return Durability_Text + Civ_right_2_FirePowers.ToString();
+                else
+                    return "";
+            }
+        }
+        public string Civ_right_3_FirePower_Text
+        {
+            get
+            {
+                if (Civ_right_3_Insignia != "BlackInsignia")
+                    return Durability_Text + Civ_right_3_FirePowers.ToString();
+                else
+                    return "";
+            }
+        }
+        public string Civ_right_4_FirePower_Text
+        {
+            get
+            {
+                if (Civ_right_4_Insignia != "BlackInsignia")
+                    return Durability_Text + Civ_right_4_FirePowers.ToString();
+                else
+                    return "";
 
-        public string CivFirePowers2Text => _civFirePowers2Text;
-        public string CivFirePowers3Text => _civFirePowers3Text;
-        public string CivFirePowers4Text => _civFirePowers4Text;
-        public string CivFirePowers1Text => _civFirePowers1Text;
+
+            }
+        }
+
+        public string Civ_right_1_FirePower_Text => Durability_Text + Civ_right_1_FirePowers.ToString();
         //{
         //    get
         //    {
-        //        CombatAssets _h_assets = HostileAssets.FirstOrDefault();
+        //        CombatAssets _h_assets = Assets_Hostile.FirstOrDefault();
         //        string _civ_short_name = _h_assets.Owner.ShortName;
         //        List<string> _civ_name_list = new List<string>();
 
         //        int _civ1Strength = 0; // this is needed
 
-        //        List<CombatAssets> _otherAssetsLocal = HostileAssets.ToList();
+        //        List<CombatAssets> _otherAssetsLocal = Assets_Hostile.ToList();
 
-        //        foreach (CombatAssets _ha in HostileAssets)
+        //        foreach (CombatAssets _ha in Assets_Hostile)
         //        {
         //            foreach (CombatUnit _cs in _ha.Ships_Combat)   // only combat ships 
         //            {
@@ -771,9 +816,9 @@ namespace Supremacy.Combat
         //}
 
 
-        public int CivFirePowers2 => CivFirePower_GetOthers();
+        public int Civ_right_2_FirePowers => CivFirePower_GetOthers();
 
-        //public string CivFirePowers2Text => CivFirePowerText_GetOthers(CivName2);
+        //public string Civ_right_2_FirePower_Text => CivFirePowerText_GetOthers(Civ_right_2_Name);
 
 
 
@@ -782,52 +827,52 @@ namespace Supremacy.Combat
         //    get
         //    {
         //        string val = ResourceManager.GetString("COMBAT_POWER") + ": ";
-        //        if (CivFirePowers2 == 0)
+        //        if (Civ_right_2_FirePowers == 0)
         //            val += "";
         //        else
-        //            val += CivFirePowers2.ToString();
+        //            val += Civ_right_2_FirePowers.ToString();
 
-        //        if (CivName2 == null)
+        //        if (Civ_right_2_Name == null)
         //            val = "";
 
         //        return val;
         //    }
         //}
-        public int CivFirePowers3 => CivFirePower_GetOthers();
+        public int Civ_right_3_FirePowers => CivFirePower_GetOthers();
 
-        //public string CivFirePowers3Text => CivFirePowerText_GetOthers(CivName3);
+        //public string Civ_right_3_FirePower_Text => CivFirePowerText_GetOthers(Civ_right_3_Name);
 
-        //public string CivFirePowers3Text
+        //public string Civ_right_3_FirePower_Text
         //{
         //    get
         //    {
         //        string val = ResourceManager.GetString("COMBAT_POWER") + ": ";
-        //        if (CivFirePowers3 == 0)
+        //        if (Civ_right_3_FirePowers == 0)
         //            val += "";
         //        else
-        //            val += CivFirePowers3.ToString();
+        //            val += Civ_right_3_FirePowers.ToString();
 
-        //        if (CivName3 == null)
+        //        if (Civ_right_3_Name == null)
         //            val = "";
 
         //        return val;
         //    }
         //}
 
-        public int CivFirePowers4 => CivFirePower_GetOthers();
+        public int Civ_right_4_FirePowers => CivFirePower_GetOthers();
 
-        //public string CivFirePowers4Text => CivFirePowerText_GetOthers(CivName4);
-        //public string CivFirePowers4Text
+        //public string Civ_right_4_FirePower_Text => CivFirePowerText_GetOthers(Civ_right_4_Name);
+        //public string Civ_right_4_FirePower_Text
         //{
         //    get
         //    {
         //        string val = ResourceManager.GetString("COMBAT_POWER") + ": ";
-        //        if (CivFirePowers4 == 0)
+        //        if (Civ_right_4_FirePowers == 0)
         //            val += "";
         //        else
-        //            val += CivFirePowers4.ToString();
+        //            val += Civ_right_4_FirePowers.ToString();
 
-        //        if (CivName4 == null)
+        //        if (Civ_right_4_Name == null)
         //            val = "";
 
         //        return val;
@@ -850,9 +895,9 @@ namespace Supremacy.Combat
                 _civShortNameList = _civ_name_list.ToList();
 
                 int _other_civ_strength = 0;
-                List<CombatAssets> _otherAssetsLocal = HostileAssets.ToList();
+                List<CombatAssets> _otherAssetsLocal = Assets_Hostile.ToList();
 
-                foreach (CombatAssets _ha in HostileAssets)
+                foreach (CombatAssets _ha in Assets_Hostile)
                 {
                     foreach (CombatUnit _cs in _ha.Ships_Combat)   // only combat ships
                     {
@@ -899,9 +944,13 @@ namespace Supremacy.Combat
                 + "; _others = " + _others
                 + "; _targetCiv1Status = " + _targetCiv1Status
                 ;
-            if (Write_Combat_Directly) Console.WriteLine(_text);
-            _CombatUpdate_Text += _text;
-            //GameLog.Core.CombatDetails.DebugFormat(_text);
+
+            if (Write_Combat_Directly)
+            {
+                Console.WriteLine(_text);
+                _CombatUpdate_Text += _text;
+                //GameLog.Core.CombatDetails.DebugFormat(_text);            
+            }
 
             return _targetCiv1Status;
         }
@@ -918,9 +967,9 @@ namespace Supremacy.Combat
 
         public Civilization Owner => GameContext.Current.Civilizations[OwnerID];
 
-        public IList<CombatAssets> FriendlyAssets { get; }
+        public IList<CombatAssets> Assets_Friendly { get; }
 
-        public IList<CombatAssets> HostileAssets { get; }
+        public IList<CombatAssets> Assets_Hostile { get; }
         public IList<Civilization> FriendlyCivs { get; }
         public IList<Civilization> OtherCivs { get; }
 
@@ -930,12 +979,12 @@ namespace Supremacy.Combat
 
             get
             {
-            string _text = "";
+                string _text = "";
                 //CivName_GetOthers();
                 //CivFirePowerText_GetOthers();
 
-                //GetCurrentCivStrength(FriendlyAssets);
-                //GetCurrentCivStrength(HostileAssets);
+                //GetCurrentCivStrength(Assets_Friendly);
+                //GetCurrentCivStrength(Assets_Hostile);
 
 
                 // not here
@@ -948,7 +997,7 @@ namespace Supremacy.Combat
                     return true;
                 }
 
-                if (FriendlyAssets.Count == 0) // || _otherCivStrength == 0)// currentCivStrength == 0)
+                if (Assets_Friendly.Count == 0) // || _otherCivStrength == 0)// currentCivStrength == 0)
                 {
                     _text = "Step_3391:; cUpda: friendlyAssets (number of involved entities)=; 0"/* + friendlyAssets*/;
                     if (Write_Combat_Directly) Console.WriteLine(_text);
@@ -957,7 +1006,7 @@ namespace Supremacy.Combat
                     return true;
                 }
 
-                if (HostileAssets.Count == 0) // && _otherCivStrength == 0)//currentCivStrength == 0)
+                if (Assets_Hostile.Count == 0) // && _otherCivStrength == 0)//currentCivStrength == 0)
                 {
                     _text = "Step_3397:; cUpda: hostileAssets (number of involved entities)= " /*+ hostileAssets*/
                         + ", hostileAssets = 0"
@@ -973,14 +1022,14 @@ namespace Supremacy.Combat
                     return true;
                 }
                 //
-                return HostileAssets.Count == 0;
+                return Assets_Hostile.Count == 0;
 
                 //// CHANGE X
                 //int friendlyAssets = 0;
                 //int hostileAssets = 0;
                 //int currentCivStrength = 0;
 
-                //foreach (CombatAssets _asset in FriendlyAssets)
+                //foreach (CombatAssets _asset in Assets_Friendly)
                 //{
                 //    if (_asset.HasSurvivingAssets)
                 //    {
@@ -1031,10 +1080,10 @@ namespace Supremacy.Combat
 
 
 
-                ////this.CivFirePowers1Text
+                ////this.Civ_right_1_FirePower_Text
 
-                ////currentCivStrength from HostileAssets
-                //foreach (CombatAssets _asset in HostileAssets)
+                ////currentCivStrength from Assets_Hostile
+                //foreach (CombatAssets _asset in Assets_Hostile)
                 //{
                 //    if (_asset.HasSurvivingAssets)
                 //    {

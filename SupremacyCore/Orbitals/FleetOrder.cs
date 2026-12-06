@@ -7,7 +7,6 @@
 //
 // All other rights reserved.
 
-using Supremacy.AI;
 using Supremacy.Game;
 using Supremacy.Resources;
 using Supremacy.Types;
@@ -106,49 +105,86 @@ namespace Supremacy.Orbitals
         /// Gets the complete status text that should be displayed in the task forces list in the game.
         /// </summary>
         /// <value>The complete status text.</value>
-        public virtual string TaskForceStatusText// (Fleet fleet, out string taskForceStatusText)
+        public virtual string TaskForceStatusText(Fleet fleet, out string taskForceStatusText)
         {
-            get
+            //get
+            //{
+            //string
+            taskForceStatusText = "";
+            Percentage? percentComplete = PercentComplete;
+
+            switch (Fleet.Order.OrderName)
             {
-                string taskForceStatusText = "";
-                Percentage? percentComplete = PercentComplete;
+                case "SabotageOrder":
+                    taskForceStatusText = string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE"), Status);
+                    break;
+                case "Station Implementation":
 
-                if (Fleet != null)
-                {
-                    taskForceStatusText = Fleet.IsInTow
-                        ? string.Format(ResourceManager.GetString("ORDER_IN_TOW"), Status)
-                        : Fleet.IsStranded ? string.Format(ResourceManager.GetString("ORDER_STRANDED"), Status)
-                        : Status;
-                }
+                    taskForceStatusText = PercentComplete + " " + string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE"), Status);
+                    break;
+                case "On Idle Status":
+                    taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_IDLE"), Status);
+                    break;
+                //case "Going":
+                //    taskForceStatusText = string.Format(ResourceManager.GetString(
+                //        "FLEET_ORDER_TRAVEL"), Status);
+                //    break;
+                case "Colonize System":
+                    taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_COLONIZE"), Status);
+                    break;
+                    //default:
+                    //    taskForceStatusText = "Step_6634:; FLEET Ordername = " + Fleet.Order.OrderName;
+                    //    Console.WriteLine(taskForceStatusText);
 
-                if (Fleet != null && !Fleet.Route.IsEmpty)
-                {
-                    int turns = Fleet.Route.Length / Fleet.Speed;
-                    string formatString;
-                    if ((Fleet.Route.Length % Fleet.Speed) != 0)
-                    {
-                        turns++;
-                    }
-
-                    formatString = turns == 1 ? ResourceManager.GetString("ORDER_ETA_TURN") + " " : ResourceManager.GetString("ORDER_ETA_TURNS");
-
-                    taskForceStatusText = string.Format(formatString, taskForceStatusText, turns);
-
-                    
-                    //if (Fleet.Owner.IsHuman) { Debugger.Break(); }
-                }
-
-                if (percentComplete.HasValue)
-                {
-                    // Build station text
-                    taskForceStatusText = string.Format(" ({0})" + taskForceStatusText /*+ Environment.NewLine + ResourceManager.GetString("DO_NOT_REDEPLOY")*/, percentComplete.Value);
-                    //taskForceStatusText = string.Format(taskForceStatusText + " ({0})" + Environment.NewLine + ResourceManager.GetString("DO_NOT_REDEPLOY"), percentComplete.Value);
-                }
-
-                //Console.WriteLine("Step_8921:; taskForceStatusText= " + taskForceStatusText + " > for " + UnitAI.CreateUpdateFleetText(Fleet, out String _fleetText));
-
-                return taskForceStatusText;
+                    //    taskForceStatusText = Status;
+                    //    break;
             }
+
+
+            if (Fleet != null)
+            {
+                taskForceStatusText = Fleet.IsInTow
+                    ? string.Format(ResourceManager.GetString("ORDER_IN_TOW"), Status)
+                    : Fleet.IsStranded ? string.Format(ResourceManager.GetString("ORDER_STRANDED"), Status)
+                    : Status;
+            }
+
+            // Add estimated time of arrival (ETA) to the status text if the fleet has a route.
+            if (Fleet != null && !Fleet.Route.IsEmpty)
+            {
+                int turns = Fleet.Route.Length / Fleet.Speed;
+                string formatString;
+                if ((Fleet.Route.Length % Fleet.Speed) != 0)
+                {
+                    turns++;
+                }
+
+                formatString = turns == 1 ? ResourceManager.GetString("ORDER_ETA_TURN") + " " : ResourceManager.GetString("ORDER_ETA_TURNS");
+
+                taskForceStatusText = string.Format(formatString, taskForceStatusText, turns);
+
+
+                //if (Fleet.Owner.IsHuman) { Debugger.Break(); }
+            }
+
+            // Add percentage complete to the status text if applicable.
+            if (percentComplete.HasValue)
+            {
+                // Build station text
+                taskForceStatusText = string.Format(" ({0})" + taskForceStatusText /*+ Environment.NewLine + ResourceManager.GetString("DO_NOT_REDEPLOY")*/, percentComplete.Value);
+                //taskForceStatusText = string.Format(taskForceStatusText + " ({0})" + Environment.NewLine + ResourceManager.GetString("DO_NOT_REDEPLOY"), percentComplete.Value);
+            }
+
+            Console.WriteLine("Step_8921:; taskForceStatusText= " + taskForceStatusText
+                + " > for "
+                                        + " > " + Fleet.Name
+                    + " ( " + Fleet.Ships[0].DesignName + " )"
+                );
+
+            return taskForceStatusText;
+            //}
         }
 
         /// <summary>
@@ -435,6 +471,11 @@ namespace Supremacy.Orbitals
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        protected static string StatusAddon()
+        {
+            throw new NotImplementedException();
         }
         #endregion
     }

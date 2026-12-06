@@ -103,7 +103,7 @@ namespace Supremacy.Client
                 () =>
                 {
                     Channel.Publish(new TurnProgressChangedMessage(phase));
-                    string _text = "Step_0303:; " + DateTime.Now +" > new Phase >  " + phase;
+                    string _text = "Step_0303:; " + DateTime.Now + " > new Phase >  " + phase;
                     Console.WriteLine(_text);
                     ClientEvents.TurnPhaseChanged.Publish(new ClientDataEventArgs<TurnPhase>(phase));
                 },
@@ -772,13 +772,13 @@ namespace Supremacy.Client
             catch (Exception e)
             {
                 _text = "Step_7604: Exception occurred while submitting end-of-turn orders: " + e.Message;
-     //+ slot.Project.Location
-     //+ " > Slot= " + slot.SlotID
-     //+ " at " + slot.Shipyard.Name
-     //+ " " + 
-     //+ " > " + _percent
-     //+ " done for " + _design
-     //;
+                //+ slot.Project.Location
+                //+ " > Slot= " + slot.SlotID
+                //+ " at " + slot.Shipyard.Name
+                //+ " " + 
+                //+ " > " + _percent
+                //+ " done for " + _design
+                //;
                 Console.WriteLine(_text);
                 Debugger.Break();
                 //GameLog.Core.SaveLoad.DebugFormat(_text);
@@ -830,17 +830,19 @@ namespace Supremacy.Client
         {
             ServiceClient serviceClient;
 
+            string _text = "";
+
             //int _i = 0;
             //_i += 1;
 
             //lock (_clientLock)
             //{
-                if (!_isConnected)
-                {
-                    return;
-                }
+            if (!_isConnected)
+            {
+                return;
+            }
 
-                serviceClient = _serviceClient;
+            serviceClient = _serviceClient;
             //}
 
             if (serviceClient == null)
@@ -857,6 +859,8 @@ namespace Supremacy.Client
                     {
                         return;
                     }
+                    _text = "Step_8666:; Exception occurred while responding to service heartbeat: " + e;
+                    Console.WriteLine(_text);
 
                     GameLog.Client.General.WarnFormat("Exception occurred while responding to service heartbeat: {0}", e);
                 }

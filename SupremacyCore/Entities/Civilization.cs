@@ -53,13 +53,13 @@ namespace Supremacy.Entities
 
         Superiority = 0x0004,
         Submissive = 0x0008,
-        
+
         Materialistic = 0x0010,
         Spiritual = 0x0020,
-        
+
         Kindness = 0x0040,
         Hostile = 0x0080,
-        
+
         Honourable = 0x0100,
         Subversive = 0x0200
         //Spiritual = 0x0400
@@ -219,54 +219,62 @@ namespace Supremacy.Entities
             _traits = _traits.Trim();
             _spiedCivList = SpiedCivList;
 
-            switch (_traits)
-            {
-                case "Warlike":
-                    _trait_Fighting = 9;
-                    _baseMoraleLevel -= 2;
-                    break;
-                case "Peaceful":
-                    _trait_Fighting = 1;
-                    _baseMoraleLevel += 2;
-                    break;
-                case "Superiority":
-                    _trait_Ruthless = 7;
-                    _baseMoraleLevel += 3;
-                    break;
-                case "Submissive":
-                    _trait_Ruthless = 2;
-                    _baseMoraleLevel -= 3;
-                    break;
-                case "Materialistic":
-                    _trait_Greedy = 6;
-                    _baseMoraleLevel -= 3;
-                    break;
-                case "Spiritual":
-                    _trait_Greedy = 2;
-                    _baseMoraleLevel += 5;
-                    break;
-                case "Kindness":
-                    _trait_Fighting = 4;
-                    _baseMoraleLevel += 2;
-                    break;
-                case "Hostile":
-                    _trait_Xenophobia = 7;
-                    _baseMoraleLevel -= 4;
-                    break;
-                case "Honourable":
-                    _trait_Ruthless = 1;
-                    _baseMoraleLevel += 4;
-                    break;
-                case "Subversive":  // in German > Umsturzideen
-                    _trait_Xenophobia = 6;
-                    _baseMoraleLevel -= 1;
-                    break;
-            }
+            var _traits_col = _traits.Split(',');
 
-            Trait_Fighting = _trait_Fighting;
-            Trait_Greedy = _trait_Greedy;
-            Trait_Ruthless = _trait_Ruthless;
-            Trait_Xenophobia = _trait_Xenophobia;
+            foreach (var _item in _traits_col)
+            {
+
+
+
+                switch (_item)
+                {
+                    case "Warlike":
+                        _trait_Fighting = 9;
+                        _baseMoraleLevel -= 2;
+                        break;
+                    case "Peaceful":
+                        _trait_Fighting = 1;
+                        _baseMoraleLevel += 2;
+                        break;
+                    case "Superiority":
+                        _trait_Ruthless = 7;
+                        _baseMoraleLevel += 3;
+                        break;
+                    case "Submissive":
+                        _trait_Ruthless = 2;
+                        _baseMoraleLevel -= 3;
+                        break;
+                    case "Materialistic":
+                        _trait_Greedy = 6;
+                        _baseMoraleLevel -= 3;
+                        break;
+                    case "Spiritual":
+                        _trait_Greedy = 2;
+                        _baseMoraleLevel += 5;
+                        break;
+                    case "Kindness":
+                        _trait_Fighting = 4;
+                        _baseMoraleLevel += 2;
+                        break;
+                    case "Hostile":
+                        _trait_Xenophobia = 7;
+                        _baseMoraleLevel -= 4;
+                        break;
+                    case "Honourable":
+                        _trait_Ruthless = 1;
+                        _baseMoraleLevel += 4;
+                        break;
+                    case "Subversive":  // in German > Umsturzideen
+                        _trait_Xenophobia = 6;
+                        _baseMoraleLevel -= 1;
+                        break;
+                }
+
+                Trait_Fighting = _trait_Fighting;
+                Trait_Greedy = _trait_Greedy;
+                Trait_Ruthless = _trait_Ruthless;
+                Trait_Xenophobia = _trait_Xenophobia;
+            }
 
             //if (_traits.Contains("Warlike")) _baseMoraleLevel -= 2;
             //if (_traits.Contains("Peaceful")) _baseMoraleLevel += 2;
@@ -616,7 +624,7 @@ namespace Supremacy.Entities
         //public string TargetCiv2Status = "";
 
         public int Trait_Fighting  // very Peaceful = 1 up to 9 = very Warlike and between ...
-            // 0=Pacifist, 1=Peaceful, 5=Neutral, 7=Agressive, 8=Warlike
+                                   // 0=Pacifist, 1=Peaceful, 5=Neutral, 7=Agressive, 8=Warlike
         {
             get => _trait_Fighting;
             set => _trait_Fighting = value;

@@ -25,6 +25,7 @@ namespace Supremacy.Encyclopedia
         /// </summary>
         /// <value>The text.</value>
         string EncyclopediaText { get; }
+        //string EncyclopediaDescriptionText { get; }
 
         /// <summary>
         /// Gets the image displayed in the Encyclopedia entry.

@@ -1166,7 +1166,7 @@ namespace Supremacy.Game
             }
         }
 
-        public bool ControlsHomeSystem
+        public bool VerifyHomeSystem
         {
             get
             {
@@ -1334,7 +1334,7 @@ namespace Supremacy.Game
             }
         }
 
-        public Civilization Assault_TargetCiv
+        public Civilization Assault_A_TargetCiv
         {
             get => _assault_targetCiv;
             set
@@ -1342,12 +1342,12 @@ namespace Supremacy.Game
                 if (value != null /*&& _assault_targetCiv == null*/)  //always overwrite with new values
                 {
                     _assault_targetCiv = value;
-                    //Assault_TargetCiv = _assault_targetCiv;   // no no no !!
+                    //Assault_A_TargetCiv = _assault_targetCiv;   // no no no !!
                 }
-                if (Civilization == Assault_TargetCiv)
+                if (Civilization == Assault_A_TargetCiv)
                 {
                     _assault_targetCiv = null;
-                    Assault_TargetCiv = null;
+                    Assault_A_TargetCiv = null;
                 }
             }
         }
@@ -1363,9 +1363,9 @@ namespace Supremacy.Game
                 //if (value != null /*&& _assault_targetCiv == null*/)  //always overwrite with new values
                 //{
                 _assault_location = value;
-                //Assault_TargetCiv = _assault_targetCiv;   // no no no !!
+                //Assault_A_TargetCiv = _assault_targetCiv;   // no no no !!
                 //}
-                //if (Civilization == Assault_TargetCiv)
+                //if (Civilization == Assault_A_TargetCiv)
                 //{
                 //    _assault_location = null;
                 //    Assault_Location = null;
@@ -1376,9 +1376,9 @@ namespace Supremacy.Game
         public string Assault_A_Info // for systems and outposts as well
         {
             get => _assault_location
-                + " " + Assault_TargetCiv
+                + " " + Assault_A_TargetCiv
                 + ", Defense= " + Assault_DefenseValue
-                + ", Attack= " + Assault_Attack_Value
+                + ", Attack= " + Assault_Attack_Value_at_Accumulate
                 + " for " + Civilization.Key
 
                 ;
@@ -1388,9 +1388,9 @@ namespace Supremacy.Game
         {
             get =>
                 Civilization.Key
-                //+ " " + Assault_TargetCiv
+                //+ " " + Assault_A_TargetCiv
                 //+ ", Defense= " + Assault_DefenseValue
-                //+ ", Attack= " + Assault_Attack_Value
+                //+ ", Attack= " + Assault_Attack_Value_at_Accumulate
 
 
                 ;
@@ -1417,7 +1417,7 @@ namespace Supremacy.Game
         }
 
 
-        public int Assault_Attack_Value
+        public int Assault_Attack_Value_at_Accumulate
         {
             get => _assault_attack_value;
 
@@ -1460,7 +1460,7 @@ namespace Supremacy.Game
                     string _text = "Step_3351:; Turn "
                             + GameContext.Current.TurnNumber
                             + " > AccumulateLocation for " + this.Civilization
-                            + " is set to " + _assault_accumulate_location_1.ToString()
+                            + " is = " + _assault_accumulate_location_1.ToString()
                             ;
 
                     Console.WriteLine(_text);
@@ -1470,6 +1470,17 @@ namespace Supremacy.Game
             set
             {
                 _assault_accumulate_location_1 = value;
+                if (_assault_accumulate_location_1 == null && _assault_accumulate_location_1.ToString() == "( 0, 0)")
+                {
+                    _assault_accumulate_location_1 = HomeSystem.Location;
+                    string _text = "Step_3351:; Turn "
+                            + GameContext.Current.TurnNumber
+                            + " > AccumulateLocation for " + this.Civilization
+                            + " is set to " + _assault_accumulate_location_1.ToString()
+                            ;
+
+                    Console.WriteLine(_text);
+                }
             }
         }
 
@@ -1486,7 +1497,7 @@ namespace Supremacy.Game
                     string _text = "Step_3345:; "
                             //+ GameContext.Current.TurnNumber
                             + " _accumulateSector for " + this.Civilization
-                            + " is set to " + _assault_Accumulate_Sector_1.ToString()
+                            + " is = " + _assault_Accumulate_Sector_1.ToString()
                             + " ( HomeSystem ) "
                             + " in Turn " + GameContext.Current.TurnNumber
                             ;
@@ -1497,6 +1508,21 @@ namespace Supremacy.Game
             }
             set
             {
+                if (_assault_Accumulate_Sector_1 == null || _assault_Accumulate_Sector_1.Location.ToString() == "{(0, 0)}")
+                {
+                    //_assault_Accumulate_Sector_1 = this.HomeSystem.Sector;
+                    //_assault_Accumulate_Sector_1 = this.Assault_Accumulate_Sector_1;
+                    _assault_Accumulate_Sector_1 = value;
+                    string _text = "Step_3346:; "
+                            //+ GameContext.Current.TurnNumber
+                            + " _accumulateSector for " + this.Civilization
+                            + " is set to " + _assault_Accumulate_Sector_1.ToString()
+                            + " ( HomeSystem ) "
+                            + " in Turn " + GameContext.Current.TurnNumber
+                            ;
+
+                    Console.WriteLine(_text);
+                }
                 _assault_Accumulate_Sector_1 = value;
                 //Assault_Accumulate_Sector_1 = value;
             }
@@ -1840,6 +1866,40 @@ namespace Supremacy.Game
                 //Console.WriteLine(_text);
             }
         }
+
+        //public string Report_Assault_Values(CivilizationManager _civM)
+        //{
+        //    string _newline = Environment.NewLine;
+
+        //    string _text = _newline + "Step_7655:; " + _civM.Civilization.Key 
+        //            //+ "-Ships-Overview ( Available / Needed / Ordered ) for "
+        //            + _newline + "_civM.Assault_A_Info= " + _civM.Assault_A_Info
+        //            + _newline + "_civM.Assault_A_TargetCiv= " + _civM.Assault_A_TargetCiv
+        //            + _newline + "_civM.Assault_Location= " + _civM.Assault_Location
+        //            + _newline + "_civM.Assault_Accumulate_Location_1= " + _civM.Assault_Value_Defense_and_Distance
+        //            + _newline + "_civM.Assault_DefenseValue= " + _civM.Assault_DefenseValue
+        //            + _newline + "_civM.Assault_Attack_Value_at_Accumulate= " + _civM.Assault_Attack_Value_at_Accumulate
+        //            + _newline + "_civM.Assault_Attack_Value_GroundCombat= " + _civM.Assault_Attack_Value_GroundCombat
+        //            + _newline + "_civM.Assault_Accumulate_Location_1= " + _civM.Assault_Accumulate_Location_1
+
+        //            //+ _newline + "_civM.Assault_Accumulate_Location_1= " + _civM.Assault_Accumulate_Location_1
+
+
+        //            ;
+
+        //    if (true)
+        //    {
+        //        //Console.WriteLine(_text);
+        //    }
+
+        //    if (Civilization.IsHuman)
+        //    {
+        //        Console.WriteLine(_text);
+        //        //Debugger.Break();  // Check all ships > Available / Needed / Ordered
+        //        //Console.WriteLine(_text);
+        //    }
+        //    return _text;
+        //}
 
         /// <summary>
         /// Applies the specified morale event.

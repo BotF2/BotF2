@@ -7,11 +7,9 @@
 //
 // All other rights reserved.
 
+using Supremacy.Types;
 using System;
 using System.Linq;
-
-using Supremacy.Game;
-using Supremacy.Types;
 
 namespace Supremacy.AI
 {
@@ -360,7 +358,8 @@ namespace Supremacy.AI
 
         public Strategy Parent
         {
-            get => GameContext.Current.StrategyDatabase[ParentKey];
+            //get => GameContext.Current.StrategyDatabase[ParentKey];
+            get => null;
             set => ParentKey = (value?.Key);
         }
         #endregion

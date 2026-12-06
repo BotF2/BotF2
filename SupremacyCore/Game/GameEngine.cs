@@ -51,11 +51,11 @@ namespace Supremacy.Game
         {
             return "FEDERATION";
         }
-        public static bool AI_IsPlayer_AI_Controlled 
+        public static bool AI_IsPlayer_AI_Controlled
         {
             get
             {
-            return true;
+                return true;
             }
 
             //return false;
@@ -552,6 +552,8 @@ namespace Supremacy.Game
 
             Reset_Items(_game);
 
+            //bool _addGermanText = AddGermanText_GameEngine();
+
             //_text += "Step_9282:; " + DateTime.Now + _text;
             Console.WriteLine("Step_9282:; " + DateTime.Now + " > Next: SitRepEntries.Clear()");
 
@@ -561,7 +563,7 @@ namespace Supremacy.Game
                 //_text += "Step_9282:; " + DateTime.Now + _text;
                 //Console.WriteLine("Step_9282:; " + DateTime.Now + " > SitRepEntries.Clear()");
 
-                Assault_Accumulate_Location_1_Handle(_civM);
+                //Assault_Accumulate_Location_1_Handle(_civM);
 
                 _civM.DestroyOfShipOrdered = false;
             }
@@ -1651,7 +1653,7 @@ namespace Supremacy.Game
                 }
                 finally
                 {
-                    _text = "Step_1152:; Foreach _civM is done for > " + _civM.Civilization.Key;
+                    _text = "Step_1153:; " + DateTime.Now + " > Foreach _civM is done for > " + _civM.Civilization.Key;
                     Console.WriteLine(_text);
                     //GameLog.Client.General.DebugFormat(_text);
 
@@ -1972,7 +1974,7 @@ namespace Supremacy.Game
                 //GameEngine.LocationString(_colony.Location.ToString()) = GameEngine.LocationString(_fleet.Location.ToString());
 
                 CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner];
-                
+
 
                 string _singleShipDesign;
                 if (shipNum == 1)
@@ -2182,39 +2184,39 @@ namespace Supremacy.Game
                     }
 
 
-                        //Destroy ships due to financial problems
-                        if (_civM.DestroyOfShipOrdered == false && GameContext.Current.TurnNumber > 9)
+                    //Destroy ships due to financial problems
+                    if (_civM.DestroyOfShipOrdered == false && GameContext.Current.TurnNumber > 9)
+                    {
+                        if (_civM.MaintenanceCostLastTurn > _civM.TaxIncome * 5
+                        || _civM.Credits.CurrentValue + 1000 < (100 * _civM.AverageTechLevel))
                         {
-                            if (_civM.MaintenanceCostLastTurn > _civM.TaxIncome * 5
-                            || _civM.Credits.CurrentValue + 1000 < (100 * _civM.AverageTechLevel))
-                            {
-                                if (_fleet.Owner.Key == "BORG") { continue; }
+                            if (_fleet.Owner.Key == "BORG") { continue; }
 
-                                Ship ship = _fleet.Ships[0];
-                                
-                                _civM.DestroyOfShipOrdered = true;
+                            Ship ship = _fleet.Ships[0];
 
-                                string _objectIDText = ship.ObjectID.ToString() + " "; if (_objectIDText == "-1") _objectIDText = "";
+                            _civM.DestroyOfShipOrdered = true;
+
+                            string _objectIDText = ship.ObjectID.ToString() + " "; if (_objectIDText == "-1") _objectIDText = "";
 
 
-                                _text2 = /*_objectIDText + blank*/ "* " 
-                                    + ship.ObjectID + " "+ ship.Name + "* ( " + ship.ShipType + " ) ";
-                                // {0} > Ship {1} was destroyed for keeping credit costs low.
-                                _text = string.Format(ResourceManager.GetString("SITREP_SHIP_DESTROYED_DUE_TO_LOW_CREDITS"), GameEngine.LocationString(_fleet.Location.ToString()), _text2);
-                                //_text = "Empty? " + _text;
-                                Console.WriteLine("Step_4118:; Turn " + GameContext.Current.TurnNumber + " " + _text);
-                                //GameLog.Client.ShipsDetails.DebugFormat("shipDestroyed {0} Ship(s) went down a Black hole {1} {2}", shipsDestroyed, _fleet.Owner.Key, _fleet.Location);
+                            _text2 = /*_objectIDText + blank*/ "* "
+                                + ship.ObjectID + " " + ship.Name + "* ( " + ship.ShipType + " ) ";
+                            // {0} > Ship {1} was destroyed for keeping credit costs low.
+                            _text = string.Format(ResourceManager.GetString("SITREP_SHIP_DESTROYED_DUE_TO_LOW_CREDITS"), GameEngine.LocationString(_fleet.Location.ToString()), _text2);
+                            //_text = "Empty? " + _text;
+                            Console.WriteLine("Step_4118:; Turn " + GameContext.Current.TurnNumber + " " + _text);
+                            //GameLog.Client.ShipsDetails.DebugFormat("shipDestroyed {0} Ship(s) went down a Black hole {1} {2}", shipsDestroyed, _fleet.Owner.Key, _fleet.Location);
 
-                                _civM.SitRepEntries.Add(new ReportEntry_CoS(_fleet.Owner, _fleet.Location, _text, "", "", SitRepPriority.RedYellow));
+                            _civM.SitRepEntries.Add(new ReportEntry_CoS(_fleet.Owner, _fleet.Location, _text, "", "", SitRepPriority.RedYellow));
 
-                            ship.Destroy();  
-                            }
-                            //checked for maintenance cost especially for destroyed ships
-                            //        destroy just one ship per turnnumber
-
-                            //break;
+                            ship.Destroy();
                         }
-                    
+                        //checked for maintenance cost especially for destroyed ships
+                        //        destroy just one ship per turnnumber
+
+                        //break;
+                    }
+
 
                     fuelRange = _civM.MapData.GetFuelRange(_fleet.Location);
 
@@ -2527,7 +2529,7 @@ namespace Supremacy.Game
 
             //    //_civM_1.Assault_Target_CivList.Add(_civ2);
 
-            //    //if (_civM_1.Assault_TargetCiv == null)
+            //    //if (_civM_1.Assault_A_TargetCiv == null)
             //    //{
 
             //    if (_civ1.IsHuman)
@@ -2541,13 +2543,13 @@ namespace Supremacy.Game
             //    //if (_civM_1.Assault_Location != null
             //    //    && _civM_1.Assault_Accumulate_Location_1.ToString() != "(0, 0)")
             //    //{
-            //    //    Civilization _civ2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv.CivID].Civilization;
+            //    //    Civilization _civ2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv.CivID].Civilization;
             //    //    //_text += "SystemAssault Location 1 = " + _civM_1.Assault_Accumulate_Location_1 + ", ";
             //    //    _civM_1.SitRepEntries.Add(new ReportEntry_NoAction(_civ1
             //    //        , "Assault_Location= " + _civM_1.Assault_Location, "", "", SitRepPriority.Purple));
             //    //    // no center on Target
-            //    //    //_civM_1.SitRepEntries.Add(new ReportEntry_CoS(_civ1, GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv.CivID].HomeSystem.Location
-            //    //    //    , "SystemAssault TargetCiv = " + _civM_1.Assault_TargetCiv, "", "", SitRepPriority.Purple));
+            //    //    //_civM_1.SitRepEntries.Add(new ReportEntry_CoS(_civ1, GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv.CivID].HomeSystem.Location
+            //    //    //    , "SystemAssault TargetCiv = " + _civM_1.Assault_A_TargetCiv, "", "", SitRepPriority.Purple));
 
             //    //    //Diplomat _foreignPowerCiv2 = Diplomat.Get(_civ2);
             //    //    ForeignPower _foreignPowerCiv2 = _diplomatCiv1.GetForeignPower(_civ2);
@@ -2557,7 +2559,7 @@ namespace Supremacy.Game
             //    //    {
 
             //    //        // 
-            //    //        CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv.CivID];
+            //    //        CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv.CivID];
             //    //        UnitAI.GetBestSystemFor_AccumulateFor_SystemAttack(_civM_2.HomeSystem.Sector, _civM_1.HomeSystem.Sector, out Sector _sector);
             //    //        _civM_1.Assault_Accumulate_Sector_1 = _sector;
 
@@ -2600,16 +2602,16 @@ namespace Supremacy.Game
             //    //}
             //    //else
             //    //{
-            //    //    if (_civM_1.Assault_TargetCiv != null)
+            //    //    if (_civM_1.Assault_A_TargetCiv != null)
             //    //    {
-            //    //        string _targetCivtext = "Assault_TargetCiv is set to= " + _civM_1.Assault_TargetCiv.Name
+            //    //        string _targetCivtext = "Assault_A_TargetCiv is set to= " + _civM_1.Assault_A_TargetCiv.Name
             //    //            + " at " + _civM_1.HomeSystem.Location
             //    //            ;
             //    //        _civM_1.SitRepEntries.Add(new ReportEntry_NoAction(_civ1, _targetCivtext, "", "", SitRepPriority.Gray));
 
             //    //        if (_civM_1.Assault_Accumulate_Sector_1 != null)
             //    //        {
-            //    //            CivilizationManager _civM_temp = GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv];
+            //    //            CivilizationManager _civM_temp = GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv];
             //    //            UnitAI.GetBestSystemFor_AccumulateFor_SystemAttack(_civM_temp.HomeSystem.Sector, _civM_1.HomeSystem.Sector, out Sector _sector);
             //    //            _civM_1.Assault_Accumulate_Sector_1 = _sector;
             //    //            string _systemAssaultSector_Text = "Assault_Accumulate_Sector_1 is set to Sector " + _sector.ToString();
@@ -2637,9 +2639,9 @@ namespace Supremacy.Game
 
             //    //_diplomacyBasicsSummary_Text = "";
 
-            //    if (_civM_1.Assault_TargetCiv != null)
+            //    if (_civM_1.Assault_A_TargetCiv != null)
             //    {
-            //        _text = "Step_7729:; Assault_TargetCiv= " + _civM_1.Assault_TargetCiv.Name
+            //        _text = "Step_7729:; Assault_A_TargetCiv= " + _civM_1.Assault_A_TargetCiv.Name
             //                + " at " + _civM_1.HomeSystem.Location
             //                + " for " + _civM_1.Civilization.Key
             //                ;
@@ -2654,7 +2656,7 @@ namespace Supremacy.Game
         } // End of Do_13_Diplo
         #endregion
 
-        private void Assault_Accumulate_Location_1_Handle(CivilizationManager _civM_1)
+        public static void Assault_Accumulate_Location_1_Handle(CivilizationManager _civM_1)
         {
             string _text;
             Civilization _civ1 = _civM_1.Civilization;
@@ -2663,13 +2665,13 @@ namespace Supremacy.Game
                 && _civM_1.Assault_Accumulate_Location_1.ToString() != "(0, 0)")
             {
                 Diplomat _diplomatCiv1 = Diplomat.Get(_civ1);
-                Civilization _civ2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv.CivID].Civilization;
+                Civilization _civ2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv.CivID].Civilization;
                 //_text += "SystemAssault Location 1 = " + _civM_1.Assault_Accumulate_Location_1 + ", ";
                 _civM_1.SitRepEntries.Add(new ReportEntry_NoAction(_civ1
                     , "Assault_Location= " + _civM_1.Assault_Location, "", "", SitRepPriority.Purple));
                 // no center on Target
-                //_civM_1.SitRepEntries.Add(new ReportEntry_CoS(_civ1, GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv.CivID].HomeSystem.Location
-                //    , "SystemAssault TargetCiv = " + _civM_1.Assault_TargetCiv, "", "", SitRepPriority.Purple));
+                //_civM_1.SitRepEntries.Add(new ReportEntry_CoS(_civ1, GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv.CivID].HomeSystem.Location
+                //    , "SystemAssault TargetCiv = " + _civM_1.Assault_A_TargetCiv, "", "", SitRepPriority.Purple));
 
                 //Diplomat _foreignPowerCiv2 = Diplomat.Get(_civ2);
                 ForeignPower _foreignPowerCiv2 = _diplomatCiv1.GetForeignPower(_civ2);
@@ -2678,7 +2680,7 @@ namespace Supremacy.Game
                 if (_foreignPowerStatus != ForeignPowerStatus.AtWar)
                 {
 
-                    CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv.CivID];
+                    CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv.CivID];
                     UnitAI.GetBestSystemFor_AccumulateFor_SystemAttack(_civM_2.HomeSystem.Sector, _civM_1.HomeSystem.Sector, out Sector _sector);
                     _civM_1.Assault_Accumulate_Sector_1 = _sector;
 
@@ -2722,16 +2724,16 @@ namespace Supremacy.Game
             }
             else
             {
-                if (_civM_1.Assault_TargetCiv != null)
+                if (_civM_1.Assault_A_TargetCiv != null)
                 {
-                    string _targetCivtext = "Assault_TargetCiv is set to= " + _civM_1.Assault_TargetCiv.Name
+                    string _targetCivtext = "Assault_A_TargetCiv is set to= " + _civM_1.Assault_A_TargetCiv.Name
                         + " at " + _civM_1.HomeSystem.Location
                         ;
                     _civM_1.SitRepEntries.Add(new ReportEntry_NoAction(_civ1, _targetCivtext, "", "", SitRepPriority.Gray));
 
                     if (_civM_1.Assault_Accumulate_Sector_1 != null)
                     {
-                        CivilizationManager _civM_temp = GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv];
+                        CivilizationManager _civM_temp = GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv];
                         UnitAI.GetBestSystemFor_AccumulateFor_SystemAttack(_civM_temp.HomeSystem.Sector, _civM_1.HomeSystem.Sector, out Sector _sector);
                         _civM_1.Assault_Accumulate_Sector_1 = _sector;
                         string _systemAssaultSector_Text = "Assault_Accumulate_Sector_1 is set to Sector " + _sector.ToString();
@@ -2993,12 +2995,12 @@ namespace Supremacy.Game
 
             //        //var _nearest_target = _target_ColoniesLocations.Aggregate((l, r) => l.Value < r.Value ? l : r).Key;
 
-            //        //_civM_1.Assault_TargetCiv = _nearest_target;
+            //        //_civM_1.Assault_A_TargetCiv = _nearest_target;
             //        //_text = "Step_7737:; Do_13_Diplomacy > "
             //        //    + "AtWar > nearest Target: "
             //        //    + _civ1 + " at " + _civM_1.HomeSystem.Location + "; vs ; "
             //        //    + _civ2 + " at " + _civM_2.HomeSystem.Location
-            //        //    //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+            //        //    //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
             //        //    + ", Distance= " + MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_2.HomeSystem.Location)
             //        //    //+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
@@ -3015,13 +3017,13 @@ namespace Supremacy.Game
             //            if (_item.Value < _minValue)
             //            {
             //                _minValue = _item.Value;
-            //                _civM_1.Assault_TargetCiv = _item.Key;
+            //                _civM_1.Assault_A_TargetCiv = _item.Key;
 
             //                _text = "Step_7736:; Do_13_Diplomacy > "
             //                            + "AtWar > nearest Target: "
             //                            + _civ1 + " at " + _civM_1.HomeSystem.Location + "; vs ; "
             //                            + _civ2 + " at " + _civM_2.HomeSystem.Location
-            //                            //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+            //                            //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
             //                            + ", Distance= " + MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_2.HomeSystem.Location)
             //                            //+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
@@ -3067,11 +3069,11 @@ namespace Supremacy.Game
             //    //// doubled))
             //    //if (l.Value < r.Value)
             //    //{
-            //    //    _civM_1.Assault_TargetCiv = _target_ColoniesLocations.Aggregate((l, r) => l).Key;
+            //    //    _civM_1.Assault_A_TargetCiv = _target_ColoniesLocations.Aggregate((l, r) => l).Key;
             //    //}
             //    //else
             //    //{
-            //    //    _civM_1.Assault_TargetCiv = _target_ColoniesLocations.Aggregate((l, r) => r).Key;
+            //    //    _civM_1.Assault_A_TargetCiv = _target_ColoniesLocations.Aggregate((l, r) => r).Key;
             //    //}
 
 
@@ -3797,48 +3799,48 @@ namespace Supremacy.Game
                         //_civM.Research.Report_Research_Distribution(_civM);
 
                         if (_new_total > 1.01f)
+                        {
+                            for (int j = 0; j < 6; j++)
                             {
-                                for (int j = 0; j < 6; j++)
-                                {
 
-                                    float _new_value = (100 / 7 + (+5 - j)) / 100f;
-                                    _civM.Research.Distributions[j].SetValueInternal(_new_value);
-                                }
-
+                                float _new_value = (100 / 7 + (+5 - j)) / 100f;
+                                _civM.Research.Distributions[j].SetValueInternal(_new_value);
                             }
-
-                            if (_new_total < 0f)
-                            {
-                                for (int j = 0; j < 6; j++)
-                                {
-
-                                    float _new_value = (100 / 7 + (5 - j)) / 100f;
-                                    _civM.Research.Distributions[j].SetValueInternal(_new_value);
-
-                                    _civM.Research.Report_Research_Distribution(_civM); 
-        //                            _text = "Step_3776:; Research "
-
-        //+ "; R1= " + _civM.Research.Distributions[0].Value
-        //+ "; R2= " + _civM.Research.Distributions[1].Value
-        //+ "; R3= " + _civM.Research.Distributions[2].Value
-        //+ "; R4= " + _civM.Research.Distributions[3].Value
-        //+ "; R5= " + _civM.Research.Distributions[4].Value
-        //+ "; R6= " + _civM.Research.Distributions[5].Value
-        //+ "  for " + _civM.A_Info_CivM
-        
-        //;
-        //                            Console.WriteLine(_text);
-                                }
-
-                            }
-
-                            //}
-                            //_available_redistribute = 0;
 
                         }
 
+                        if (_new_total < 0f)
+                        {
+                            for (int j = 0; j < 6; j++)
+                            {
 
-                    
+                                float _new_value = (100 / 7 + (5 - j)) / 100f;
+                                _civM.Research.Distributions[j].SetValueInternal(_new_value);
+
+                                _civM.Research.Report_Research_Distribution(_civM);
+                                //                            _text = "Step_3776:; Research "
+
+                                //+ "; R1= " + _civM.Research.Distributions[0].Value
+                                //+ "; R2= " + _civM.Research.Distributions[1].Value
+                                //+ "; R3= " + _civM.Research.Distributions[2].Value
+                                //+ "; R4= " + _civM.Research.Distributions[3].Value
+                                //+ "; R5= " + _civM.Research.Distributions[4].Value
+                                //+ "; R6= " + _civM.Research.Distributions[5].Value
+                                //+ "  for " + _civM.A_Info_CivM
+
+                                //;
+                                //                            Console.WriteLine(_text);
+                            }
+
+                        }
+
+                        //}
+                        //_available_redistribute = 0;
+
+                    }
+
+
+
 
 
 
@@ -4309,10 +4311,10 @@ namespace Supremacy.Game
                                     _sectorClaims.AddClaim(location, _civ, claimWeight);
                                     _text = "Step_7612:; claimWeight= " + GameEngine.Do_x_Digit_String(4, claimWeight.ToString())
                                         + " for Colony= " + GameEngine.LocationString(location.ToString())
-                                        + " " + _colony.Name 
+                                        + " " + _colony.Name
                                         + ", Pop= " + _colony.Population.CurrentValue
                                         + " / by " + MapLocation.GetDistance(location, _colony.Location) + 1
-                                        + ", Owner= " + _civ.Key 
+                                        + ", Owner= " + _civ.Key
 
                                         ;
                                     Write_Console(_text);
@@ -4332,11 +4334,11 @@ namespace Supremacy.Game
                                         {
                                             if (_sectorClaims.GetOwner(fleet.Location) == _civ)
                                             {
-                                                _text = "NonAggression Treaty violated for " + _civ + " vs " +_civ2;
+                                                _text = "NonAggression Treaty violated for " + _civ + " vs " + _civ2;
                                                 Console.WriteLine(_text);
                                                 //GameLog.Core.DiplomacyDetails.DebugFormat("Got NonAggression Treaty for {0} vs {1}, trying for regard trust change and cancel treaties", _civ.Key, _civ2.Key);
-                                                DiplomacyHelper.ApplyRegardChange("NonAggression Treaty violated", -40,_civ, _civ2);
-                                                DiplomacyHelper.Apply_TrustChange("NonAggression Treaty violated", -40,_civ, _civ2);
+                                                DiplomacyHelper.ApplyRegardChange("NonAggression Treaty violated", -40, _civ, _civ2);
+                                                DiplomacyHelper.Apply_TrustChange("NonAggression Treaty violated", -40, _civ, _civ2);
                                                 //var activeAgreements = GameContext.Current.AgreementMatrix[_civ.CivID, _civ2.CivID];
                                                 /* cancel all agreements */
                                                 //while (activeAgreements.Count > 0)
@@ -5452,7 +5454,7 @@ namespace Supremacy.Game
                             _global_morale_by_buildings -= 1;
                             _text = "Empire: Morale decreased due to deficit of credits"
                             + ": OneTurnLimit= " + _incomeLowerLimit
-                            + " (actual " + _civM.Credits.CurrentChange 
+                            + " (actual " + _civM.Credits.CurrentChange
                             + " )"
                             + " or by TreasuryLimit= " + _creditsLowerLimit
                             + " (actual " + _civM.Credits.CurrentValue + " )"
@@ -6609,7 +6611,7 @@ namespace Supremacy.Game
 
                     try
                     {
-                        _text = "Step_9781:; "+DateTime.Now+" > next > DiplomatAI.Do_0_Turn_Unit(_civ);";
+                        _text = "Step_9781:; " + DateTime.Now + " > next > DiplomatAI.Do_0_Turn_Unit(_civ);";
                         if (_writeDirectly) Console.WriteLine(_text);
                         DiplomatAI.DoTurn(_civ);
                     }
@@ -6629,7 +6631,7 @@ namespace Supremacy.Game
                     {
                         if (DiplomacyHelper.IsIndependent(_civ))
                         {
-                            _text = "Step_9785:; "+DateTime.Now+" > next > ColonyAI.Do_0_Turn_Unit(_civ);";
+                            _text = "Step_9785:; " + DateTime.Now + " > next > ColonyAI.Do_0_Turn_Unit(_civ);";
                             if (_writeDirectly) Console.WriteLine(_text);
                             ColonyAI.DoTurn(_civ);
                         }
@@ -6647,7 +6649,7 @@ namespace Supremacy.Game
                     {
                         if (DiplomacyHelper.IsIndependent(_civ))
                         {
-                            _text = "Step_9783:; "+DateTime.Now+" > next > ColonyAI.Do_0_Turn_Unit(_civ);";
+                            _text = "Step_9783:; " + DateTime.Now + " > next > ColonyAI.Do_0_Turn_Unit(_civ);";
                             if (_writeDirectly) Console.WriteLine(_text);
 
 
@@ -6667,7 +6669,7 @@ namespace Supremacy.Game
                     {
                         if (DiplomacyHelper.IsIndependent(_civ))
                         {
-                            _text = "Step_9785:; "+DateTime.Now+" > nextext > ColonyAI.Do_0_Turn_Unit(_civ);";
+                            _text = "Step_9785:; " + DateTime.Now + " > nextext > ColonyAI.Do_0_Turn_Unit(_civ);";
                             if (_writeDirectly) Console.WriteLine(_text);
 
                             UnitAI.Do_0_Turn_Unit(_civ);
@@ -6782,13 +6784,13 @@ namespace Supremacy.Game
 
                 int _ships_count = 0;
 
-                if (_combat[i].Ships_Combat != null) { _ships_count += _combat[i].Ships_Combat.Count;}
-                if (_combat[i].Ships_NonCombat != null) { _ships_count += _combat[i].Ships_NonCombat.Count;}
-                if (_combat[i].Ships_Assimilated != null) { _ships_count += _combat[i].Ships_Assimilated.Count;}
+                if (_combat[i].Ships_Combat != null) { _ships_count += _combat[i].Ships_Combat.Count; }
+                if (_combat[i].Ships_NonCombat != null) { _ships_count += _combat[i].Ships_NonCombat.Count; }
+                if (_combat[i].Ships_Assimilated != null) { _ships_count += _combat[i].Ships_Assimilated.Count; }
 
-                    _text += _ships_count + " ships";
-                    if (_ships_count > 1)
-                        _text += ResourceManager.GetString("PLURAL_S"); // plural s
+                _text += _ships_count + " ship";
+                if (_ships_count > 1)
+                    _text += ResourceManager.GetString("PLURAL_S"); // plural s
 
 
                 if (_combat[i].Station != null)
@@ -6805,7 +6807,7 @@ namespace Supremacy.Game
                     new ReportEntry_CoS(_combat[i].Owner, _combat[i].Location, _text, "", "", SitRepPriority.RedYellow));
             }
 
-            _text = "Step_0876:; " + _text;
+            _text = "Step_0876:; > cEngine > " + _text;
             if (_writeDirectly) Console.WriteLine(_text);
 
             CombatOccurring?.Invoke(_combat);
@@ -6947,6 +6949,40 @@ namespace Supremacy.Game
             return civM;
         }
 
+        public static string Report_Assault_Values(CivilizationManager _civM)
+        {
+            string _newline = Environment.NewLine;
+
+            string _text = _newline + "Step_7655:; " + _civM.Civilization.Key
+                    //+ "-Ships-Overview ( Available / Needed / Ordered ) for "
+                    + _newline + "_civM.Assault_A_Info= " + _civM.Assault_A_Info
+                    //+ _newline + "_civM.Assault_A_TargetCiv= " + _civM.Assault_A_TargetCiv
+                    //+ _newline + "_civM.Assault_Location= " + _civM.Assault_Location
+                    + _newline + "_civM.Assault_Value_Defense_and_Distance= " + _civM.Assault_Value_Defense_and_Distance
+                    + _newline + "_civM.Assault_DefenseValue= " + _civM.Assault_DefenseValue
+                    //+ _newline + "_civM.Assault_Attack_Value_at_Accumulate= " + _civM.Assault_Attack_Value_at_Accumulate
+                    + _newline + "_civM.Assault_Attack_Value_GroundCombat= " + _civM.Assault_Attack_Value_GroundCombat
+                    + _newline + "_civM.Assault_Accumulate_Location_1= " + _civM.Assault_Accumulate_Location_1
+
+                    //+ _newline + "_civM.Assault_Accumulate_Location_1= " + _civM.Assault_Accumulate_Location_1
+
+
+                    ;
+
+            if (true)
+            {
+                //Console.WriteLine(_text);
+            }
+
+            if (_civM.Civilization.IsHuman)
+            {
+                Console.WriteLine(_text);
+                //Debugger.Break();  // Check all ships > Available / Needed / Ordered
+                //Console.WriteLine(_text);
+            }
+            return _text;
+        }
+
         public static string LocationString(string _in_text)//, out string _out_text) // changes 1 numeric to 2 numeric
         {
             string _out_text = _in_text/*.ToString()*/;
@@ -6973,7 +7009,7 @@ namespace Supremacy.Game
             return _out_text;
         }
 
-        
+
 
         public static string BoolString_x5(string _in_text)//, out string _out_text) // changes 1 numeric to 2 numeric
         {

@@ -8,11 +8,9 @@
 // All other rights reserved.
 
 using Supremacy.Game;
-using Supremacy.Orbitals;
 using Supremacy.Utility;
 using Supremacy.VFS;
 using System;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 
@@ -39,9 +37,9 @@ namespace Supremacy.Resources
         private static readonly GameMod _commandLineMod;
         private static readonly IVfsService _vfsService;
 
-        [NonSerialized]
-        private static string _text;
-        private static string _newline = Environment.NewLine;
+        //[NonSerialized]
+        //private static string _text;
+        //private static string _newline = Environment.NewLine;
 
         public static string WorkingDirectory { get; private set; }
 
@@ -59,7 +57,7 @@ namespace Supremacy.Resources
                 GameContext gameContext = GameContext.Peek();
                 if (gameContext != null)
                 {
-                    _text += _text + gameContext.GameMod.ToString(); // Dummy, do not remove
+                    //_text += _text + gameContext.GameMod.ToString(); // Dummy, do not remove
                     return gameContext.GameMod;
                 }
                 //GameLog.Print("GameMod CurrentMod is null");
@@ -73,6 +71,8 @@ namespace Supremacy.Resources
         {
             WorkingDirectory = PathHelper.GetWorkingDirectory();
             _vfsService = new VfsService();
+            string _newline = Environment.NewLine;
+            string _text = "";
 
             ReadOnlyHardDiskSource defaultSource = new ReadOnlyHardDiskSource(
                 "Default",
@@ -249,52 +249,56 @@ namespace Supremacy.Resources
             return;
         }
 
-        public static string GetString(string key)
+        public static string GetString(string _key)
         {
+            //works
+            //string _text = "Step_9483:; " + DateTime.Now + " > GetString for= " + _key;
+            //Console.WriteLine(_text);
+
             string result = null;
             if (_localStrings != null)
             {
-                result = _localStrings[key];
+                result = _localStrings[_key];
             }
 
             if (result == null)
             {
-                result = _defaultStrings[key];
+                result = _defaultStrings[_key];
             }
 
-            return result ?? key;
+            return result ?? _key;
         }
 
-        //public static string Get_DE_String(string key)
+        //public static string Get_DE_String(string _key)
         //{
         //    string result = null;
         //    if (_GermanStrings != null)
         //    {
-        //        result = _GermanStrings[key];
+        //        result = _GermanStrings[_key];
         //    }
 
         //    if (result == null)
         //    {
-        //        result = _defaultStrings[key];
+        //        result = _defaultStrings[_key];
         //    }
 
-        //    return result ?? key;
+        //    return result ?? _key;
         //}
 
-        //public static string Get_FR_String(string key)
+        //public static string Get_FR_String(string _key)
         //{
         //    string result = null;
         //    //if (_FrenchStrings != null)
         //    //{
-        //    //    result = _FrenchStrings[key];
+        //    //    result = _FrenchStrings[_key];
         //    //}
 
         //    if (result == null)
         //    {
-        //        result = _defaultStrings[key];
+        //        result = _defaultStrings[_key];
         //    }
 
-        //    return result ?? key;
+        //    return result ?? _key;
         //}
 
         public static string GetResourcePath(string path)

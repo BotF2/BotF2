@@ -24,7 +24,6 @@ using Supremacy.Xna;
 using System;
 using System.ComponentModel;
 using System.Linq;
-using System.Security.Policy;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -107,7 +106,7 @@ namespace Supremacy.UI
             BlueStarImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/Sun_Orange.png";
-            
+
             OrangeStarImage = ImageCache.Current.Get(uri);
             //OrangeStarImage = new CachedBitmap(
             //    new BitmapImage(
@@ -119,7 +118,7 @@ namespace Supremacy.UI
             OrangeStarImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/Sun_Red.png";
-            
+
             RedStarImage = ImageCache.Current.Get(uri);
             //RedStarImage = new CachedBitmap(
             //    new BitmapImage(
@@ -131,7 +130,7 @@ namespace Supremacy.UI
             RedStarImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/Sun_White.png";
-            
+
             WhiteStarImage = ImageCache.Current.Get(uri);
             //WhiteStarImage = new CachedBitmap(
             //    new BitmapImage(
@@ -143,7 +142,7 @@ namespace Supremacy.UI
             WhiteStarImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/Sun_Yellow.png";
-            
+
             YellowStarImage = ImageCache.Current.Get(uri);
             //YellowStarImage = new CachedBitmap(
             //    new BitmapImage(
@@ -203,7 +202,7 @@ namespace Supremacy.UI
             QuasarImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/RadioPulsar.png";
-            
+
             RadioPulsarImage = ImageCache.Current.Get(uri);
             //RadioPulsarImage = new CachedBitmap(
             //    new BitmapImage(
@@ -215,7 +214,7 @@ namespace Supremacy.UI
             RadioPulsarImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/Wormhole.png";
-            
+
 
             WormholeImage = ImageCache.Current.Get(uri);
             //WormholeImage = new CachedBitmap(
@@ -228,7 +227,7 @@ namespace Supremacy.UI
             WormholeImage.Freeze();
 
             uri = "Resources/Images/UI/Stars/Map/XRayPulsar.png";
-            
+
             XRayPulsarImage = ImageCache.Current.Get(uri);
             //XRayPulsarImage = new CachedBitmap(
             //    new BitmapImage(
@@ -240,7 +239,7 @@ namespace Supremacy.UI
             XRayPulsarImage.Freeze();
 
             uri = "Resources/Images/UI/ScreenIcons/food.png";
-            
+
             FoodBonusImage = ImageCache.Current.Get(uri);
             //FoodBonusImage = new CachedBitmap(
             //    new BitmapImage(
@@ -263,7 +262,7 @@ namespace Supremacy.UI
             EnergyBonusImage.Freeze();
 
             uri = "Resources/Images/UI/ScreenIcons/dilithium.png";
-            
+
             DilithiumBonusImage = ImageCache.Current.Get(uri);
             //DilithiumBonusImage = new CachedBitmap(
             //    new BitmapImage(
@@ -482,6 +481,7 @@ namespace Supremacy.UI
             }
             else if (system != null)
             {
+                bool _addGermanText = AddGermanTextSetting();
                 switch (system.StarType)
                 {
                     case StarType.BlackHole:
@@ -675,6 +675,11 @@ namespace Supremacy.UI
             _ = _grid.Children.Add(statsPanel);
         }
 
+        public bool AddGermanTextSetting()
+        {
+            return ClientSettings.Current.AddGermanText;
+        }
+
         private void DisplayVisuals(StarSystem system)
         {
             //GameLog.Client.UI.DebugFormat("DisplayVisuals for {0} {1}", system.Location, system.Name);
@@ -820,8 +825,8 @@ namespace Supremacy.UI
                     //Image starImage = new Image { Source = system.StarType };
                     //star = starImage;
                 }
-            
-                
+
+
             }
 
             if (system.StarType == StarType.Nebula)

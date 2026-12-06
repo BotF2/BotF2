@@ -9,7 +9,6 @@
 
 using Microsoft.Practices.ServiceLocation;
 using Supremacy.Annotations;
-using Supremacy.Client.Context;
 using Supremacy.Client.Services;
 using Supremacy.Collections;
 using Supremacy.Combat;
@@ -353,7 +352,7 @@ namespace Supremacy.WCF
 
             if (_playerInfo.Count > 0)
             {
-                if (!TryProcessTurn() && (_combatEngine != null) && _combatEngine.Ready)
+                if (!TryProcessTurn() && (_combatEngine != null) && _combatEngine.CombatEngine_Ready)
                 {
                     _ = ((Action<CombatEngine>)TryResumeCombat).ToAsync()(_combatEngine);
                 }
@@ -565,7 +564,7 @@ namespace Supremacy.WCF
                 //            }
                 //            catch (Exception e) //ToDo: Just log or additional handling necessary?
                 //            {
-                                
+
                 //                Console.WriteLine(e);
                 //                GameLog.Server.General.Error(e);
                 //                Debugger.Break();
@@ -635,8 +634,8 @@ namespace Supremacy.WCF
 
                 await SendTurnFinishedNotificationsAsync().ConfigureAwait(false);
 
-            _text = "Step_0678:; AI processing time= " + stopwatch.Elapsed;
-            Console.WriteLine(_text);
+                _text = "Step_0678:; AI processing time= " + stopwatch.Elapsed;
+                Console.WriteLine(_text);
             }
             finally
             {
@@ -1548,7 +1547,7 @@ namespace Supremacy.WCF
                         //GameLog.Client.CombatDetails.DebugFormat("Problem with null in SubmitOrders(orders)"); 
                     }
 
-                    if (_combatEngine != null && _combatEngine.Ready)
+                    if (_combatEngine != null && _combatEngine.CombatEngine_Ready)
                     {
                         TryResumeCombat(_combatEngine);
                     }
@@ -1556,7 +1555,7 @@ namespace Supremacy.WCF
             }
             catch (Exception e)
             {
-                _text = "Step_7879:; null reference old closed issue #164 {0} appears not to crash code > " 
+                _text = "Step_7879:; null reference old closed issue #164 {0} appears not to crash code > "
                     + orders.ToString()
                     + e;
                 Console.WriteLine(_text);
@@ -1636,7 +1635,7 @@ namespace Supremacy.WCF
         private void SendCombatUpdateCallback(CombatEngine engine, CombatUpdate update)
         {
             string _text = "Step_3027:; SendCombatUpdateCallback ...";
-            //Console.WriteLine(_text);
+            Console.WriteLine(_text);
             //GameLog.Client.GameData.DebugFormat(_text);
 
             GameContext.PushThreadContext(_game);
@@ -1654,8 +1653,8 @@ namespace Supremacy.WCF
             else if (!engine.IsCombatOver && !update.Owner.IsHuman && update.RoundNumber < 2)
             {
                 // works   GameLog.Server.Combat.DebugFormat("Generating fake order for {0}", update.Owner.Name);
-                CombatAssets ownerAssets = update.FriendlyAssets.FirstOrDefault(friendlyAssets => friendlyAssets.Owner == update.Owner);
-                CombatAssets enemyAssets = update.HostileAssets.FirstOrDefault(hostileAssets => hostileAssets.Owner != update.Owner);
+                CombatAssets ownerAssets = update.Assets_Friendly.FirstOrDefault(friendlyAssets => friendlyAssets.Owner == update.Owner);
+                CombatAssets enemyAssets = update.Assets_Hostile.FirstOrDefault(hostileAssets => hostileAssets.Owner != update.Owner);
 
                 if (ownerAssets == null)
                 {
@@ -1704,7 +1703,7 @@ namespace Supremacy.WCF
                 {
                     lock (engine.SyncLock)
                     {
-                        if (engine.Ready)
+                        if (engine.CombatEngine_Ready)
                         {
                             engine.ResolveCombatRound();
                         }

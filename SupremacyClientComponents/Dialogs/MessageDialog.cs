@@ -165,6 +165,12 @@ namespace Supremacy.Client.Dialogs
 
         public static MessageDialogResult Show(object content, MessageDialogButtons buttons)
         {
+            string _text = "";
+
+            _text = "Step_1623:; ShowDialog" + buttons
+
+                ;
+            Console.WriteLine(_text);
             return Show(null, content, buttons);
         }
 
@@ -172,6 +178,14 @@ namespace Supremacy.Client.Dialogs
         {
             MessageDialog dialog = new MessageDialog { Header = header, Content = content, Buttons = buttons };
             bool? dialogResult = dialog.ShowDialog();
+
+            string _text = "";
+
+            _text = "Step_1621:; ShowDialog" + header + buttons
+
+                ;
+            Console.WriteLine(_text);
+
             //dialog.FontSize = 16;
             if (!dialogResult.HasValue)
             {

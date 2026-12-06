@@ -98,6 +98,19 @@ namespace Supremacy.IO.Compression
 
         public static byte[] Compress(MemoryStream source)
         {
+            // 
+            //MemoryStream source = GetMemoryStream();
+            source.Position = 0; // An den Anfang springen
+
+            //using (StreamReader reader = new StreamReader(source, Encoding.UTF8))
+            //{
+            //    string result = reader.ReadToEnd();
+            //    //Console.WriteLine("Step_1144:; MemoryStream= " + result);  // activating causes problems
+            //}
+
+            //string _text = "Step_1144:; MemoryStream= " + source.;
+            //Console.WriteLine(_text);
+
             byte[] destinationBuffer;
             byte[] workspaceBuffer;
             uint sourceOffset;

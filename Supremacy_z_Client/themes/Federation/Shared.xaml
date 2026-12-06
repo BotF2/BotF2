@@ -636,7 +636,9 @@
                 <xcdg:FixedCellPanel x:Name="PART_CellsHost"
                                      DockPanel.Dock="Left"
                                      Margin="{TemplateBinding BorderThickness}" />
-                <Rectangle Fill="{StaticResource BlueGradient_Top_Bottom}" />
+                <Rectangle Fill="{StaticResource BlueGradient_Top_Bottom}" >
+                  
+                </Rectangle>
               </DockPanel>
             </Decorator>
           </Grid>

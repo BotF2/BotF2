@@ -6,7 +6,6 @@
 //
 // All other rights reserved.
 
-using Supremacy.AI;
 using Supremacy.Annotations;
 using Supremacy.Buildings;
 using Supremacy.Collections;
@@ -120,7 +119,7 @@ namespace Supremacy.Game
 
         TechTreeMap TechTrees { get; }
 
-        StrategyDatabase StrategyDatabase { get; }
+        //StrategyDatabase StrategyDatabase { get; }
 
         /// <summary>
         /// Gets a double-keyed map of the diplomacy data for every pair of civilizations for the current game.
@@ -162,6 +161,7 @@ namespace Supremacy.Game
         private RaceDatabase _races;
         private UniverseManager _universe;
         private TechDatabase _techDatabase;
+
         [NonSerialized]
         private GameTables _game_tables;
         private ResearchMatrix _researchMatrix;
@@ -170,7 +170,7 @@ namespace Supremacy.Game
         private CivilizationPairedMap<IDiplomacyData> _diplomacyData;
         private AgreementMatrix _agreementMatrix;
         private CivilizationKeyedMap<Diplomat> _diplomats;
-        private StrategyDatabase _strategyDatabase;
+        //private StrategyDatabase _strategyDatabase;
         private ICollection<ScriptedEvent> _scriptedEvents;
         private DiplomacyDatabase _diplomacyDatabase;
 
@@ -195,143 +195,151 @@ namespace Supremacy.Game
             _text = "Step_3701: --------------------------------------------------";
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
             _text = "Step_3702:; ########### Serialising GameContext...";
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
             writer.Write(IsMultiplayerGame);
             _text = "Step_3707:; write > IsMultiplayerGame= " + IsMultiplayerGame;
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
             writer.WriteOptimized(_nextObjectId);
             _text = "Step_3712:; write > _nextObjectId= " + IsMultiplayerGame;
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteOptimized((ushort)_turnnumber);
             _text = "Step_3713:; write > _turnnumber= " + _turnnumber;
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_game_options);
             _text = "Step_3714:; write > _game_options= xx";// + IsMultiplayerGame;
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_gameMod);
             _text = "Step_3715:; write > _gameMod= " + _gameMod;
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_civilizations);
             _text = "Step_3716:; write > _civilizations...";// + IsMultiplayerGame;
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_civManagers);
             _text = "Step_3717:; write > _civManagers...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_races);
             _text = "Step_3718:; write > _races...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_universe);
             _text = "Step_3721:; write > _universe...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_techDatabase);
             _text = "Step_3725:; write > _techDatabase...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_researchMatrix);
             _text = "Step_3727:; write > _researchMatrix...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_sectorClaims);
             _text = "Step_3731:; write > _sectorClaims...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_techTrees);
             _text = "Step_3735:; write > _techTrees...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_diplomacyData);
             _text = "Step_3737:; write > _diplomacyData...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_agreementMatrix);
             _text = "Step_3741:; write > _agreementMatrix...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_diplomats);
             _text = "Step_3745:; write > _diplomats...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
-            writer.WriteObject(_strategyDatabase);
-            _text = "Step_3747:; write > _strategyDatabase...";// 
-            if (_write_serialized) Console.WriteLine(_text);
-            _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //writer.WriteObject(_strategyDatabase);
+            //_text = "Step_3747:; write > _strategyDatabase...";// 
+            //if (_write_serialized) Console.WriteLine(_text);
+            //_summary_write_serialized += _newline + _text;
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             writer.WriteObject(_scriptedEvents);
             _text = "Step_3751:; write > _scriptedEvents...";// 
             if (_write_serialized) Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
+            if (_diplomacyDatabase != null)
+            {
+                writer.WriteObject(_diplomacyDatabase);
+                _text = "Step_3755:; write > _diplomacyDatabase...";//             
+            }
+            else
+            {
+                _text = "Step_3756:; write > _diplomacyDatabase... NO because it was NULL";//   
+            }
 
-            writer.WriteObject(_diplomacyDatabase);
-            _text = "Step_3755:; write > _diplomacyDatabase...";// 
-            if (_write_serialized) Console.WriteLine(_text);
+            //if (_write_serialized) 
+            Console.WriteLine(_text);
             _summary_write_serialized += _newline + _text;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
         }
 
         public void DeserializeOwnedData(SerializationReader reader, object context)
@@ -416,9 +424,9 @@ namespace Supremacy.Game
                 _text = "Step_3970:; already read _diplomats.....";
                 Console.WriteLine(_text);
 
-                _strategyDatabase = reader.Read<StrategyDatabase>();
-                _text = "Step_3980:; already read _strategyDatabase.....";
-                Console.WriteLine(_text);
+                //_strategyDatabase = reader.Read<StrategyDatabase>();
+                //_text = "Step_3980:; already read _strategyDatabase.....";
+                //Console.WriteLine(_text);
 
                 _scriptedEvents = reader.Read<ICollection<ScriptedEvent>>();
                 _text = "Step_3985:; already read _scriptedEvents.....";
@@ -855,15 +863,35 @@ namespace Supremacy.Game
             {
                 //string _newline = Environment.NewLine;
                 string _diplomatsDatabase = DiplomacyDatabase.ToString();
-                string _strategyDatabase = StrategyDatabase.Count.ToString();
+                //string _strategyDatabase = StrategyDatabase.Count.ToString();
                 string _universe_MAP_height = Universe.Map.Height.ToString();
                 string _universe_MAP_width = Universe.Map.Width.ToString();
                 string _universe_MAP_sectors = Universe.Map.ToString();
-                string _universe_Objects = Universe.Objects.ToString();
+                //var _universe_Objects = Universe.Objects;
+
+                string _report_universe_objects = "";
+                //int i = 0;
+                foreach (var item in Universe.Objects)
+                {
+                    string _item_text = item.ToString();
+                    if (item.ObjectType == UniverseObjectType.Ship)
+                    {
+                        _item_text = "Ship " + _item_text;
+                    }
+
+                    _report_universe_objects += GameEngine.Do_x_Digit_String(5, item.ObjectID.ToString())
+                        //+ " = " + item.ToString()
+                        + " > " + GameEngine.LocationString(item.Location.ToString())
+                        + " > " + _item_text
+                        + Environment.NewLine;
+                    //i += 1;
+                }
+
+                //Debugger.Break();
 
                 string nl = Environment.NewLine;
                 string _report_gamecontext =
-                    $"Step_4002:; {DateTime.Now} > GameContext: " +
+                    $"Step_4004:; {DateTime.Now} > GameContext: {nl}" +
                     $"TurnNumber= {GameContext.Current.TurnNumber}, " +
                     $"IsMultiplayerGame= {IsMultiplayerGame}, " +
                     $"GameMod= {GameMod}, " +
@@ -881,14 +909,15 @@ namespace Supremacy.Game
                     $"ResearchMatrix= {ResearchMatrix}{nl}" +
                     $"ScriptedEvents= > mostly see > see ScriptedEvents.xml{nl}" +
                     $"SectorClaims= {SectorClaims}{nl}" +
-                    $"StrategyDatabase.Count= {_strategyDatabase} > always 0 ?{nl}" +
-                    $"TechDatabase= > see TechObj_x_*.xml{TechDatabase}{nl}" +
+                    //$"StrategyDatabase.Count= {_strategyDatabase} > always 0 ?{nl}" +
+                    $"TechDatabase= > see TechObj_x_*.xml{nl}" +
                     $"TechTrees=  > see TechTrees.xml{nl}" +
-                    $"Universe= {Universe}{nl}" +
+                    $"Universe= {nl}{_report_universe_objects}{nl}" +
                     $"END of GameContext{nl}"
                 ;
-                return _report_gamecontext
-                    ;
+                //Debugger.Break();
+                return _report_gamecontext;
+
             }
         }
 
@@ -898,11 +927,11 @@ namespace Supremacy.Game
             internal set => _techTrees = value;
         }
 
-        public StrategyDatabase StrategyDatabase
-        {
-            get => _strategyDatabase;
-            internal set => _strategyDatabase = value;
-        }
+        //public StrategyDatabase StrategyDatabase
+        //{
+        //    get => _strategyDatabase;
+        //    internal set => _strategyDatabase = value;
+        //}
 
         /// <summary>
         /// Gets a double-keyed map of the diplomacy data for every pair of civilizations for the current game.
@@ -1345,7 +1374,7 @@ namespace Supremacy.Game
         /// </summary>
         private void Initialize()
         {
-            string _text = "Step_3003:; " + DateTime.Now + " > GameContext Initialize...";
+            string _text = "Step_3002:; " + DateTime.Now + " > GameContext Initialize...";
             Console.WriteLine(_text);
             GameLog.Client.GameData.DebugFormat(_text);
 
@@ -1379,7 +1408,10 @@ namespace Supremacy.Game
                 Console.WriteLine("TechTree loaded");
                 //GameLog.Client.GameData.DebugFormat("TechTree loaded");
 
-                _strategyDatabase = StrategyDatabase.Load();
+                //_strategyDatabase = StrategyDatabase.Load();   // I guess: never used and loading a null causes probleme
+                //Console.WriteLine("StrategyDatabase loaded");
+                //GameLog.Client.GameData.DebugFormat("StrategyDatabase loaded");
+
                 _scriptedEvents = new List<ScriptedEvent>();
 
                 _diplomacyDatabase = DiplomacyDatabase.Load();

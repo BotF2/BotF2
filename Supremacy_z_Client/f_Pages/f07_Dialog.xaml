@@ -622,9 +622,11 @@ RequestNavigate="DoLink"> Lokirrim </Hyperlink>
 -
 <Hyperlink NavigateUri="https://memory-alpha.fandom.com/wiki/Lurian" 
 RequestNavigate="DoLink"> Lurians </Hyperlink>
+            </TextBlock>
 
--
-<Hyperlink NavigateUri="https://memory-alpha.fandom.com/wiki/Malcorian" 
+            <TextBlock TextWrapping="Wrap">
+              M >
+              <Hyperlink NavigateUri="https://memory-alpha.fandom.com/wiki/Malcorian" 
 RequestNavigate="DoLink"> Malcorians </Hyperlink>
 
 -

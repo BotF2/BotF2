@@ -7,6 +7,17 @@
 //
 // All other rights reserved.
 
+using Microsoft.Practices.Unity;
+using Supremacy.Annotations;
+using Supremacy.Client.Views;
+using Supremacy.Economy;
+using Supremacy.Encyclopedia;
+using Supremacy.Game;
+using Supremacy.Orbitals;
+using Supremacy.Resources;
+using Supremacy.Tech;
+using Supremacy.Types;
+using Supremacy.Utility;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,21 +33,6 @@ using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-
-using Microsoft.Practices.Unity;
-
-using Supremacy.Annotations;
-using Supremacy.Client.Themes;
-using Supremacy.Client.Views;
-using Supremacy.Diplomacy;
-using Supremacy.Economy;
-using Supremacy.Encyclopedia;
-using Supremacy.Game;
-using Supremacy.Orbitals;
-using Supremacy.Resources;
-using Supremacy.Tech;
-using Supremacy.Types;
-using Supremacy.Utility;
 
 namespace Supremacy.Client
 {

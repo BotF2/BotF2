@@ -247,7 +247,7 @@ namespace Supremacy.Universe
             // new 2019-09-28: try to avoid crashes at TINY galaxies
             int minDistance = size / empireCount;
 
-            if (GameContext.Current.GameOptions.GalaxyShape == GalaxyShape.Elliptical 
+            if (GameContext.Current.GameOptions.GalaxyShape == GalaxyShape.Elliptical
                 || GameContext.Current.GameOptions.GalaxyShape == GalaxyShape.Cluster)
             {
                 minDistance--;
@@ -841,7 +841,7 @@ namespace Supremacy.Universe
 
             if (File.Exists(_fileName))
             {
-                _text = "Step_1259:; " + _fileName + " exists and will be overwritten !";
+                _text = "Step_1159:; " + _fileName + " exists and will be overwritten !";
                 Console.WriteLine(_text);
                 GameLog.Client.GameData.InfoFormat(_text);
                 //_ = MessageBox.Show(_text, "WARNING", MessageBoxButton.OK);
@@ -974,7 +974,7 @@ namespace Supremacy.Universe
             }
 
             _text =
-                "PlaceEmpireHomeworlds was done " 
+                "PlaceEmpireHomeworlds was done "
                 //+ empireCivs[index].Name
                 ////+ " placed at " + positions[iPosition]
                 //+ " as " + empireCivs[index].CivilizationType

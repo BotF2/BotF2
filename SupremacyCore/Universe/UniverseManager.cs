@@ -909,13 +909,13 @@ namespace Supremacy.Universe
             //if (_writeDirectly_Fleets) 
             Console.WriteLine(_text);
             //_colony_full_Report += _text + _newline;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
-            _text = "Step_3647:; Deserializing _homeColonyLookup...";
+            _text = "Step_3647:; " + DateTime.Now + " > Deserializing _homeColonyLookup...";
             //if (_writeDirectly_Fleets) 
             Console.WriteLine(_text);
             //_colony_full_Report += _text + _newline;
-            GameLog.Core.SaveLoad.DebugFormat(_text);
+            //GameLog.Core.SaveLoad.DebugFormat(_text);
 
 
             // no big result

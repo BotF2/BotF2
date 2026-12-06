@@ -39,11 +39,11 @@ namespace Supremacy.Client
     public partial class CombatWindow
     {
         private CombatUpdate _update;
-        private CombatAssets _playerAssets;
-        private CombatAssets _otherAssets;
+        private CombatAssets _Assets_player;
+        //private CombatAssets _Assets_others;
         private readonly IAppContext _appContext;
         private List<Civilization> _otherCivs; // this collection populates UI with 'other' civilizations found in the sector
-        private List<Civilization> _friendlyCivs; 
+        private List<Civilization> _friendlyCivs;
         // players civ and fight along side civs if any    
         //#pragma warning disable IDE0052 // Remove unread private members
         //private List<Civilization> OtherCivs = new List<Civilization> { }; // just a dummy to avoid: Error: 40 : BindingExpression path error:
@@ -119,8 +119,10 @@ namespace Supremacy.Client
             {
                 //_onlyFireIfFiredApp_1.ShortName = "Only Return Fire";
                 ShortName = ResourceManager.GetString("ONLY_RETURN_FIRE")
-                , CivID = 888
-                , Key = "Only Return Fire"
+                ,
+                CivID = 888
+                ,
+                Key = "Only Return Fire"
                 //, Image = @"Resources/Images/__unknown.png"
                 //TargetCiv1Status = "",
                 //TargetCiv2Status = ""
@@ -181,19 +183,19 @@ namespace Supremacy.Client
         }
 
 
-        private void HandleCombatUpdate(CombatUpdate update)
+        private void HandleCombatUpdate(CombatUpdate _update)
         {
-            _update = update;
+            this._update = _update;
             //_text_combatWindow = _newline; // dummy - just keep
             string _text = "";
 
             string _text_combatWindow = "Step_6787:; "
-                + GameEngine.LocationString( _update.Location.ToString())
+                + GameEngine.LocationString(this._update.Location.ToString())
                 + " > CombatID= " /*+ _update.CombatID + ": " + "Red Alert at "*/
 
-                + " > Friendly site= " + _update.FriendlyAssets.Count() 
+                + " > Friendly site= " + this._update.Assets_Friendly.Count()
                 + " - "
-                + _update.HostileAssets.Count() + " Hostile site "
+                + this._update.Assets_Hostile.Count() + " Hostile site "
                 ;
             //Console.WriteLine(_text_combatWindow);
             //GameLog.Client.EventsDetails.DebugFormat(_text_combatWindow);
@@ -204,83 +206,175 @@ namespace Supremacy.Client
             CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
 
 
-            foreach (CombatAssets assets in update.FriendlyAssets)
+            foreach (CombatAssets assets in _update.Assets_Friendly)
             {
                 if (assets.Owner == _appContext.LocalPlayer.Empire)
                 {
-                    _playerAssets = assets;
-                    _playerAssets.CombatID = _update.CombatID;
+                    _Assets_player = assets;
+                    _Assets_player.CombatID = this._update.CombatID;
                     // CombatAssets.CombatID has an internal setter; avoid setting it from the client assembly.
-                    // The combat ID should already be set by the source of the update. Do not attempt to assign here.
-                    break;
+                    // The combat ID should already be set by the source of the _update. Do not attempt to assign here.
+                    //break;
                 }
-                else
-                {
-                    _otherAssets = assets;
-                }
+                //else
+                //{
+                //    _Assets_others = assets;
+                //    //CombatHelper.CivName_GetOthers(assets);
+                //}
             }
 
-            if (_playerAssets == null)
-            {
-                _playerAssets = update.FriendlyAssets[0];
-            }
-            if (_otherAssets == null) // && update != null && update.HostileAssets.Count() >0)
-            {
-                _otherAssets = update.HostileAssets[0];
-            }
-
-            //FriendlyCivs.Add(update.FriendlyAssets[0].Owner); // test 
-
-            //OtherCivs.Add(update.HostileAssets[0].Owner); // test 
+            //if (_Assets_player == null)
+            //{
+            //    _Assets_player = _update.Assets_Friendly[0];
+            //}
 
 
-            //for (int i = 0; i < 4; i++)
+            //if (_Assets_others == null) // && _update != null && _update.Assets_Hostile.Count() >0)
+            //{
+            //    _Assets_others = _update.Assets_Hostile[0];
+            //}
+
+            //FriendlyCivs.Add(_update.Assets_Friendly[0].Owner); // test 
+
+            //OtherCivs.Add(_update.Assets_Hostile[0].Owner); // test 
+
+            //CombatHelper.CivName_GetOthers(_update.Assets_Hostile);
+            //CombatHelper.CivFirePowerText_GetOthers(_update.Assets_Hostile);
+
+            //if (_update.Assets_Hostile.Count > 0)
+            //{
+            //    CombatHelper.CivName_GetOthers(_update.Assets_Hostile);
+            //}
+
+            //foreach (var item in _update.)
             //{
 
             //}
 
-            DataContext = _update;
+
+            ;
+
+            int _i_max = _update.Assets_Hostile.Count;
+
+            for (int i = 0; i < _i_max; i++)
+            {
+                switch (i)
+                {
+                    case 0:
+                        _update._civ_right_1_Name = _update.Assets_Hostile[i].Owner.ToString();
+                        _update._civ_right_1_Insignia = _update._civ_right_1_Name;
+                        _update._civ_right_1_Insignia = _update._civ_right_1_Insignia.Replace(" ", "");
+                        if (_update.Owner != _update.Assets_Hostile[i].Owner)
+                        {
+                            _update._civ_right_1_Status = GameContext.Current.DiplomacyData[_update.Owner, _update.Assets_Hostile[i].Owner].Status.ToString();
+                        }
+                        else
+                        {
+                            _update._civ_right_1_Status = "Error";
+                        }
+
+                        break;
+                    case 1:
+                        _update._civ_right_2_Name = _update.Assets_Hostile[i].Owner.ToString();
+                        _update._civ_right_2_Insignia = _update._civ_right_2_Name;
+                        _update._civ_right_2_Insignia = _update._civ_right_2_Insignia.Replace(" ", "");
+                        _update._civ_right_2_Status = _update.Civ_right_2_Status;
+                        //if (_update.Owner != _update.Assets_Hostile[i].Owner)
+                        //{
+                        //    //_update._civ_right_2_Status = GameContext.Current.DiplomacyData[_update.Owner, _update.Assets_Hostile[i].Owner].Status.ToString();
+                        //}
+                        //else
+                        //{
+                        //    _update._civ_right_2_Status = "Error";
+                        //}
+                        break;
+                    case 2:
+                        _update._civ_right_3_Name = _update.Assets_Hostile[i].Owner.ToString();
+                        _update._civ_right_3_Insignia = _update._civ_right_3_Name;
+                        _update._civ_right_3_Insignia = _update._civ_right_3_Insignia.Replace(" ", "");
+                        _update._civ_right_3_Status = _update.Civ_right_3_Status;
+                        break;
+                    case 3:
+                        _update._civ_right_4_Name = _update.Assets_Hostile[i].Owner.ToString();
+                        _update._civ_right_4_Insignia = _update._civ_right_4_Name;
+                        _update._civ_right_4_Insignia = _update._civ_right_4_Insignia.Replace(" ", "");
+                        _update._civ_right_4_Status = _update.Civ_right_4_Status;
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
+            //if (_update.Civ_right_2_Insignia == "BlackInsignia") _update.Civ_right_2_FirePower_Text = "";
+            //if (_update.Civ_right_3_Insignia == "BlackInsignia") _update.Civ_right_3_FirePower_Text = "";
+            //if (_update.Civ_right_4_Insignia == "BlackInsignia") _update.Civ_right_4_FirePower_Text = "";
+
+
+
+            //if (_update.Assets_Hostile[i] == null)
+            //{
+            //    //List<CombatAssets> _assets;
+            //    //foreach (var item in _update.Assets_Hostile[i])
+            //    //{
+            //    //    _assets.Add(item);
+            //    //}
+            //    //= _update.Assets_Hostile[i].;
+            //    //CombatHelper.CivName_GetOthers(assets);
+            //    //_update._civ_right_1_FirePower_Text  = CombatHelper.CivFirePowerText_GetOthers(_update.Assets_Hostile[i]);
+
+            //    _update._civ_right_1_Name = _update.Assets_Hostile[i].Owner.ToString();
+            //    _update._civ_right_1_Insignia = _update._civ_right_1_Name;
+            //    _update._civ_right_1_Insignia = _update._civ_right_1_Insignia.Replace(" ", "");
+            //    //_civ_right_1_Name = _civNameList[i];
+            //    //Civ_right_1_FirePowers  0   int
+
+
+            //}
+            ////}
+
+            DataContext = this._update;
 
             SubHeader2Text.Text = string.Format(ResourceManager.GetString("COMBAT_TEXT_DURABILITY"));
 
             //, _update.Sector.Name);
 
             // as long as (relevant) hostileassets is not null
-            if (update.CombatUpdate_IsCombatOver)  // Combat is over
+            if (_update.CombatUpdate_IsCombatOver)  // Combat is over
             {
                 _text = "Step_3381:; Combat is over ";
                 //if (Write_Combat_Directly) Console.WriteLine(_text);x
                 DialogResult = true;
                 Close();
                 // -----------------------------------------------------
-                //if (update.CombatUpdate_IsCombatOver)
+                //if (_update.CombatUpdate_IsCombatOver)
                 //{
                 string _newline = Environment.NewLine;
                 //string _newline = Environment.NewLine;
 
                 Civilization _localPlayer = _appContext.LocalPlayer.Empire;
-                MapLocation _loc = update.Location;
+                MapLocation _loc = _update.Location;
 
 
 
 
-                //string _civ2 = "";
-                //if (update.CivName2 != "")
-                //{
-                //    _civ2 = update.CivName2;
-                //}
+                string _civ2 = "";
+                if (_update.Civ_right_2_Name != "")
+                {
+                    _civ2 = _update.Civ_right_2_Name;
+                }
 
-                //string _civ3 = "";
-                //if (update.CivName3 != "")
-                //{
-                //    _civ3 = update.CivName3;
-                //}
+                string _civ3 = "";
+                if (_update.Civ_right_3_Name != "")
+                {
+                    _civ3 = _update.Civ_right_3_Name;
+                }
 
-                //string _civ4 = "";
-                //if (update.CivName4 != "")
-                //{
-                //    _civ4 = update.CivName4;
-                //}
+                string _civ4 = "";
+                if (_update.Civ_right_4_Name != "")
+                {
+                    _civ4 = _update.Civ_right_4_Name;
+                }
 
                 //string _allFriendlyAssetsText = "";
 
@@ -288,24 +382,24 @@ namespace Supremacy.Client
                 //string _allHostileAssetsText = "";
 
 
-                string _resultHeaderText = _update.Owner.ToString().ToUpper() + ":  --- RESULT for  > Combat" // at = " + update.CombatID
-                                                                                                              //+ " Round= " + update.RoundNumber
-                    + " at " + update.Location.ToString()
+                string _resultHeaderText = this._update.Owner.ToString().ToUpper() + ":  --- RESULT for  > Combat" // at = " + _update.CombatID
+                                                                                                                   //+ " Round= " + _update.RoundNumber
+                    + " at " + _update.Location.ToString()
                     + " ---"
 
                     /*+ _newline*/
-                    //+ " > Durability " + update.FriendlyEmpireStrength + " vs " + update.AllHostileEmpireStrength
+                    //+ " > Durability " + _update.FriendlyEmpireStrength + " vs " + _update.AllHostileEmpireStrength
                     ; // + _newline
 
                 //string _resultText =
-                ////_update.Owner.ToString().ToUpper() + " > Combat" // at = " + update.CombatID
-                ////                              //+ " Round= " + update.RoundNumber
-                ////    + " at " + update.Location.ToString() /*+ _newline*/
-                ////    + " > Durability " + update.FriendlyEmpireStrength + " vs " + update.AllHostileEmpireStrength + _newline
+                ////_update.Owner.ToString().ToUpper() + " > Combat" // at = " + _update.CombatID
+                ////                              //+ " Round= " + _update.RoundNumber
+                ////    + " at " + _update.Location.ToString() /*+ _newline*/
+                ////    + " > Durability " + _update.FriendlyEmpireStrength + " vs " + _update.AllHostileEmpireStrength + _newline
                 //    "----------------------------------------------------------------------------------------------------------------"
-                ////    //+ update.CivFirePowers1 + " = " + update.CivFirePowers1Text + _newline
+                ////    //+ _update.Civ_right_1_FirePowers + " = " + _update.Civ_right_1_FirePower_Text + _newline
                 ////    //+ _newline + _update.Owner + _newline
-                ////    //+ _update.CivName1 + _newline
+                ////    //+ _update.Civ_right_1_Name + _newline
                 //    + _allFriendlyAssetsText + _newline
                 //    + _newline
                 //    + _allHostileAssetsText + _newline
@@ -325,19 +419,19 @@ namespace Supremacy.Client
 
 
 
-                string _combatText = "Red Alert at " + _update.Sector.Location + " > ";
-                if (_update.IsStandoff)
+                string _combatText = "Red Alert at " + this._update.Sector.Location + " > ";
+                if (this._update.IsStandoff)
                 {
                     _combatText += string.Format(ResourceManager.GetString("COMBAT_STANDOFF"));
                     HeaderText.Text = ResourceManager.GetString("COMBAT_HEADER") + " >>  "
                         + _text_combatWindow;
                     SubHeaderText.Text = string.Format(
                         ResourceManager.GetString("COMBAT_TEXT_STANDOFF"),
-                        _update.Sector.Name);
+                        this._update.Sector.Name);
                     _text_combatWindow += _combatText + " - no winner";
 
                     //CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
-                    _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, _update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
+                    _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, this._update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
 
                     //_player_civM.SitRepEntries.Add(new CombatSummarySitRepEntry(_player_civM.Civilization, _update.Sector.Location,
                     //    string.Format(ResourceManager.GetString("COMBAT_TEXT_STANDOFF"), _update.Sector.Name)));
@@ -345,7 +439,7 @@ namespace Supremacy.Client
 
 
                 }
-                else if (_playerAssets.HasSurvivingAssets || _playerAssets.Ships_Escaped.Count > 0)
+                else if (_Assets_player.HasSurvivingAssets || _Assets_player.Ships_Escaped.Count > 0)
                 {
                     _combatText += string.Format(ResourceManager.GetString("COMBAT_VICTORY"));
 
@@ -354,12 +448,12 @@ namespace Supremacy.Client
 
                     SubHeaderText.Text = string.Format(
                         ResourceManager.GetString("COMBAT_TEXT_VICTORY"),
-                        _update.Sector.Name);
+                        this._update.Sector.Name);
 
                     _text_combatWindow = _combatText + " - we were victorious !";
 
                     //CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
-                    _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, _update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
+                    _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, this._update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
                     Console.WriteLine("Step_6886:; " + _text_combatWindow);
                 }
                 else
@@ -371,7 +465,7 @@ namespace Supremacy.Client
 
                     SubHeaderText.Text = string.Format(
                         ResourceManager.GetString("COMBAT_TEXT_DEFEAT"),
-                        _update.Sector.Name);
+                        this._update.Sector.Name);
 
                     _text_combatWindow = _combatText + " - we were not victorious !";
 
@@ -379,7 +473,7 @@ namespace Supremacy.Client
 
 
                     //CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
-                    _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, _update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
+                    _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, this._update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
                     Console.WriteLine("Step_6888:; " + _text_combatWindow);
                 }
 
@@ -390,7 +484,7 @@ namespace Supremacy.Client
                                                                               //+ String.Format(ResourceManager.GetString("COMBAT_ROUND"), _update.RoundNumber);
                 SubHeaderText.Text = string.Format(
                     ResourceManager.GetString("COMBAT_TEXT_ENCOUNTER"),
-                    _update.Sector.Name);
+                    this._update.Sector.Name);
 
                 //_soundPlayer.PlayFile("Resources/SoundFX/REDALERT.ogg");
                 //SoundPlayer soundPlayer = new SoundPlayer("Resources/SoundFX/REDALERT.wav");
@@ -412,53 +506,53 @@ namespace Supremacy.Client
 
 
 
-            //if (CivFirePowers2 != 0) _otherFirePower += CivFirePowers2;
-            //if (update.CivFirePowers3 != 0) _otherFirePower += update.CivFirePowers3;
-            //if (update.CivFirePowers4 != 0) _otherFirePower += update.CivFirePowers4;
+            //if (Civ_right_2_FirePowers != 0) _otherFirePower += Civ_right_2_FirePowers;
+            //if (_update.Civ_right_3_FirePowers != 0) _otherFirePower += _update.Civ_right_3_FirePowers;
+            //if (_update.Civ_right_4_FirePowers != 0) _otherFirePower += _update.Civ_right_4_FirePowers;
 
-            //update.GetCivFirePowers
-            _text_combatWindow = GameEngine.LocationString(update.Location.ToString()) + " Red Alert > "
-                //+ " > our Fire_power_calculated: " + update.CivFirePowers1
-                //+ " vs " + update.CivFirePowers2
-                //+ " + " + update.CivFirePowers3
-                //+ " + " + update.CivFirePowers4
+            //_update.GetCivFirePowers
+            _text_combatWindow = GameEngine.LocationString(_update.Location.ToString()) + " Red Alert > "
+                //+ " > our Fire_power_calculated: " + _update.Civ_right_1_FirePowers
+                //+ " vs " + _update.Civ_right_2_FirePowers
+                //+ " + " + _update.Civ_right_3_FirePowers
+                //+ " + " + _update.Civ_right_4_FirePowers
 
                 //+ _text_combatWindow 
                 //+ _newline
                 ;
 
             //CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
-            _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, _update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
+            _player_civM.SitRepEntries.Add(new ReportEntry_CoS(_player_civM.Civilization, this._update.Sector.Location, _text_combatWindow, "", "", SitRepPriority.Red));
 
-            //_text_combatWindow = "Step_3456:; CombatID= " + update.CombatID + ": " + _text_combatWindow;
+            //_text_combatWindow = "Step_3456:; CombatID= " + _update.CombatID + ": " + _text_combatWindow;
             //Console.WriteLine(_text_combatWindow);
             //_combat_full_Report += _text_combatWindow + _newline;
 
             PopulateUnitTrees();
 
             //We need combat assets to be able to engage
-            EngageButton.IsEnabled = _update.FriendlyAssets.Any(fa => (fa.Ships_Combat.Count > 0) || (fa.Station != null));
+            EngageButton.IsEnabled = this._update.Assets_Friendly.Any(fa => (fa.Ships_Combat.Count > 0) || (fa.Station != null));
             //We need combat assets to be able to rush the opposition
-            RushButton.IsEnabled = _update.FriendlyAssets.Any(fa => fa.Ships_Combat.Count > 0);
+            RushButton.IsEnabled = this._update.Assets_Friendly.Any(fa => fa.Ships_Combat.Count > 0);
             //There needs to be transports in the opposition to be able to target them
-            TransportsButton.IsEnabled = _update.HostileAssets.Any(h => h.IsTransport);
+            TransportsButton.IsEnabled = this._update.Assets_Hostile.Any(h => h.IsTransport);
             //We need at least 3 ships to create a formation
-            FormationButton.IsEnabled = _update.FriendlyAssets.Any(fa => fa.Ships_Combat.Count >= 3);
+            FormationButton.IsEnabled = this._update.Assets_Friendly.Any(fa => fa.Ships_Combat.Count >= 3);
             //We need assets to be able to retreat
-            RetreatButton.IsEnabled = _update.FriendlyAssets.Any(fa => fa.Ships_Combat.Count > 0 || fa.Ships_NonCombat.Count > 0); // && fa.Owner != fa.Sector.Station.Owner);
+            RetreatButton.IsEnabled = this._update.Assets_Friendly.Any(fa => fa.Ships_Combat.Count > 0 || fa.Ships_NonCombat.Count > 0); // && fa.Owner != fa.Sector.Station.Owner);
             //Can hail
 
-            HailButton.IsEnabled = _update.FriendlyAssets.Any(fa => fa.Ships_Combat.Count > 0 || fa.Ships_NonCombat.Count > 0 || fa.Station != null); //(update.RoundNumber == 1);
+            HailButton.IsEnabled = this._update.Assets_Friendly.Any(fa => fa.Ships_Combat.Count > 0 || fa.Ships_NonCombat.Count > 0 || fa.Station != null); //(_update.RoundNumber == 1);
 
-            UpperButtonsPanel.Visibility = update.CombatUpdate_IsCombatOver ? Visibility.Collapsed : Visibility.Visible;
-            LowerButtonsPanel.Visibility = update.CombatUpdate_IsCombatOver ? Visibility.Collapsed : Visibility.Visible;
-            CloseButton.Visibility = update.CombatUpdate_IsCombatOver ? Visibility.Visible : Visibility.Collapsed;
+            UpperButtonsPanel.Visibility = _update.CombatUpdate_IsCombatOver ? Visibility.Collapsed : Visibility.Visible;
+            LowerButtonsPanel.Visibility = _update.CombatUpdate_IsCombatOver ? Visibility.Collapsed : Visibility.Visible;
+            CloseButton.Visibility = _update.CombatUpdate_IsCombatOver ? Visibility.Visible : Visibility.Collapsed;
             UpperButtonsPanel.IsEnabled = true;
             LowerButtonsPanel.IsEnabled = true;
 
 
 
-            if (!IsVisible && update.RoundNumber == 1)
+            if (!IsVisible && _update.RoundNumber == 1)
             {
                 _ = Dispatcher.BeginInvoke(DispatcherPriority.Normal, new NullableBoolFunction(ShowDialog));
             }
@@ -503,10 +597,11 @@ namespace Supremacy.Client
         private void PopulateUnitTrees()
         {
             ClearUnitTrees();
-            foreach (CombatAssets friendlyAssets in _update.FriendlyAssets)
+            foreach (CombatAssets friendlyAssets in _update.Assets_Friendly)
             {
 
                 List<Civilization> shootingPlayerCivs = new List<Civilization>();
+                string _text = "";
 
                 if (friendlyAssets.Station != null)
                 {
@@ -552,16 +647,18 @@ namespace Supremacy.Client
                 shootingPlayerCivs = shootingPlayerCivs.Distinct().ToList();
                 _friendlyCivs = shootingPlayerCivs;
                 ;
-                foreach (Civilization Friend in _friendlyCivs)
+                foreach (Civilization _friend in _friendlyCivs)
                 {
-                    _ = FriendCivilizationsItems.Items.Add(Friend); // a template for rach other civ
-                    GameLog.Core.Combat.DebugFormat("_friendlyCivs containing = {0}", Friend.ShortName);
+                    _ = FriendCivilizationsItems.Items.Add(_friend); // a template for rach other civ
+                    _text = "Step_5336:; cWindxaml.cs > _friendlyCivs containing = " + _friend.Key;
+                    Console.WriteLine(_text);
+                    //GameLog.Core.Combat.DebugFormat("_friendlyCivs containing = {0}", _friend.ShortName);
                 }
 
             }
 
             /* Hostile (others) Assets */
-            foreach (CombatAssets hostileAssets in _update.HostileAssets)
+            foreach (CombatAssets hostileAssets in _update.Assets_Hostile)
             {
 
                 List<Civilization> otherCivs = new List<Civilization>();
@@ -662,8 +759,8 @@ namespace Supremacy.Client
                 RushButton.IsEnabled = true;
                 TransportsButton.IsEnabled = true;
             }
-            TransportsButton.IsEnabled = _update.HostileAssets.Any(ha => ha.Ships_Combat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))))
-                || _update.HostileAssets.Any(ha => ha.Ships_NonCombat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))));
+            TransportsButton.IsEnabled = _update.Assets_Hostile.Any(ha => ha.Ships_Combat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))))
+                || _update.Assets_Hostile.Any(ha => ha.Ships_NonCombat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))));
 
         }
 
@@ -688,8 +785,8 @@ namespace Supremacy.Client
                 RushButton.IsEnabled = true;
                 TransportsButton.IsEnabled = true;
             }
-            TransportsButton.IsEnabled = _update.HostileAssets.Any(ha => ha.Ships_Combat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))))
-               || _update.HostileAssets.Any(ha => ha.Ships_NonCombat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))));
+            TransportsButton.IsEnabled = _update.Assets_Hostile.Any(ha => ha.Ships_Combat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))))
+               || _update.Assets_Hostile.Any(ha => ha.Ships_NonCombat.Any(ncs => (ncs.Source.OrbitalDesign.ShipType == "Transport") && ((ncs.Owner == _targeted_civ_1) || (ncs.Owner == _targeted_civ_2))));
         }
 
         private void OnOrderButtonClicked(object sender, RoutedEventArgs e)
@@ -725,13 +822,15 @@ namespace Supremacy.Client
                 order = CombatOrder.Retreat;
             }
 
+            CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
+
             string _text_combatWindow = /*"###########################" +*/
-                GameEngine.LocationString(_playerAssets.Location.ToString()) + " > Red Alert at " + _playerAssets.Sector
+                GameEngine.LocationString(_update.Location.ToString())
+                + " > Red Alert at " + _update.Sector
                 + " > Target 1: " + _targeted_civ_1.Name + ", 2: " + _targeted_civ_2.Name
                 + " > Player's choice: " + order /*+ " button was clicked by player "*/
                 ;
 
-            CivilizationManager _player_civM = GameContext.Current.CivilizationManagers[_appContext.LocalPlayer.CivID];
             _player_civM.SitRepEntries.Add(new ReportEntry_NoAction(_player_civM.Civilization
                 , _text_combatWindow, "", "", SitRepPriority.Yellow));
 
@@ -739,9 +838,9 @@ namespace Supremacy.Client
             UpperButtonsPanel.IsEnabled = false;
             LowerButtonsPanel.IsEnabled = false;
             // send targets before order - order updates
-            ClientCommands.SendCombatTarget1.Execute(CombatHelper.GenerateBlanketTargetPrimary(_playerAssets, _targeted_civ_1));
-            ClientCommands.SendCombatTarget2.Execute(CombatHelper.GenerateBlanketTargetSecondary(_playerAssets, _targeted_civ_2));
-            ClientCommands.SendCombatOrders.Execute(CombatHelper.GenerateBlanketOrders(_playerAssets, order));
+            ClientCommands.SendCombatTarget1.Execute(CombatHelper.GenerateBlanketTargetPrimary(_Assets_player, _targeted_civ_1));
+            ClientCommands.SendCombatTarget2.Execute(CombatHelper.GenerateBlanketTargetSecondary(_Assets_player, _targeted_civ_2));
+            ClientCommands.SendCombatOrders.Execute(CombatHelper.GenerateBlanketOrders(_Assets_player, order));
 
             _text_combatWindow = "Step_5389:; " + _text_combatWindow + " <<< ";
             Console.WriteLine(_text_combatWindow);

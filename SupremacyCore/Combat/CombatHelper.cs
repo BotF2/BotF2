@@ -56,7 +56,8 @@ namespace Supremacy.Combat
             return sectors.FirstOrDefault();
         }
 
-        public static string CivName_GetOthers(List<CombatAssets> _hostileAssets)
+        public static string CivName_GetOthers(IList<CombatAssets> _hostileAssets)
+        //public static string CivName_GetOthers(CombatAssets _hostileAssets)
         {
             //if (_civFirePowerList.Count > 0)
             //{
@@ -74,6 +75,8 @@ namespace Supremacy.Combat
             _civList = _civList.Distinct().ToList();
             _civNameList = _civNameList.Distinct().ToList();
 
+            //Debugger.Break();
+
             foreach (var item in _civList)
             {
                 Diplomat _diplomat = Diplomat.Get(item);
@@ -85,61 +88,66 @@ namespace Supremacy.Combat
             //_civStatusList = _civStatusList.Distinct().ToList();
 
 
-            string _civName1 = "";
-            string _civName2 = "";
-            string _civName3 = "";
-            string _civName4 = "";
+            //string _civName1 = "";
+            //string _civName2 = "";
+            //string _civName3 = "";
+            //string _civName4 = "";
 
-            string _civStatus2 = "";
-            string _civStatus3 = "";
-            string _civStatus4 = "";
+            //string _civStatus2 = "";
+            //string _civStatus3 = "";
+            //string _civStatus4 = "";
 
-            string _civInsigniaOther1 = "BlackInsignia";
-            string _civInsigniaOther2 = "BlackInsignia";
-            string _civInsigniaOther3 = "BlackInsignia";
-            string _civInsigniaOther4 = "BlackInsignia";
+            //string _civInsigniaOther1 = "BlackInsignia";
+            //string _civInsigniaOther2 = "BlackInsignia";
+            //string _civInsigniaOther3 = "BlackInsignia";
+            //string _civInsigniaOther4 = "BlackInsignia";
 
-            for (int i = 0; i < _civNameList.Count; i++)
-            {
-                if (_civNameList[i] != null)
-                {
-                    switch (i)  
+            //Debugger.Break();
 
-                    //if (i == 0) 
-                    {
-                        case 0:
-                        _civName1 = _civNameList[i]; 
-                        _civInsigniaOther1 = _civNameList[i]; 
-                        _civInsigniaOther1 = _civInsigniaOther1.Replace(" ", "");
-                            break;
-                        //}
-                        //if (i == 1)
-                        //{
-                        case 1:
-                            _civName2 = _civNameList[i];
-                        _civInsigniaOther2 = _civNameList[i]; _civInsigniaOther2 = _civInsigniaOther2.Replace(" ", "");
-                        _civStatus2 = _civStatusList[i - 1];
-                            //CivStatus2 = _civStatus2;
-                            break;
-                    //}
-                    //if (i == 2)
-                    //{
-                        case 2:
-                            _civName3 = _civNameList[i];
-                        _civInsigniaOther3 = _civNameList[i - 1]; _civInsigniaOther3 = _civInsigniaOther3.Replace(" ", "");
-                        //_civStatus3 = CivStatus3;
-                        break;
-                        //}
-                        //if (i == 3)
-                        //{
-                        case 3:
-                        _civName4 = _civNameList[i];
-                        _civInsigniaOther4 = _civNameList[i - 1]; _civInsigniaOther4 = _civInsigniaOther4.Replace(" ", "");
-                        //_civStatus4 = CivStatus4;
-                        break;
-                    }
-                }
-            }
+            //for (int i = 0; i < _civNameList.Count; i++)
+            //{
+            //    if (_civNameList[i] != null)
+            //    {
+            //        switch (i)
+
+            //        //if (i == 0) 
+            //        {
+            //            case 0:
+            //                _civName1 = _civNameList[i];
+            //                _civInsigniaOther1 = _civNameList[i];
+            //                _civInsigniaOther1 = _civInsigniaOther1.Replace(" ", "");
+            //                break;
+            //            //}
+            //            //if (i == 1)
+            //            //{
+            //            case 1:
+            //                _civName2 = _civNameList[i];
+            //                _civInsigniaOther2 = _civNameList[i]; _civInsigniaOther2 = _civInsigniaOther2.Replace(" ", "");
+            //                _civStatus2 = _civStatusList[i];
+            //                //Civ_right_2_Status = _civStatus2;
+            //                break;
+            //            //}
+            //            //if (i == 2)
+            //            //{
+            //            case 2:
+            //                _civName3 = _civNameList[i];
+            //                _civInsigniaOther3 = _civNameList[i]; _civInsigniaOther3 = _civInsigniaOther3.Replace(" ", "");
+            //                //_civStatus3 = Civ_right_3_Status;
+            //                break;
+            //            //}
+            //            //if (i == 3)
+            //            //{
+            //            case 3:
+            //                _civName4 = _civNameList[i];
+            //                _civInsigniaOther4 = _civNameList[i]; _civInsigniaOther4 = _civInsigniaOther4.Replace(" ", "");
+            //                //_civStatus4 = Civ_right_4_Status;
+            //                break;
+            //        }
+            //    }
+            //}
+
+
+            Debugger.Break();
             //_ = _civ_name_list.Remove(_civ_short_name);
             //_civFirePowerList = _civNameList.ToList();
             //return _civ_short_name;
@@ -151,69 +159,68 @@ namespace Supremacy.Combat
         public static string CivFirePowerText_GetOthers(List<CombatAssets> _hostileAssets) //string _civName)
         {
             string _text = "";
-            //private string _civName1;
+            //private string _civ_right_1_Name;
             string _civName1 = "";
             string CivName1 = "";
-            //private string _civName2;
+            //private string _civ_right_2_Name;
             //private 
             string _civName2 = "";
             string CivName2 = "";
-            //private string _civName3;
+            //private string _civ_right_3_Name;
             //private 
             string _civName3 = "";
             string CivName3 = "";
-            //private string _civName4;
+            //private string _civ_right_4_Name;
             //private 
             string _civName4 = "";
             string CivName4 = "";
-            //private string _civInsigniaOther1;
-            //private 
-            string _civInsigniaOther1 = "";
+            //private string _civ_right_1_Insignia;
+            ////private 
+            //string _civInsigniaOther1 = "";
             string CivInsigniaOther1 = "";
-            //private string _civInsigniaOther2;
-            //private 
-            string _civInsigniaOther2 = "";
+            ////private string _civ_right_2_Insignia;
+            ////private 
+            //string _civInsigniaOther2 = "";
             string CivInsigniaOther2 = "";
-            //private string _civInsigniaOther3;
-            //private 
-            string _civInsigniaOther3 = "";
+            ////private string _civ_right_3_Insignia;
+            ////private 
+            //string _civInsigniaOther3 = "";
             string CivInsigniaOther3 = "";
-            //private string _civInsigniaOther4;
-            //private 
-            string _civInsigniaOther4 = "";
+            ////private string _civ_right_4_Insignia;
+            ////private 
+            //string _civInsigniaOther4 = "";
             string CivInsigniaOther4 = "";
             //private int _civFirePowers1;
             //private int _civFirePowers2;
             //private int _civFirePowers3;
             //private int _civFirePowers4;
-            //private string _civFirePowers1Text;
+
             //private 
             string _civFirePowers1Text = "";
             string CivFirePowers1Text = "";
-            //private string _civFirePowers2Text;
+
             //private 
             string _civFirePowers2Text = "";
             string CivFirePowers2Text = "";
-            //private string _civFirePowers3Text;
+
             //private 
             string _civFirePowers3Text = "";
             string CivFirePowers3Text = "";
-            //private string _civFirePowers4Text;
             //private 
             string _civFirePowers4Text = "";
             string CivFirePowers4Text = "";
             //private string _civStatus2;
             //private 
-            string _civStatus2 = "";
-            string CivStatus2 = "";
-            //private string _civStatus3;
-            //private 
-            string _civStatus3 = "";
-            string CivStatus3 = "";
+            //string _civStatus2 = "";
+            //string CivStatus2 = "";
+            ////private string _civStatus3;
+            ////private 
+            //string _civStatus3 = "";
+            //string CivStatus3 = "";
             //private string _civStatus4;
             //private 
-            string _civStatus4 = "";
-            string CivStatus4 = "";
+            //string _civStatus4 = "";
+            //string CivStatus4 = "";
             //List<CombatAssets> _h_Assets = _hostileAssets.to;
             //if (_civName == null)
             //{
@@ -232,17 +239,17 @@ namespace Supremacy.Combat
             //}
 
 
-            //CombatAssets _h_assets = HostileAssets.FirstOrDefault();
+            //CombatAssets _h_assets = Assets_Hostile.FirstOrDefault();
             //string _civ_short_name = _h_assets.Owner.ShortName;
             Dictionary<string, int> _civ_strength_values = new Dictionary<string, int>();
             List<string> _civ_names_list = new List<string>();
             foreach (CombatAssets ha in _hostileAssets)
             {
-                //if (_ha.Owner.ShortName == CivFirePowers1Text)
+                //if (_ha.Owner.ShortName == Civ_right_1_FirePower_Text)
                 //    continue;
 
                 _civ_names_list.Add(ha.Owner.ShortName);
-                
+
             }
             _civ_names_list = _civ_names_list.Distinct().ToList();
             //return "";
@@ -341,24 +348,24 @@ namespace Supremacy.Combat
                     //    );
 
                     CivName1 = _civ_names_list[0];
-                    CivInsigniaOther1 = CivName1;
+                    //CivInsigniaOther1 = CivName1;
 
                     if (_civ_names_list.Count > 1)
                     {
                         CivName2 = _civ_names_list[1];
-                        CivInsigniaOther2 = CivName2;
+                        //CivInsigniaOther2 = CivName2;
                     }
 
                     if (_civ_names_list.Count > 2)
                     {
                         CivName3 = _civ_names_list[2];
-                        CivInsigniaOther3 = CivName3;
+                        //CivInsigniaOther3 = CivName3;
                     }
 
                     if (_civ_names_list.Count > 3)
                     {
                         CivName4 = _civ_names_list[3];
-                        CivInsigniaOther4 = CivName4;
+                        //CivInsigniaOther4 = CivName4;
                     }
 
 
@@ -700,12 +707,13 @@ namespace Supremacy.Combat
                         + "" + GameEngine.LocationString(ship.Source.Location.ToString())
                         + " > cHelper     CombUnits > "
                         + order + " for "
+                         //+ " ( "
 
-                        + " ( " + ship.Source.Design
-                        + " ) "
+                         + ship.Source.Design
+                        + " = "
+
                         + ship.Source.ObjectID
-                        + " ) " + ship.Source.Name
-
+                        + " " + ship.Source.Name
 
                         ;
                     Console.WriteLine(_text);
@@ -933,8 +941,6 @@ namespace Supremacy.Combat
                 //,TargetCiv1Status = ""
             };
         }
-
-
 
 
     }

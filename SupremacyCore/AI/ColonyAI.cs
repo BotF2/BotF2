@@ -42,6 +42,7 @@ namespace Supremacy.AI
 
         private static string _owner_col;
         private static string _name_col;
+        private static string _location;
         private static string _colony_full_Report;
 
         private static BuildProject _itemToBuild;
@@ -82,6 +83,7 @@ namespace Supremacy.AI
 
                     _name_col = _colony.Name; _text += " "; // dummy - please keep
                     _owner_col = _colony.Owner.Key;
+                    _location = _colony.LocationStringColony;
                     //string _net_industry_text = GameEngine.Do_x_Digit_String( 4, _colony.Industry_Net.ToString());
 
                     _colony_full_Report = _civ_text_ColonyAI; // _newline; // new one for each _colony
@@ -101,7 +103,7 @@ namespace Supremacy.AI
                         //Debugger.Break();
                     }
 
-                    //_text = _newline + "Step_1103:; " + GameEngine.LocationString(_colony.Location.ToString()) + " * " + _name_col + " (ID=" + _colony.ObjectID
+                    //_text = _newline + "Step_1103:; " + _location + " * " + _name_col + " (ID=" + _colony.ObjectID
                     //    + ") * > Handling _colony... > "
                     //    + " Energy > Food > B_Structures > Buildings > Add_Str > Upgrades > BuildQueues >"
                     //    ;
@@ -117,7 +119,7 @@ namespace Supremacy.AI
 
                     //if (_colony.BuildQueue.Count > 0)
                     //{
-                    //    _text = "Step_1104:; " + GameEngine.LocationString(_colony.Location.ToString()) + " "
+                    //    _text = "Step_1104:; " + _location + " "
                     //            + _name_col + " ; " + _owner_col
                     //            + "; Handling.. "
                     //            + "; already building; " + _colony.BuildQueue[0].Project.Description
@@ -127,7 +129,7 @@ namespace Supremacy.AI
 
                     //    for (int i = 0; i < _colony.BuildQueue.Count; i++)
                     //    {
-                    //        _text += _newline + "Step_1431:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                    //        _text += _newline + "Step_1431:; " + _location /*+ " Check for Food on; "*/
                     //            + " > " + _name_col + " ; " + _owner_col
                     //            + ", BuildQueue # " + i + " > " + _colony.BuildQueue[0].Description
                     //            + ", needs " + _colony.BuildQueue[0].TurnsRemaining + " Turns "
@@ -139,7 +141,7 @@ namespace Supremacy.AI
                     //}
                     //else
                     //{
-                    //    _text = "Step_1432:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                    //    _text = "Step_1432:; " + _location /*+ " Check for Food on; "*/
                     //            + " > " + _name_col + " ; " + _owner_col
                     //            + " > BuildQueue is empty BEFORE Handling..."
 
@@ -195,7 +197,7 @@ namespace Supremacy.AI
 
                     //    //_itemToBuild = item; // preset: the most expensive
 
-                    //    _text = "Step_2235:; " + GameEngine.LocationString(_colony.Location.ToString()) + " MOST Expensive Available"
+                    //    _text = "Step_2235:; " + _location + " MOST Expensive Available"
                     //                + " on; " + _name_col
                     //                + "; " + _owner_col
 
@@ -218,7 +220,7 @@ namespace Supremacy.AI
                     }
 
 
-                    //_text = /*_newline + */"Step_1418:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                    //_text = /*_newline + */"Step_1418:; " + _location /*+ " Check for Food on; "*/
                     //        + " > " + _name_col + " ; " + _owner_col
                     //        + " > _colony.BuildQueue.Count= " + _colony.BuildQueue.Count
                     //        //+ "ID= " + _designID_string
@@ -227,7 +229,7 @@ namespace Supremacy.AI
                     //        ;
                     //for (int i = 0; i < _colony.BuildQueue.Count; i++)
                     //{
-                    //    _text += _newline + "Step_1419:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                    //    _text += _newline + "Step_1419:; " + _location /*+ " Check for Food on; "*/
                     //        + " > " + _name_col + " ; " + _owner_col 
                     //        + " > Buildqueue " + i + " > " + _colony.BuildQueue[i].Description;
                     //}
@@ -272,8 +274,8 @@ namespace Supremacy.AI
                         //if (_writeDirectly_Colony) Console.WriteLine(_text);
                         //_colony_full_Report += _newline + _text;
 
-                        _text = "Step_2349:; " + GameEngine.LocationString(_colony.Location.ToString())
-                                + " Pop= " + _colony.Population + " of " + _colony.Population_Max
+                        _text = "Step_2349:; " + _location
+                                + " > Pop= " + _colony.Population + " of " + _colony.Population_Max
                                 + ", Active: Food= " + _colony.Facilities_Active1_Food + " of " + _colony.Facilities_Active1_Food
                                 + ", Ind= " + _colony.Facilities_Active2_Industry + " of " + _colony.Facilities_Active2_Industry
                                 + ", En= " + _colony.Facilities_Active3_Energy + " of " + _colony.Facilities_Active3_Energy
@@ -310,7 +312,7 @@ namespace Supremacy.AI
                         }
                         else
                         {
-                            _text = "Step_1432:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                            _text = "Step_1432:; " + _location /*+ " Check for Food on; "*/
                                     + " > " + _name_col + " ; " + _owner_col
                                     + " > BuildQueue is empty BEFORE Handling..."
                                     ;
@@ -321,7 +323,7 @@ namespace Supremacy.AI
                         int _count = 0;
                         foreach (BuildQueueItem _build_queue_Item in _colony.BuildQueue) // just > Console.WriteLine
                         {
-                            _text = "Step_1206:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                            _text = "Step_1206:; " + _location + " > " + _name_col
                                 + "; (needs " + GameEngine.Do_x_Digit_String(2, _build_queue_Item.Project.TurnsRemaining.ToString()) + " turns) "
                                 + "; _build_queue_Item # " + _count + " = " + _build_queue_Item.Description
 
@@ -339,7 +341,7 @@ namespace Supremacy.AI
                         }
                         else
                         {
-                            _text = "Step_1433:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                            _text = "Step_1433:; " + _location /*+ " Check for Food on; "*/
                                     + " > " + _name_col + " ; " + _owner_col
                                     + " > BuildQueue is empty BEFORE Handling..."
                                     ;
@@ -364,7 +366,7 @@ namespace Supremacy.AI
                         }
                         else
                         {
-                            _text = GameEngine.LocationString(_colony.Location.ToString())
+                            _text = _location
                                 + " " + _colony.Name
                                 + " > Empire is in financial problems and can not afford ShipBuilding ( Limit is -2000 )"
                                 ;
@@ -381,7 +383,7 @@ namespace Supremacy.AI
                         //    }
                         //    else
                         //    {
-                        //        _text = GameEngine.LocationString(_colony.Location.ToString())
+                        //        _text = _location
                         //            + " " + _colony.Name
                         //            + " > Empire is in financial problems and can not afford ShipBuilding ( Limit is -2000 )"
                         //            ;
@@ -393,7 +395,7 @@ namespace Supremacy.AI
                         //}
                         //else
                         //{
-                        //    _text = "Step_1437:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                        //    _text = "Step_1437:; " + _location + " > " + _name_col
                         //            + " > has no Shipyard"
                         //                    ;
                         //    if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -414,7 +416,7 @@ namespace Supremacy.AI
 
 
 
-                _text = "Step_1107:; " + GameEngine.LocationString(_colony.Location.ToString())
+                _text = "Step_1107:; " + _location
                     + " Colony is done.................." + _newline;
                 if (_writeDirectly_Colony) Console.WriteLine(_text);
                 _colony_full_Report += _newline + _text;
@@ -422,7 +424,7 @@ namespace Supremacy.AI
 
                 // Colony_Full_Report
                 //Console.WriteLine(_newline + "Step_1103:; Colony_Full_Report > " // Output
-                //    + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col + " " + _owner_col
+                //    + _location + " > " + _name_col + " " + _owner_col
                 //    /*+ _newline*/ + _colony_full_Report
                 //     + "end of > Colony_Full_Report"
                 //     + _newline);
@@ -439,7 +441,7 @@ namespace Supremacy.AI
         private static void Colony_Step_80_Handle_Flex_Production(Colony _colony, Civilization _civ)
         {
             string _newline = Environment.NewLine;
-            string _text = /*_newline + */"Step_1218:; " + GameEngine.LocationString(_colony.Location.ToString())
+            string _text = /*_newline + */"Step_1218:; " + _location
                     + " > " + _name_col + " ; " + _owner_col
                     + " > Colony_Step_80_Handle_Flex_Prod.(older code): "
                     + ", BuildQueue.Count= " + _colony.BuildQueue.Count
@@ -463,7 +465,7 @@ namespace Supremacy.AI
                     if (_colony.GetTotalFacilities(ProductionCategory.Industry) + 2 <= _colony.GetTotalFacilities(ProductionCategory.Research) + _colony.GetTotalFacilities(ProductionCategory.Intelligence))
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Industry))));
-                        _text = "Step_1242:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                        _text = "Step_1242:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                                 + _name_col + ", Owner= " + _owner_col
                                 + " > ordered one more facility for > Industry"
                                 ;
@@ -473,7 +475,7 @@ namespace Supremacy.AI
                     else
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Research))));
-                        _text = "Step_1244:; " + GameEngine.LocationString(_colony.Location.ToString())
+                        _text = "Step_1244:; " + _location
 
                                 + " > " + _name_col + " ; " + _owner_col
                                 + " > Colony_Step_80_Handle_Flex_Production on "
@@ -486,7 +488,7 @@ namespace Supremacy.AI
                         {
                             // As well build Intel  > about half of Research
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Intelligence))));
-                            _text = "Step_1245:; " + GameEngine.LocationString(_colony.Location.ToString())
+                            _text = "Step_1245:; " + _location
                                 + " > Colony_Step_80_Handle_Flex_Production on "
                                     + _name_col + ", Owner= " + _owner_col
                                     + " > ordered one more facility for > Intelligence"
@@ -515,7 +517,7 @@ namespace Supremacy.AI
             foreach (var _available_item in _all_Build_Projects)
             {
 
-                _text = "Step_1430:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                _text = "Step_1430:; " + _location /*+ " Check for Food on; "*/
                         + " > " + _name_col + " " + _owner_col
                         + " > _available_item= " + _available_item.BuildDesign
                         ;
@@ -663,7 +665,7 @@ namespace Supremacy.AI
                     _itemToBuild = _itemToBuild_Facility;
                 }
 
-                _text = "Step_1439:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Colony_Step_75_CheckFor_All_Build_Projects on; "*/
+                _text = "Step_1439:; " + _location /*+ " Colony_Step_75_CheckFor_All_Build_Projects on; "*/
                                  + " > " + _name_col + " ; " + _owner_col;
                 if (_itemToBuild != null)
                 {
@@ -678,7 +680,8 @@ namespace Supremacy.AI
                     //Build_Queue_Print(_colony);
                 }
 
-                if (_writeDirectly_Colony) Console.WriteLine(_text);
+                if (_writeDirectly_Colony)
+                    Console.WriteLine(_text);
 
                 if (_colony.Owner.IsHuman)
                 {
@@ -700,12 +703,17 @@ namespace Supremacy.AI
                 return;
             }
 
-            if (_available_item.BuildDesign.Key.Contains("Battery") 
+            int _max_orbBat = 49;
+            string _col_name = _colony.Name;
+
+            if (_available_item.BuildDesign.Key.Contains("BATTERY")
                 && _colony.BuildQueue.Count < 2
                 )
             {
-                int _orbBat_needed = GameContext.Current.TurnNumber / 8;
-                if (_colony.Name == _colony.Owner.HomeSystemName)
+                int _orbBat_needed = 5 + (GameContext.Current.TurnNumber / 8);
+                if (_col_name == _colony.Owner.HomeSystemName
+                    && _orbBat_needed < 19
+                    )
                 {
                     _orbBat_needed = 19;
                 }
@@ -751,7 +759,7 @@ namespace Supremacy.AI
             //}
             //else
             //{
-            //    _text = GameEngine.LocationString(_colony.Location.ToString())
+            //    _text = _location
             //        + " " + _colony.Name
             //        + " > Empire is in financial problems and can not afford ShipBuilding ( Limit is -2000 )"
             //        ;
@@ -771,7 +779,7 @@ namespace Supremacy.AI
             //int _researchEachPop = 50;
             //int _researchCalc = _colony.Population_Max / _researchEachPop;
 
-            _text = "Step_1425:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Intelligence on; "*/
+            _text = "Step_1425:; " + _location /*+ " Check for Intelligence on; "*/
                      + " > " + _name_col + " ; " + _owner_col
                      + " > Check for Intelligence > "
                               + "current " + _colony.Facilities_Total5_Intelligence
@@ -794,7 +802,7 @@ namespace Supremacy.AI
             if (_colony.Facilities_Total5_Intelligence /*+ 1*/ > _intelligencePerPop) // x over calc is ok
             {
                 _colony.RemoveFacility(ProductionCategory.Intelligence);
-                _text = "Step_1435:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Intelligence on; "*/
+                _text = "Step_1435:; " + _location /*+ " Check for Intelligence on; "*/
                         + " > " + _name_col + " ; " + _owner_col
                         + " > Check for Intelligence > "
                         + "current " + _colony.Facilities_Total5_Intelligence
@@ -808,7 +816,7 @@ namespace Supremacy.AI
                 if (_colony.Facilities_Total5_Intelligence - 1 > _intelligencePerPop)
                 {
                     _colony.RemoveFacility(ProductionCategory.Intelligence);
-                    _text = "Step_1437:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Intelligence on; "*/
+                    _text = "Step_1437:; " + _location /*+ " Check for Intelligence on; "*/
                             + " > " + _name_col + " ; " + _owner_col
                             + " > Check for Intelligence > "
                             + "current " + _colony.Facilities_Total5_Intelligence
@@ -828,7 +836,7 @@ namespace Supremacy.AI
             string _newline = Environment.NewLine;
             string _text;
 
-            _text = "Step_1464:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Research on; "*/
+            _text = "Step_1464:; " + _location /*+ " Check for Research on; "*/
                      + " > " + _name_col + " ; " + _owner_col
                      + " > Check for Research > "
                      + "current " + _colony.Facilities_Total4_Research
@@ -853,7 +861,7 @@ namespace Supremacy.AI
                 if (_colony.Population.CurrentValue + 70 > _colony.Population_Max)
                 {
                     _colony.RemoveFacility(ProductionCategory.Research);
-                    _text = "Step_1434:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Research on; "*/
+                    _text = "Step_1434:; " + _location /*+ " Check for Research on; "*/
                         + " > " + _name_col + " ; " + _owner_col
                         + " > Check for Research > "
                         + "current " + _colony.Facilities_Total4_Research
@@ -897,7 +905,7 @@ namespace Supremacy.AI
             //ProductionCategory.Industry
             //if (/*_itemToBuild_Facility == null && */_available_item_Category == ProductionCategory.Industry)
             //{
-            _text = "Step_1422:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+            _text = "Step_1422:; " + _location /*+ " Check for Food on; "*/
                  + " > " + _name_col + " ; " + _owner_col
                  + " > Check for Industry"
                           + ", current " + _colony.Facilities_Total2_Industry
@@ -916,7 +924,7 @@ namespace Supremacy.AI
             else
             {
                 _colony.RemoveFacility(ProductionCategory.Industry);
-                _text = "Step_1522:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " RemoveFacility(ProductionCategory.Industry); "*/
+                _text = "Step_1522:; " + _location /*+ " RemoveFacility(ProductionCategory.Industry); "*/
                         + " > " + _name_col + " ; " + _owner_col
                         + " > Check for Industry "
                         + "; current " + _colony.Facilities_Total2_Industry
@@ -936,7 +944,7 @@ namespace Supremacy.AI
             //int _foodEachPop = 50;
             //int _foodCalc = _colony.Population_Max / _researchEachPop;
 
-            string _text = "Step_1421:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+            string _text = "Step_1421:; " + _location /*+ " Check for Food on; "*/
                      + " > " + _name_col + " ; " + _owner_col
                      + " >  Check for Food > "
                               + "current _colony.Food_Net= " + _colony.Food_Net
@@ -976,7 +984,7 @@ namespace Supremacy.AI
             if (_colony.Food_Net > 10 && _colony.Facilities_Active1_Food + 1 > _colony.Facilities_Total1_Food + 3)
             {
                 //_colony.RemoveFacility(ProductionCategory.Food); // no scratch for food facilities
-                _text = "Step_1434:; INACTIVATE > " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Research on; "*/
+                _text = "Step_1434:; INACTIVATE > " + _location /*+ " Check for Research on; "*/
                     + " > " + _name_col + " ; " + _owner_col
                     + " > Check for Food > "
                     + "current " + _colony.Facilities_Total1_Food
@@ -992,7 +1000,7 @@ namespace Supremacy.AI
 
         //private static void Handle_Research_Distribution(Colony _colony) // this 
         //{
-        //    _text = "Step_1631:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+        //    _text = "Step_1631:; " + _location /*+ " Check for Food on; "*/
         //            + " > " + _name_col + " ; " + _owner_col
         //            + ", Handle_Research_Distribution " //+ i /*+ " of " + _total*/ + " > " + _colony.BuildQueue[i].Description
 
@@ -1007,8 +1015,8 @@ namespace Supremacy.AI
             Build_Queue_Print(_colony);
 
             string _itemToCheck = "";
-            string _text = "Step_1288:; Colony_Step_10_Build_Queue_Clean (e.g. double entries)";
-            if (_writeDirectly_Colony) 
+            string _text = "Step_1288:; " + _colony.LocationStringColony + " > Colony_Step_10_Build_Queue_Clean (e.g. double entries)";
+            if (_writeDirectly_Colony)
                 Console.WriteLine(_text);
 
 
@@ -1020,7 +1028,7 @@ namespace Supremacy.AI
                 if (i + 1 > _colony.BuildQueue.Count)
                     continue;
 
-                _text = "Step_1431:; " + GameEngine.LocationString(_colony.Location.ToString())
+                _text = "Step_1431:; " + _location
                     + " > " + _name_col + " ; " + _owner_col
                     + " > BuildQueue of " + _colony.BuildQueue.Count + " > # " + i + " > " + _colony.BuildQueue[i].Description
                     //+ " > BuildQueue # " + i + " > " + _colony.BuildQueue[i].Description
@@ -1053,7 +1061,7 @@ namespace Supremacy.AI
             foreach (var item in _BuildQueueItemsTo_Remove)
             {
                 string _newline = Environment.NewLine;
-                _text = "Step_1439:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Colony_Step_10_Build_Queue_Clean; "*/
+                _text = "Step_1439:; " + _location /*+ " Colony_Step_10_Build_Queue_Clean; "*/
                     + " > " + _name_col + " ; " + _owner_col
                     + " > _BuildQueueItemsTo_Remove " + " > " + item.Description
 
@@ -1090,7 +1098,7 @@ namespace Supremacy.AI
             string _text;
             for (int i = 0; i < _total; i++)
             {
-                _text = "Step_1411:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                _text = "Step_1411:; " + _location /*+ " Check for Food on; "*/
                     + " > " + _name_col + " ; " + _owner_col
                     + " > DoTurn - BuildQueue of " + _total + " > # " + i + " > " + _colony.BuildQueue[i].Description
 
@@ -1111,7 +1119,7 @@ namespace Supremacy.AI
             {
                 string _designID_string = GameEngine.Do_x_Digit_String(4, item.BuildDesign.DesignID.ToString());
 
-                //_text = /*_newline + */"Step_1420:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+                //_text = /*_newline + */"Step_1420:; " + _location /*+ " Check for Food on; "*/
                 //                + " > " + _name_col + " ; " + _owner_col
                 //                + " > _available_item or Upgrade  "
 
@@ -1148,7 +1156,7 @@ namespace Supremacy.AI
 
         //private static void CheckBuildQueueContent(Colony _colony)
         //{
-        //    _text = /*_newline + */"Step_1418:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+        //    _text = /*_newline + */"Step_1418:; " + _location /*+ " Check for Food on; "*/
         //            + " > " + _name_col + " ; " + _owner_col
         //            + " > Count for BuildQueue= " + _colony.BuildQueue.Count
         //            //+ "ID= " + _designID_string
@@ -1158,7 +1166,7 @@ namespace Supremacy.AI
         //        Build_Queue_Print(_colony);
         //    //for (int i = 0; i < _colony.BuildQueue.Count; i++)
         //    //{
-        //    //    _text += _newline + "Step_1419:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Food on; "*/
+        //    //    _text += _newline + "Step_1419:; " + _location /*+ " Check for Food on; "*/
         //    //        + " > " + _name_col + " ; " + _owner_col
         //    //        + " > Buildqueue # " + i + " > " + _colony.BuildQueue[i].Description;
         //    //}
@@ -1293,7 +1301,7 @@ namespace Supremacy.AI
             // CheckFood
             while (_popAvailable > 0 && _colony.Food_Net < -50)
             {
-                _text = "Step_2347:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Pop= " + _popAvailable
+                _text = "Step_2347:; " + _location + " > Pop= " + _popAvailable
                         + ", Active: Food= " + _colony.GetActiveFacilities(ProductionCategory.Food)
                         + ", Food_Net= " + _colony.Food_Net
                         //+ ", En= " + _colony.GetActiveFacilities(ProductionCategory.Energy)
@@ -1315,7 +1323,7 @@ namespace Supremacy.AI
                 _colony.Facility_Activate(ProductionCategory.Food);
                 _popAvailable -= 1;
 
-                //_text = "Step_2348:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Pop= " + _popAvailable
+                //_text = "Step_2348:; " + _location + " > Pop= " + _popAvailable
                 //        + ", Active: Food= " + _colony.GetActiveFacilities(ProductionCategory.Food)
                 //        + ", Food_Net= " + _colony.Food_Net
                 //        + ", Reserve= " + _colony.FoodReserves.CurrentValue
@@ -1376,7 +1384,7 @@ namespace Supremacy.AI
 
             //Print_Labors(_colony, _laborPool, _popAvailable);
 
-            //_text = "Step_2346:; " + GameEngine.LocationString(_colony.Location.ToString())
+            //_text = "Step_2346:; " + _location
             //        + " > Pool= " + _laborPool
             //            + " vs " + _popAvailable // should be zero
 
@@ -1417,7 +1425,7 @@ namespace Supremacy.AI
         {
             string _newline = Environment.NewLine;
             string _text;
-            _text = "Step_2346:; " + GameEngine.LocationString(_colony.Location.ToString())
+            _text = "Step_2346:; " + _location
         + " > Pool= " + GameEngine.Do_x_Digit_String(2, _laborPool.ToString())
             + " vs " + GameEngine.Do_x_Digit_String(2, _popAvailable.ToString()) // should be zero
 
@@ -1452,7 +1460,7 @@ namespace Supremacy.AI
 
             string _newline = Environment.NewLine;
 
-            _text = "Step_1229:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Handle ENERGY on; "
+            _text = "Step_1229:; " + _location + " > Handle ENERGY on; "
                     + _name_col + " ; " + _owner_col
                     ;
             //if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -1486,7 +1494,7 @@ namespace Supremacy.AI
 
             }
 
-            _text = "Step_1248:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col + " ; " + _owner_col
+            _text = "Step_1248:; " + _location + " > " + _name_col + " ; " + _owner_col
                 + " > OrbBat: active " + _colony.OrbitalBatteries_Active + " of " + _colony.OrbitalBatteries_Total
                 + ", and  > _offlineBuildings: " + _offlineBuilding.Count
                 + ", _offlineShipyardSlots: " + _offlineShipyardSlots.Count
@@ -1520,7 +1528,7 @@ namespace Supremacy.AI
                 }
 
 
-                _text = "Step_1247:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col + " ; " + _owner_col + " > Handle ENERGY "
+                _text = "Step_1247:; " + _location + " > " + _name_col + " ; " + _owner_col + " > Handle ENERGY "
                     + " > added 1 ENERGY Facility Build Order"
                     ;
                 if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -1559,7 +1567,7 @@ namespace Supremacy.AI
             if (_colony.Energy_Net - (3 * (int)_energyOutput) > (int)_energyOutput)
             {
                 _colony.RemoveFacility(ProductionCategory.Energy);
-                _text = "Step_1434:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Energy on; "*/
+                _text = "Step_1434:; " + _location /*+ " Check for Energy on; "*/
                     + " > " + _name_col + " ; " + _owner_col
                     + " >  Check for Energy > "
                     + "current " + _colony.Facilities_Total3_Energy
@@ -1588,7 +1596,7 @@ namespace Supremacy.AI
             // labors might be unchanced
             //Print_Labors(_colony, _colony.AvailableLabor, _colony.AvailableLabor / 10);
 
-            _text = "Step_1259:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Handle ENERGY on "
+            _text = "Step_1259:; " + _location + " > Handle ENERGY on "
                     + _name_col + " " + _owner_col
                     + " >>> _energy_net= " + _colony.Energy_Net
                     + " > OrbBat: active " + _colony.OrbitalBatteries_Active + " of " + _colony.OrbitalBatteries_Total
@@ -1620,17 +1628,17 @@ namespace Supremacy.AI
                 return;
             }
 
-            double _food_output_each_facility = _colony.GetFacilityType(ProductionCategory.Food).UnitOutput 
+            double _food_output_each_facility = _colony.GetFacilityType(ProductionCategory.Food).UnitOutput
                 * (1.0 + _colony.GetProductionModifier(ProductionCategory.Food).Efficiency);
             //double _food_needed = _colony.Food_Net + _colony.FoodReserves.CurrentValue - (10 * _food_output_each_facility);
             double _food_needed = _colony.Population.CurrentValue - (_food_output_each_facility * _colony.Facilities_Active1_Food);
 
             //SetFacility(_colony, ProductionCategory.Food, (int)_food_needed, _food_output_each_facility, new[] { ProductionCategory.Intelligence, ProductionCategory.Research, ProductionCategory.Industry });
 
-            double maxFoodProduction = _colony.GetProductionModifier(ProductionCategory.Food).Bonus 
+            double maxFoodProduction = _colony.GetProductionModifier(ProductionCategory.Food).Bonus
                 + (_colony.GetTotalFacilities(ProductionCategory.Food) * _food_output_each_facility);
 
-            _text = "Step_1220:; " + GameEngine.LocationString(_colony.Location.ToString())
+            _text = "Step_1220:; " + _location
 
                     + " > " + _name_col + " ; " + _owner_col
                     + " > Colony_Step_05_Handle_Food_Prod"
@@ -1652,7 +1660,7 @@ namespace Supremacy.AI
                 && !_colony.IsBuilding(facilityType))
             {
                 _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, facilityType)));
-                _text = "Step_1228:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col + " " + _owner_col + " > Handle_FOOD_Production "
+                _text = "Step_1228:; " + _location + " > " + _name_col + " " + _owner_col + " > Handle_FOOD_Production "
                     + " > #### added 1 FOOD Facility Build Order"
                     + "; _food_needed= " + (int)_food_needed
                     + "; maxFoodProduction= " + (int)maxFoodProduction
@@ -1666,7 +1674,7 @@ namespace Supremacy.AI
             if (!_colony.Owner.IsHuman && _colony.GetUnusedFacilities(ProductionCategory.Food) > 3)
             {
                 _colony.RemoveFacility(ProductionCategory.Food);
-                _text = "Step_1226:; " + GameEngine.LocationString(_colony.Location.ToString()) /*+ " Check for Intelligence on; "*/
+                _text = "Step_1226:; " + _location /*+ " Check for Intelligence on; "*/
                         + " > " + _name_col + " ; " + _owner_col
                         + " > Check for FOOD > "
                         + "current " + _colony.Facilities_Total1_Food
@@ -1677,7 +1685,7 @@ namespace Supremacy.AI
                 _colony_full_Report += Environment.NewLine + _text;
             }
 
-            _text = "Step_1222:; " + GameEngine.LocationString(_colony.Location.ToString())
+            _text = "Step_1222:; " + _location
 
                     + " > " + _name_col + " ; " + _owner_col
                     + " > Colony_Step_05_Handle_Food_Production is DONE; "
@@ -1720,7 +1728,7 @@ namespace Supremacy.AI
             while (_colony.Facility_Activate(ProductionCategory.Intelligence)) { }
             while (_colony.Facility_Activate(ProductionCategory.Industry)) { }
             while (_colony.Facility_Activate(ProductionCategory.Food)) { }
-            //_text = "Step_2348:; " + GameEngine.LocationString(_colony.Location.ToString())
+            //_text = "Step_2348:; " + _location
             //        + " Pop= " + _colony.Population.CurrentValue
             //        + ", Active: Food= " + _colony.Facilities_Active1_Food
             //        + ", Ind= " + _colony.Facilities_Active2_Industry
@@ -1793,7 +1801,7 @@ namespace Supremacy.AI
 
             //Print_Labors(_colony, _colony.AvailableLabor, _colony.AvailableLabor / 10);
 
-            //_text = "Step_2348:; " + GameEngine.LocationString(_colony.Location.ToString())
+            //_text = "Step_2348:; " + _location
             //        + " Pop= " + _colony.Population.CurrentValue
             //        + ", Active: Food= " + _colony.Facilities_Active1_Food
             //        + ", Ind= " + _colony.Facilities_Active2_Industry
@@ -1844,7 +1852,7 @@ namespace Supremacy.AI
 
             if (/*_colony.BuildSlots.All(t => t.Project == null) &&*/ _colony.BuildQueue.Count < 2)
             {
-                _text = "Step_1202:; " + GameEngine.LocationString(_colony.Location.ToString())
+                _text = "Step_1202:; " + _location
                     + " > " + _colony.Name
                     + " > Colony_Step_65_Handle_Buildings: "
                     //+ "Credits.Current= " + _civM.Credits.CurrentValue
@@ -1866,7 +1874,7 @@ namespace Supremacy.AI
                     int flexLabors = _colony.GetAvailableLabor() - 30; // flexProduction.Sum(c => _colony.GetFacilityType(c).LaborCost * _colony.GetActiveFacilities(c));
                     if (flexLabors > -21)  // 2 more facilites as available labors
                     {
-                        _text = "Step_1205:; " + GameEngine.LocationString(_colony.Location.ToString())
+                        _text = "Step_1205:; " + _location
                             + " > " + _name_col
                             + " ; " + _owner_col
                             + " > Colony_Step_65_Handle_Buildings on INDUSTRY at "
@@ -1881,7 +1889,7 @@ namespace Supremacy.AI
                         {
                             //Industry
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Industry))));
-                            _text = "Step_1205:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_65_Handle_Buildings on "
+                            _text = "Step_1205:; " + _location + " Colony_Step_65_Handle_Buildings on "
                                 + _name_col + " " + _owner_col
                                 + " > added 1 Industry Facility Build Order"
                                 ;
@@ -1892,7 +1900,7 @@ namespace Supremacy.AI
                         {
                             //than Research
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Industry))));
-                            _text = "Step_1246:; " + GameEngine.LocationString(_colony.Location.ToString())
+                            _text = "Step_1246:; " + _location
                                 + " > " + _name_col
                                 + " ; " + _owner_col
                                 + " Colony_Step_65_Handle_Buildings on "
@@ -1913,7 +1921,7 @@ namespace Supremacy.AI
                     if (flexLabors > 4)  // 2 more facilites as available labors, 10 labors = 1 facility
                     {
                         _text = "Step_1204:; "
-                            + GameEngine.LocationString(_colony.Location.ToString())
+                            + _location
                             + " > " + _name_col + " ; " + _owner_col
                             + " > Colony_Step_65_Handle_Buildings on INDUSTRY at "
                             + " > " + _colony.GetAvailableLabor() + " labors available"
@@ -1926,7 +1934,7 @@ namespace Supremacy.AI
                         {
                             //Industry
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Industry))));
-                            _text = "Step_1255:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_65_Handle_Buildings on "
+                            _text = "Step_1255:; " + _location + " Colony_Step_65_Handle_Buildings on "
                                 + _name_col + " " + _owner_col
                                 + " > added 1 Research Facility Build Order"
                                 ;
@@ -1938,7 +1946,7 @@ namespace Supremacy.AI
                             //than Research
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Industry))));
                             _text = "Step_1256:; "
-                                + GameEngine.LocationString(_colony.Location.ToString())
+                                + _location
 
                                 + " > " + _name_col + " " + _owner_col
                                 + " > Colony_Step_65_Handle_Buildings on "
@@ -1957,7 +1965,7 @@ namespace Supremacy.AI
                     //if (flexLabors > -21)  // 2 more facilites as available labors, 10 labors = 1 facility
                     if (flexLabors > 4)  // 2 more facilites as available labors, 10 labors = 1 facility
                     {
-                        _text = "Step_1274:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_65_Handle_Buildings on "
+                        _text = "Step_1274:; " + _location + " > Colony_Step_65_Handle_Buildings on "
                             + _name_col + " " + _owner_col
                             + " " + _colony.GetAvailableLabor() + " > flexLabors available"
                             ;
@@ -1968,7 +1976,7 @@ namespace Supremacy.AI
                         {
                             //Industry
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Industry))));
-                            _text = "Step_1275:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_65_Handle_Buildings on "
+                            _text = "Step_1275:; " + _location + " > Colony_Step_65_Handle_Buildings on "
                                 + _name_col + " " + _owner_col
                                 + " > added 1 Research Facility Build Order"
                                 ;
@@ -1979,7 +1987,7 @@ namespace Supremacy.AI
                         {
                             //than Research
                             _colony.BuildQueue.Add(new BuildQueueItem(new ProductionFacilityBuildProject(_colony, _colony.GetFacilityType(ProductionCategory.Research))));
-                            _text = "Step_1276:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_65_Handle_Buildings on "
+                            _text = "Step_1276:; " + _location + " > Colony_Step_65_Handle_Buildings on "
                                 + _name_col + " " + _owner_col
                                 + " > added 1 Research Facility Build Order"
                                 ;
@@ -2003,7 +2011,7 @@ namespace Supremacy.AI
                     }
                     else
                     {
-                        _text = "Step_1216:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > "
+                        _text = "Step_1216:; " + _location + " > "
                                 + _name_col + " > " + _owner_col
                                 + " > Colony_Step_65_Handle_Buildings on  > no Upgrade INDUSTRY"
                                 ;
@@ -2088,7 +2096,7 @@ namespace Supremacy.AI
 
                 foreach (var item in projects)
                 {
-                    _text = "Step_1211:; " + GameEngine.LocationString(_colony.Location.ToString())
+                    _text = "Step_1211:; " + _location
                         + " > " + _name_col /*+ " " + item.Project.Location*/
 
                         //+ "Credits.Current= " + _civM.Credits.CurrentValue
@@ -2109,7 +2117,7 @@ namespace Supremacy.AI
         {
             string _newline = Environment.NewLine;
             string _text;
-            _text = "Step_1231:; " + GameEngine.LocationString(_colony.Location.ToString())
+            _text = "Step_1231:; " + _location
                     + " > " + _name_col + " ; " + _owner_col
                     + " > Colony_Step_60_Handle_Basic_Structures > BuildQueue.Count= " + _colony.BuildQueue.Count
                     ;
@@ -2121,7 +2129,7 @@ namespace Supremacy.AI
 
             if (_colony.BuildQueue.Count > 0)
             {
-                _text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString())
+                _text = "Step_1234:; " + _location
                     + " > " + _name_col + " ; " + _owner_col
                         + " > Colony_Step_60_Handle_Basic_Structures > already building >; " + _colony.BuildQueue[0].Description;
                 ;
@@ -2136,7 +2144,7 @@ namespace Supremacy.AI
                     * (1.0 + _colony.GetProductionModifier(ProductionCategory.Industry).Efficiency);
 
                 // no needed
-                //_text = "Step_1232:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //_text = "Step_1232:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //    + " on; " + _name_col
                 //    + "; " + _owner_col
                 //    + "; Morale=; " + _colony.Morale
@@ -2158,7 +2166,7 @@ namespace Supremacy.AI
 
                 //foreach (var item in availableResources)
                 //{
-                //    _text = "Step_1249:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //    _text = "Step_1249:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
 
@@ -2186,7 +2194,7 @@ namespace Supremacy.AI
                 //    ;
                 //foreach (var item in structureProject_Available)
                 //{
-                //    _text = "Step_1265:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Available"
+                //    _text = "Step_1265:; " + _location + " Available"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; " + item.BuildDesign.Key
@@ -2214,7 +2222,7 @@ namespace Supremacy.AI
                 }
 
 
-                //_text = "Step_1236:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //_text = "Step_1236:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; Morale=; " + _colony.Morale
@@ -2225,7 +2233,7 @@ namespace Supremacy.AI
                 //        ;
                 //if (_writeDirectly_Colony) Console.WriteLine(_text);
 
-                _text = "Step_1257:; " + GameEngine.LocationString(_colony.Location.ToString()) //+ " > Colony_Step_60_Handle_Basic_Structures"
+                _text = "Step_1257:; " + _location //+ " > Colony_Step_60_Handle_Basic_Structures"
                         + " > " + _name_col
                         + " ; " + _owner_col
                         + " > Colony_Step_60_Handle_Basic_Structures=;"
@@ -2251,7 +2259,7 @@ namespace Supremacy.AI
                 if (structureProject != null && (int)structureProject.BuildDesign.BuildCost < (_civM.Credits.CurrentValue / 4))
                 {
                     _colony.BuildQueue.Add(new BuildQueueItem(structureProject));
-                    _text = "Step_1269:; " + GameEngine.LocationString(_colony.Location.ToString())
+                    _text = "Step_1269:; " + _location
                             + " > " + _name_col
                             + " ; " + _owner_col
                             + " > Colony_Step_60_Handle_Basic_Structures"
@@ -2269,7 +2277,7 @@ namespace Supremacy.AI
                 //                if (/*_colony.BuildSlots.All(t => t.Project == null) && */_colony.BuildQueue.Count < 2)  //2023-11-11
                 //                {
                 //                    IList<BuildProject> projects = TechTreeHelper.GetBuildProjects(_colony);
-                //                    _text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString()) 
+                //                    _text = "Step_1234:; " + _location 
                 //                            + " > " + _name_col
                 //                            + "; " + _owner_col
                 //+ " Added to Build"
@@ -2285,7 +2293,7 @@ namespace Supremacy.AI
                 //                    //foreach (var item in projects) // Colony_Step_60_Handle_Basic_Structures
                 //                    //{
                 //                        Print_all_Build_Projects(projects);
-                //                        //_text = "Step_1235:; " + GameEngine.LocationString(_colony.Location.ToString()) 
+                //                        //_text = "Step_1235:; " + _location 
                 //                        //    + " > " + _name_col
                 //                        //    + "; " + _owner_col
                 //                        //    + " OPTIONS to Build > "
@@ -2308,7 +2316,7 @@ namespace Supremacy.AI
         {
             string _newline = Environment.NewLine;
             string _text;
-            _text = "Step_1231:; " + GameEngine.LocationString(_colony.Location.ToString())
+            _text = "Step_1231:; " + _location
                     + " > " + _name_col + " ; " + _owner_col
                     + " > Colony_Step_92_ClearUpColony > BuildQueue.Count= " + _colony.BuildQueue.Count
                     ;
@@ -2322,7 +2330,7 @@ namespace Supremacy.AI
 
             if (_colony.BuildQueue.Count > 0)
             {
-                _text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString())
+                _text = "Step_1234:; " + _location
                     + " > " + _name_col + " ; " + _owner_col
                         + " > Colony_Step_92_ClearUpColony > already building >; " + _colony.BuildQueue[0].Description;
                 ;
@@ -2363,7 +2371,7 @@ namespace Supremacy.AI
 
             //if (_colony.BuildQueue.Count > 0) // already building
             //{
-            //    _text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_40_Build_for_LaborPool on; "
+            //    _text = "Step_1234:; " + _location + " > Colony_Step_40_Build_for_LaborPool on; "
             //            + _name_col + " ; " + _owner_col
             //            + "; already building >; " + _colony.BuildQueue[0].Description;
             //    ;
@@ -2383,7 +2391,7 @@ namespace Supremacy.AI
                     * (1.0 + colony.GetProductionModifier(ProductionCategory.Industry).Efficiency);
 
                 // no needed
-                //_text = "Step_1232:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //_text = "Step_1232:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //    + " on; " + _name_col
                 //    + "; " + _owner_col
                 //    + "; Morale=; " + _colony.Morale
@@ -2405,7 +2413,7 @@ namespace Supremacy.AI
 
                 //foreach (var item in availableResources)
                 //{
-                //    _text = "Step_1249:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //    _text = "Step_1249:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
 
@@ -2433,7 +2441,7 @@ namespace Supremacy.AI
                 //    ;
                 //foreach (var item in structureProject_Available)
                 //{
-                //    _text = "Step_1265:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Available"
+                //    _text = "Step_1265:; " + _location + " Available"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; " + item.BuildDesign.Key
@@ -2461,7 +2469,7 @@ namespace Supremacy.AI
                 //}
 
 
-                //_text = "Step_1236:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //_text = "Step_1236:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; Morale=; " + _colony.Morale
@@ -2497,7 +2505,7 @@ namespace Supremacy.AI
                 //if (structureProject != null && (int)structureProject.BuildDesign.BuildCost < (_civM.Credits.CurrentValue / 4))
                 //{
                 //    _colony.BuildQueue.Add(new BuildQueueItem(structureProject));
-                //    _text = "Step_1269:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Added to Build"
+                //    _text = "Step_1269:; " + _location + " > Added to Build"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; Morale=; " + _colony.Morale
@@ -2516,7 +2524,7 @@ namespace Supremacy.AI
                 IList<BuildProject> projects = TechTreeHelper.GetBuildProjects(colony);
 
 
-                //                    _text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString()) 
+                //                    _text = "Step_1234:; " + _location 
                 //                            + " > " + _name_col
                 //                            + "; " + _owner_col
                 //+ " Added to Build"
@@ -2600,7 +2608,7 @@ namespace Supremacy.AI
                 SkipFacilities:;
 
                     //                        Print_all_Build_Projects(projects);
-                    //                        //_text = "Step_1235:; " + GameEngine.LocationString(_colony.Location.ToString()) 
+                    //                        //_text = "Step_1235:; " + _location 
                     //                        //    + " > " + _name_col
                     //                        //    + "; " + _owner_col
                     //                        //    + " OPTIONS to Build > "
@@ -2639,7 +2647,7 @@ namespace Supremacy.AI
 
             if (/*_colony.BuildSlots.All(t => t.Project == null) && */_colony.BuildQueue.Count < 2) // Handle_Additional_Structure
             {
-                _text = "Step_1249:; " + GameEngine.LocationString(_colony.Location.ToString())
+                _text = "Step_1249:; " + _location
                         + " > " + _name_col + " ; " + _owner_col
                         + " > Colony_Step_70_Handle_Additional_Structures... "
                         ;
@@ -2661,7 +2669,7 @@ namespace Supremacy.AI
 
                 //    if (upgrade_IndustryProject == null)
                 //    {
-                //        _text = "Step_1203:; " + GameEngine.LocationString(_colony.Location.ToString())
+                //        _text = "Step_1203:; " + _location
                 //                + " Colony_Step_65_Handle_Buildings on; "
                 //                + _name_col + " " + _owner_col
                 //                + " > no Upgrade INDUSTRY"
@@ -2730,7 +2738,7 @@ namespace Supremacy.AI
                         + (_colony.TotalFacilities[ProductionCategory.Industry].Value * prodOutput))) <= 5.0)
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(structureProject));
-                        _text = /*_newline + */"Step_1297:; " + GameEngine.LocationString(_colony.Location.ToString())
+                        _text = /*_newline + */"Step_1297:; " + _location
                                 + " > " + _name_col + " " + _owner_col
                             + " Added= " + structureProject.BuildDesign
 
@@ -2771,7 +2779,7 @@ namespace Supremacy.AI
             string _newline = Environment.NewLine;
             string _text;
             _text = /*_newline + */"Step_1207:; "
-                            + GameEngine.LocationString(_colony.Location.ToString())
+                            + _location
                             + " > " + _name_col + " ; " + _owner_col
                     + " > Colony_Step_50_Handle_Upgrades: "
                     + ", BuildQueue.Count= " + _colony.BuildQueue.Count
@@ -2808,7 +2816,7 @@ namespace Supremacy.AI
                 try
                 {
                     _text = "Step_1208:; "
-                            + GameEngine.LocationString(_colony.Location.ToString())
+                            + _location
                             + " > " + _name_col + " ; " + _owner_col
                             + " > Colony_Step_50_Handle_Upgrades "
                             ;
@@ -2859,7 +2867,7 @@ namespace Supremacy.AI
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(_productionFacilityUpgradeProject));
 
-                        _text = "Step_1222:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                        _text = "Step_1222:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                                 + _name_col + ", Owner= " + _owner_col
                                 + " > Upgrade > INDUSTRY"
                                 ;
@@ -2908,7 +2916,7 @@ namespace Supremacy.AI
                     //}
                     //else
                     //{
-                    //    _text = "Step_1222:; " + GameEngine.LocationString(_colony.Location.ToString())
+                    //    _text = "Step_1222:; " + _location
                     //        + " > Colony_Step_50_Handle_Upgrades on "
                     //            + _name_col + ", Owner= " + _owner_col
                     //            + " > no Upgrade > INDUSTRY"
@@ -2927,7 +2935,7 @@ namespace Supremacy.AI
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(upgradeFoodProject));
 
-                        _text = "Step_1221:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                        _text = "Step_1221:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                                 + _name_col + ", Owner= " + _owner_col
                                 + " > Upgrade > FOOD"
                                 ;
@@ -2952,7 +2960,7 @@ namespace Supremacy.AI
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(upgradeEnergyProject));
 
-                        _text = "Step_1223:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                        _text = "Step_1223:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                                 + _name_col + ", Owner= " + _owner_col
                                 + " > Upgrade > ENERGY"
                                 ;
@@ -2978,7 +2986,7 @@ namespace Supremacy.AI
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(upgradeResearchProject));
 
-                        _text = "Step_1224:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                        _text = "Step_1224:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                                 + _name_col + ", Owner= " + _owner_col
                                 + " > Upgrade > RESEARCH"
                                 ;
@@ -3004,7 +3012,7 @@ namespace Supremacy.AI
                     {
                         _colony.BuildQueue.Add(new BuildQueueItem(upgradeIntelligenceProject));
 
-                        _text = "Step_1225:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                        _text = "Step_1225:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                                 + _name_col + ", Owner= " + _owner_col
                                 + " > Upgrade > INTELLIGENCE"
                                 ;
@@ -3023,7 +3031,7 @@ namespace Supremacy.AI
                 }
                 catch
                 {
-                    _text = "Step_1229:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Colony_Step_50_Handle_Upgrades on "
+                    _text = "Step_1229:; " + _location + " > Colony_Step_50_Handle_Upgrades on "
                             + _name_col + ", Owner= " + _owner_col
                             + " > CRASH"
                             ;
@@ -3088,7 +3096,7 @@ namespace Supremacy.AI
                     //    .GetBuildProjects(_colony)
                     //    .OfType<StructureBuildProject>())
                     //{
-                    //    _text = "Step_1226:; > " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                    //    _text = "Step_1226:; > " + _location + " > " + _name_col
                     //        + " structureProject: available "
                     //        + ", _turnsNeeded= " + GameEngine.Do_x_Digit_String( 2, item.TurnsRemaining.ToString())
                     //        + ", industryRemaining= " + GameEngine.Do_x_Digit_String( 4, item.IndustryRemaining.ToString())
@@ -3147,7 +3155,7 @@ namespace Supremacy.AI
                             Debugger.Break();
                         }
 
-                        _text = "Step_1227:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                        _text = "Step_1227:; " + _location + " > " + _name_col
                                 + " > structureProject: available > "
                                 + structureProject.TurnsRemaining + " _turnsNeeded for"
                                 + " " + structureProject.BuildDesign
@@ -3161,7 +3169,7 @@ namespace Supremacy.AI
                         //+ " > Math.Ceiling= " + Math.Ceiling(structureProject.GetCurrentIndustryCost()
                         //                        / _colony.GetProductionModifier(ProductionCategory.Industry).Bonus
                         //                        + (_colony.TotalFacilities[ProductionCategory.Industry].Value * _prod_output))
-                        //+ " on " + _name_col + " " + GameEngine.LocationString(_colony.Location.ToString())
+                        //+ " on " + _name_col + " " + _location
                         //+ "  ..( max. 8)"
                         ;
                         if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -3186,7 +3194,7 @@ namespace Supremacy.AI
                         if (_buildDuration < 2 && _turns_needed < 19.0) // not more as 18 turns
                         {
                             _colony.BuildQueue.Add(new BuildQueueItem(structureProject));
-                            _text = "Step_1279:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                            _text = "Step_1279:; " + _location + " > " + _name_col
                                     + " > structureProject: available > "
                                     + structureProject.TurnsRemaining + " _turnsNeeded for"
                                     + " " + structureProject.BuildDesign
@@ -3202,7 +3210,7 @@ namespace Supremacy.AI
                                 //+ " > Math.Ceiling= " + Math.Ceiling(structureProject.GetCurrentIndustryCost()
                                 //                        / _colony.GetProductionModifier(ProductionCategory.Industry).Bonus
                                 //                        + (_colony.TotalFacilities[ProductionCategory.Industry].Value * _prod_output))
-                                //+ " on " + _name_col + " " + GameEngine.LocationString(_colony.Location.ToString())
+                                //+ " on " + _name_col + " " + _location
                                 ;
                             if (_writeDirectly_Colony) Console.WriteLine(_text);
                             _colony_full_Report += _newline + _text;
@@ -3220,7 +3228,7 @@ namespace Supremacy.AI
         {
             string _newline = Environment.NewLine;
             string _text;
-            _text = "Step_1261:; " + GameEngine.LocationString(_colony.Location.ToString())
+            _text = "Step_1261:; " + _location
                 + " > " + _name_col + " ; " + _owner_col
                 + " > Colony_Step_85_Handle_Build_Anything on; "
 
@@ -3241,7 +3249,7 @@ namespace Supremacy.AI
             //{
             //    //Build_Queue_Print(_colony); // not to often
 
-            //    //_text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString()) + "; " + _name_col + " ; " + _owner_col + " Colony_Step_85_Handle_Build_Anything on; "
+            //    //_text = "Step_1234:; " + _location + "; " + _name_col + " ; " + _owner_col + " Colony_Step_85_Handle_Build_Anything on; "
 
             //    //        + "; already bulding >; " + _colony.BuildQueue[0].Description;
             //    //;
@@ -3264,7 +3272,7 @@ namespace Supremacy.AI
                     * (1.0 + _colony.GetProductionModifier(ProductionCategory.Industry).Efficiency);
 
                 // no needed
-                //_text = "Step_1232:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //_text = "Step_1232:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //    + " on; " + _name_col
                 //    + "; " + _owner_col
                 //    + "; Morale=; " + _colony.Morale
@@ -3286,7 +3294,7 @@ namespace Supremacy.AI
 
                 //foreach (var item in availableResources)
                 //{
-                //    _text = "Step_1255:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_85_Handle_Build_Anything"
+                //    _text = "Step_1255:; " + _location + " Colony_Step_85_Handle_Build_Anything"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
 
@@ -3314,7 +3322,7 @@ namespace Supremacy.AI
                 //    ;
                 //foreach (var item in structureProject_Available)
                 //{
-                //    _text = "Step_1275:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Available"
+                //    _text = "Step_1275:; " + _location + " Available"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; " + item.BuildDesign.Key
@@ -3360,7 +3368,7 @@ namespace Supremacy.AI
                 //{
                 //    var _type = most_expensive_Project_Available.GetType();
 
-                //    _text = "Step_1233:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //    _text = "Step_1233:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //                + " on; " + _name_col
                 //                + "; " + _owner_col
                 //                + "; Morale=; " + _colony.Morale
@@ -3397,7 +3405,7 @@ namespace Supremacy.AI
 
                 if (anyProject != null && obProject == null)
                 {
-                    _text = "Step_1289:; " + GameEngine.LocationString(_colony.Location.ToString())
+                    _text = "Step_1289:; " + _location
                             + " > " + _name_col
                             + " ; " + _owner_col
                         + " > Colony_Step_85_Handle_Build_Anything"
@@ -3414,7 +3422,7 @@ namespace Supremacy.AI
                 }
 
 
-                //_text = "Step_1236:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Colony_Step_60_Handle_Basic_Structures"
+                //_text = "Step_1236:; " + _location + " Colony_Step_60_Handle_Basic_Structures"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; Morale=; " + _colony.Morale
@@ -3425,7 +3433,7 @@ namespace Supremacy.AI
                 //        ;
                 //if (_writeDirectly_Colony) Console.WriteLine(_text);
 
-                _text = "Step_1239:; " + GameEngine.LocationString(_colony.Location.ToString()) //+ " > Colony_Step_85_Handle_Build_Anything"
+                _text = "Step_1239:; " + _location //+ " > Colony_Step_85_Handle_Build_Anything"
                         + " > " + _name_col
                         + " ; " + _owner_col
                         + " ; Morale=; " + _colony.Morale
@@ -3476,7 +3484,7 @@ namespace Supremacy.AI
                 {
                     _colony.BuildQueue.Add(new BuildQueueItem(_itemToBuild));
 
-                    _text = "Step_1247:; " + GameEngine.LocationString(_colony.Location.ToString()) //+ " Added to Build"
+                    _text = "Step_1247:; " + _location //+ " Added to Build"
                             + " > " + _name_col
                             + " ; " + _owner_col
                             + " ; Morale=; " + _colony.Morale
@@ -3500,7 +3508,7 @@ namespace Supremacy.AI
                 //if (/*_colony.BuildSlots.All(t => t.Project == null) && */_buildDuration < 2)  //2023-11-11
                 //{
                 //    IList<BuildProject> projects = TechTreeHelper.GetBuildProjects(_colony);
-                //    _text = "Step_1234:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Added to Build"
+                //    _text = "Step_1234:; " + _location + " Added to Build"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; Morale=; " + _colony.Morale
@@ -3515,7 +3523,7 @@ namespace Supremacy.AI
                 //    foreach (var item in projects)
                 //    {
 
-                //        _text = "Step_1246:; " + GameEngine.LocationString(_colony.Location.ToString()) + " OPTIONS to Build"
+                //        _text = "Step_1246:; " + _location + " OPTIONS to Build"
                 //            + " on; " + _name_col
                 //            + "; " + _owner_col
                 //            + "; Morale=; " + _colony.Morale
@@ -3581,7 +3589,7 @@ namespace Supremacy.AI
                     if (_buyQuick == true || _turnsNeeded > 1 && _turnsNeeded < 3 || _cost < 600)  // we buy when turnsNeede = 2 or _cost less than 600
                     {
                         // Step_1522 below works
-                        //_text = "Step_1210:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > Handle_Buy_Build: "
+                        //_text = "Step_1210:; " + _location + " > Handle_Buy_Build: "
                         //    + "Credits.Current= " + _civM.Credits.CurrentValue
                         //    + ", Costs= " + _cost
                         //    + ", _industryNeeded= " + _industryNeeded
@@ -3595,7 +3603,7 @@ namespace Supremacy.AI
 
                         s.Project.IsRushed = true;
 
-                        _text = GameEngine.LocationString(_colony.Location.ToString())
+                        _text = _location
                             + " > " + _colony.Name
                             + " > Order to buy of " + s.Project.BuildDesign
 
@@ -3627,7 +3635,7 @@ namespace Supremacy.AI
 
             if (_colony.Shipyard == null)
             {
-                _text = "Step_1437:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                _text = "Step_1437:; " + _location + " > " + _name_col
                         + " > has no Shipyard"
                 ;
                 if (_writeDirectly_Colony)
@@ -3655,7 +3663,7 @@ namespace Supremacy.AI
 
 
             /*string */
-            _text = /*_newline + */"Step_5780:; " + GameEngine.LocationString(_colony.Location.ToString()) + " ShipProduction > " + _name_col;
+            _text = /*_newline + */"Step_5780:; " + _location + " ShipProduction > " + _name_col;
             //if (_writeDirectly_Colony) Console.WriteLine(_text);
             //_colony_full_Report += _newline + _text;
 
@@ -3686,7 +3694,7 @@ namespace Supremacy.AI
             {
                 _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(newProject));
                 _text = "Step_5381:; " //ShipProduction "
-                    + GameEngine.LocationString(_colony.Location.ToString())
+                    + _location
                     + " - " + _owner_col
                     //+ ""
 
@@ -3702,7 +3710,7 @@ namespace Supremacy.AI
             if (PlayerAI.IsInFinancialTrouble_BelowMinus2000(_colony.Owner) && _colony.Owner.Key != "BORG")
             {
                 _text = "Step_5783:; "
-                            + GameEngine.LocationString(_colony.Location.ToString())
+                            + _location
                             + " > " + _name_col
                             + " ; " + _owner_col
                             + " > ShipProduction > PlayerAI.IsInFinancialTrouble_BelowMinus2000 "
@@ -3742,7 +3750,7 @@ namespace Supremacy.AI
 
             foreach (BuildProject _proj in potentialProjects)  // find Prio
             {
-                _text = "Step_1213:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Handle_Ship_Production: "
+                _text = "Step_1213:; " + _location + " Handle_Ship_Production: "
                         + "potential < _proj.Description= " + _proj.Description
                         ;
                 //if (_writeDirectly_Colony) 
@@ -3764,7 +3772,7 @@ namespace Supremacy.AI
                 foreach (BuildProject _proj in projects)
                 {
                     _text = "Step_5781:; "
-                            + GameEngine.LocationString(_colony.Location.ToString())
+                            + _location
                             + " > " + _name_col
                             + " ; " + _owner_col
                             + " > ShipProduction"
@@ -3858,7 +3866,7 @@ namespace Supremacy.AI
 
 
                     //_text = "Step_5785:; "
-                    //            + GameEngine.LocationString(_colony.Location.ToString())
+                    //            + _location
                     //            + " > " + _name_col
                     //            + " ; " + _owner_col
                     //            + " > ShipProduction"
@@ -3997,7 +4005,7 @@ namespace Supremacy.AI
 
                     //foreach (BuildProject _proj in _potentialProjects)  // find Prio
                     //{
-                    //    _text = "Step_1213:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Handle_Ship_Production: "
+                    //    _text = "Step_1213:; " + _location + " Handle_Ship_Production: "
                     //            + "potential < _proj.Description= " + _proj.Description
                     //            ;
                     //    if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -4022,7 +4030,7 @@ namespace Supremacy.AI
                     if (potentialProjects.Count == 1) // build the only existing option
                     {
                         // just use Proj[0], ShipType.Medical = DUMMY
-                        _text = "Step_1209:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Only this one available > "
+                        _text = "Step_1209:; " + _location + " Only this one available > "
                             + potentialProjects[0].BuildDesign
 
                             ;
@@ -4035,7 +4043,7 @@ namespace Supremacy.AI
                     }
 
 
-                    //_text = "Step_1213:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Handle_Ship_Production: "
+                    //_text = "Step_1213:; " + _location + " Handle_Ship_Production: "
                     //        + "potential < _proj.Description= " + _proj.Description
                     //        ;
                     //if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -4145,7 +4153,7 @@ namespace Supremacy.AI
 
                     //if (_proj.Description.Contains("COLONY") && _civM.Z_Ship_Colony_Needed > 0)
                     //{
-                    //    _text = "Step_1210:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Handle_Buy_Build: "
+                    //    _text = "Step_1210:; " + _location + " Handle_Buy_Build: "
                     //            + "_civM.Z_Ship_Colony_Needed= " + _civM.Z_Ship_Colony_Needed
                     //        //+ ", Costs= " + _cost
                     //        //+ ", _industryNeeded= " + _industryNeeded
@@ -4426,7 +4434,7 @@ namespace Supremacy.AI
                     //foreach (var item in _colony.Shipyard.BuildQueue)
                     //{
                     //    xy += 1;
-                    //    _text = _text = "Step_5787:; " + GameEngine.LocationString(_colony.Location.ToString())
+                    //    _text = _text = "Step_5787:; " + _location
                     //        + " ShipProduction-Queue # " + xy
                     //        + " - " + _owner_col
 
@@ -4466,7 +4474,7 @@ namespace Supremacy.AI
                     //}
 
                     //_text = "Step_5782:; ShipProduction_2"
-                    //        + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                    //        + " at " + _location
                     //        + " - " + _owner_col
                     //        + ": ColonyShips: Available= " + _civM.Z_Ship_Colony_Available
                     //        + ", Needed= " + _civM.Z_Ship_Colony_Needed
@@ -4520,7 +4528,7 @@ namespace Supremacy.AI
                     //    //{
                     //    //    _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(_proj));
                     //    //    _text = "Step_5383:; ShipProduction "
-                    //    //        + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                    //    //        + " at " + _location
                     //    //        + " > " + _name_col
                     //    //        + " - " + _owner_col
                     //    //        + ": Added Colonizer _proj..." + _proj.BuildDesign
@@ -4542,7 +4550,7 @@ namespace Supremacy.AI
                     //    {
                     //        _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(_proj));
                     //        _text = "Step_5384:; ShipProduction "
-                    //            + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                    //            + " at " + _location
                     //            + " - " + _owner_col
                     //            + ": Added Construction ship _proj..." + _proj.BuildDesign
 
@@ -4611,7 +4619,7 @@ namespace Supremacy.AI
                     //if (_colony.Sector != homeSector && _colony.Shipyard != null)
                     //if (_colony.Shipyard != null && _colony.Shipyard.BuildQueue.Count == 0)
                     //{
-                    //    _text = "Step_5360:; " + GameEngine.LocationString(_colony.Location.ToString()) //+ " next: check for ShipProduction - not at HomeSector: "
+                    //    _text = "Step_5360:; " + _location //+ " next: check for ShipProduction - not at HomeSector: "
                     //        + " " + _colony.Shipyard.Design
 
                     //        + " at " + _name_col
@@ -4635,7 +4643,7 @@ namespace Supremacy.AI
                         //foreach (BuildProject _proj in projects2)
                         //{
                         //    _text = "ShipProduction at HomeSector: "
-                        //        + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                        //        + " at " + _location
                         //        + " - " + _owner_col
                         //        + ": available= " + _proj.BuildDesign
 
@@ -4683,7 +4691,7 @@ namespace Supremacy.AI
                             _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(newProject));
 
                             _text = "Step_5388:; "
-                                + GameEngine.LocationString(_colony.Location.ToString())
+                                + _location
                                 + " > " + _name_col
                                 + " ; " + _owner_col
                                 + " > ShipProduction"
@@ -4700,7 +4708,7 @@ namespace Supremacy.AI
 
                     //foreach (var item in _colony.Shipyard.BuildQueue)
                     //{
-                    //    _text = "Step_5387:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                    //    _text = "Step_5387:; " + _location + " > " + _name_col
                     //        + ", ShipProduction > " + item.Project.BuildDesign
                     //        + ", TurnsRemaining= " + item.Project.TurnsRemaining
 
@@ -4772,7 +4780,7 @@ namespace Supremacy.AI
                 }
             }
 
-            _text = "Step_5793:; " + GameEngine.LocationString(_colony.Location.ToString()) + " ShipProduction"
+            _text = "Step_5793:; " + _location + " ShipProduction"
                     + " at " + _name_col
                     //+ " - " + _owner_col
                     + ": ColonyShips: Available= " + _civM.Z_Ship_Colony_Available
@@ -4854,7 +4862,7 @@ namespace Supremacy.AI
 
 
                 BuildShipType(_colony, _civM, _shipType); //, _project); //needed_1_done = true;
-                _text = "Step_5784:; " + GameEngine.LocationString(_colony.Location.ToString()) + " ShipProduction"
+                _text = "Step_5784:; " + _location + " ShipProduction"
                         + " at " + _name_col
                         + ", Owner= " + _owner_col
                         + " > ordered ShipBuilding-Tpye: " + _shipType
@@ -4893,7 +4901,7 @@ namespace Supremacy.AI
             if (_proj != null)
             {
                 _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(_proj));
-                string _text = "Step_5383:; " + GameEngine.LocationString(_colony.Location.ToString())
+                string _text = "Step_5383:; " + _location
                     + " BuildShipType > ShipProduction at"
                     + " > " + _name_col
                     + ", Owner= " + _owner_col
@@ -4934,7 +4942,7 @@ namespace Supremacy.AI
             //foreach (BuildProject _proj in projects)
             //{
             //    _text = "ShipProduction_2"
-            //        + " at " + GameEngine.LocationString(_colony.Location.ToString())
+            //        + " at " + _location
             //        + " - " + _owner_col
             //        + ": available= " + _proj.BuildDesign
 
@@ -4944,7 +4952,7 @@ namespace Supremacy.AI
 
             if (_colony.Sector == homeSector)
             {
-                _text = "Step_5380:; ShipProduction at " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                _text = "Step_5380:; ShipProduction at " + _location + " > " + _name_col
                     //+ " - Not Habited: Habitation= "
                     //+ item.HasColony
                     //+ " at " + item.Location
@@ -4979,7 +4987,7 @@ namespace Supremacy.AI
                 //    {
                 //        _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(_proj));
                 //        _text = "Step_5384: ShipProduction "
-                //            + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                //            + " at " + _location
                 //            + " > " + _name_col
                 //            + " - " + _owner_col
                 //            + ": Added Colonizer _proj..." + _proj.BuildDesign
@@ -5000,7 +5008,7 @@ namespace Supremacy.AI
                     {
                         _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(project));
                         _text = "Step_5386:; ShipProduction "
-                            + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                            + " at " + _location
                             + " - " + _owner_col
                             + ": Added Construction ship _proj..." + project.BuildDesign
 
@@ -5068,10 +5076,10 @@ namespace Supremacy.AI
             // not HomeSector or especially SeatOfGovernment
             if (_colony.Sector != homeSector && _colony.Shipyard != null)
             {
-                _text = "Step_5390:; " + GameEngine.LocationString(_colony.Location.ToString()) + "next: check for ShipProduction - not at HomeSector: "
+                _text = "Step_5390:; " + _location + "next: check for ShipProduction - not at HomeSector: "
                     + _colony.Shipyard.Design
                     + " - " + _owner_col
-                    + " at " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                    + " at " + _location + " > " + _name_col
                     + " - here no ship is building - maybe on the next code"
                     ;
                 if (_writeDirectly_Colony) Console.WriteLine(_text);
@@ -5086,7 +5094,7 @@ namespace Supremacy.AI
                 //foreach (BuildProject _proj in projects2)
                 //{
                 //    _text = "ShipProduction at HomeSector: "
-                //        + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                //        + " at " + _location
                 //        + " - " + _owner_col
                 //        + ": available= " + _proj.BuildDesign
 
@@ -5103,7 +5111,7 @@ namespace Supremacy.AI
                 {
                     _colony.Shipyard.BuildQueue.Add(new BuildQueueItem(newProject));
                     _text = "Step_5386:; ShipProduction "
-                        + " at " + GameEngine.LocationString(_colony.Location.ToString())
+                        + " at " + _location
                         + " - " + _owner_col
                         + ": Added Colonizer _proj..." + newProject.BuildDesign
 
@@ -5114,7 +5122,7 @@ namespace Supremacy.AI
 
             foreach (var item in _colony.Shipyard.BuildQueue)
             {
-                _text = "Step_5387:; " + GameEngine.LocationString(_colony.Location.ToString()) + " > " + _name_col
+                _text = "Step_5387:; " + _location + " > " + _name_col
                     + ", ShipProduction > " + item.Project.BuildDesign
                     + ", TurnsRemaining= " + item.Project.TurnsRemaining
 
@@ -5157,7 +5165,7 @@ namespace Supremacy.AI
         //        {
         //            _ownerText = item.Owner.Key;
         //        }
-        //        _text = "Step_5396:; " + GameEngine.LocationString(_colony.Location.ToString()) + " Check for possible Colony at " + _name_col
+        //        _text = "Step_5396:; " + _location + " Check for possible Colony at " + _name_col
         //            + " - possible: " + possibleSystems.Count
         //            + " - inhabited ? > " + item.IsInhabited //" for HasColony"
 

@@ -9,10 +9,6 @@
 // All other rights reserved.
 // 
 
-using System;
-using System.Linq;
-
-using Supremacy.AI;
 using Supremacy.Collections;
 using Supremacy.Diplomacy;
 using Supremacy.Entities;
@@ -20,6 +16,8 @@ using Supremacy.IO.Serialization;
 using Supremacy.Tech;
 using Supremacy.Text;
 using Supremacy.Universe;
+using System;
+using System.Linq;
 
 namespace Supremacy.Game
 {
@@ -49,7 +47,7 @@ namespace Supremacy.Game
         private TechTreeMap _techTrees;
         private Diplomat[] _diplomats;
         private CivilizationPairedMap<IDiplomacyData> _diplomacyData;
-        private StrategyDatabase _strategyDatabase;
+        //private StrategyDatabase _strategyDatabase;
         private AgreementMatrix _agreementMatrix;
 
         #endregion
@@ -84,7 +82,7 @@ namespace Supremacy.Game
                 _localGame.ResearchMatrix = _researchMatrix;
                 _localGame.SectorClaims = _sectorClaims;
                 _localGame.TechTrees = _techTrees;
-                _localGame.StrategyDatabase = _strategyDatabase;
+                //_localGame.StrategyDatabase = _strategyDatabase;
                 _localGame.DiplomacyData = _diplomacyData;
                 _localGame.AgreementMatrix = _agreementMatrix;
 
@@ -161,7 +159,7 @@ namespace Supremacy.Game
                 data._researchMatrix = game.ResearchMatrix;
                 data._sectorClaims = game.SectorClaims;
                 data._techTrees = game.TechTrees;
-                data._strategyDatabase = game.StrategyDatabase;
+                //data._strategyDatabase = game.StrategyDatabase;
                 data._diplomacyData = game.DiplomacyData;
                 data._diplomats = game.Diplomats.ToArray(); //new[] { Diplomat.Get(player) }; //game.Diplomats.ToArray();
                 data._agreementMatrix = game.AgreementMatrix;
@@ -201,7 +199,7 @@ namespace Supremacy.Game
                 _localGame.ResearchMatrix = _researchMatrix = reader.Read<ResearchMatrix>();
                 _localGame.SectorClaims = _sectorClaims = reader.Read<SectorClaimGrid>();
                 _localGame.TechTrees = _techTrees = reader.Read<TechTreeMap>();
-                _localGame.StrategyDatabase = _strategyDatabase = reader.Read<StrategyDatabase>();
+                //_localGame.StrategyDatabase = _strategyDatabase = reader.Read<StrategyDatabase>();
                 _localGame.DiplomacyData = _diplomacyData = reader.Read<CivilizationPairedMap<IDiplomacyData>>();
                 _localGame.AgreementMatrix = _agreementMatrix = reader.Read<AgreementMatrix>();
 
@@ -254,7 +252,7 @@ namespace Supremacy.Game
             writer.WriteObject(_researchMatrix);
             writer.WriteObject(_sectorClaims);
             writer.WriteObject(_techTrees);
-            writer.WriteObject(_strategyDatabase);
+            //writer.WriteObject(_strategyDatabase);
             writer.WriteObject(_diplomacyData);
             writer.WriteObject(_agreementMatrix);
             writer.WriteArray(_diplomats);

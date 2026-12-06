@@ -7,18 +7,16 @@
 //
 // All other rights reserved.
 
-using System;
-using System.Threading;
-
 using Supremacy.Collections;
 using Supremacy.Diplomacy;
+using Supremacy.Entities;
 using Supremacy.Game;
 using Supremacy.IO.Serialization;
 using Supremacy.Resources;
 using Supremacy.Universe;
-
+using System;
 using System.Linq;
-using Supremacy.Entities;
+using System.Threading;
 
 namespace Supremacy.Orbitals
 {
@@ -52,12 +50,12 @@ namespace Supremacy.Orbitals
         {
             get
             {
-                string _all_info = /*this.ObjectID + " " +*/ Name + " " + this.Location 
+                string _all_info = /*this.ObjectID + " " +*/ Name + " " + this.Location
                     + " " + AITypeUnit
                     + " " + Order.OrderName
-                    
+
                     ;
-                
+
                 return _all_info;
             }
         }
@@ -431,7 +429,7 @@ namespace Supremacy.Orbitals
                             scanStrength = ship.ShipDesign.ScanStrength;
                         }
                     }
-            }
+                }
                 return scanStrength;
             }
         }
@@ -457,23 +455,24 @@ namespace Supremacy.Orbitals
         public bool HasCommandShip => Ships.Any(o => o.ShipType == ShipType.Command);
         public bool HasConstructionShip => Ships.Any(o => o.ShipType == ShipType.Construction);
 
-        public bool IsScout => Ships.Count == 1 && Ships[0].ShipType == ShipType.Scout;
+        public bool IsScout => Ships.Any(s => s.ShipType == ShipType.Scout);
 
-        public bool IsFastAttack => Ships.Count == 1 && Ships[0].ShipType == ShipType.FastAttack;
+        public bool IsFastAttack => Ships.Any(s => s.ShipType == ShipType.FastAttack);
 
-        public bool IsTransport => Ships.Count == 1 && Ships[0].ShipType == ShipType.Transport && Ships.Any(t => t.ShipType >= ShipType.Transport);
-        public bool IsColonizer => Ships.Count == 1 && Ships[0].ShipType == ShipType.Colony && Ships.Any(t => t.ShipType >= ShipType.Colony);
+        public bool IsTransport => Ships.Any(s => s.ShipType == ShipType.Transport);
+        public bool IsColonizer => Ships.Any(s => s.ShipType == ShipType.Colony);
         public bool MultiFleetHasAColonizer => Ships.Any(s => s.ShipType == ShipType.Colony) && Ships.Any(t => t.ShipType >= ShipType.FastAttack);
-        public bool IsConstructor => Ships.Count == 1 && Ships[0].ShipType == ShipType.Construction && Ships.Any(t => t.ShipType >= ShipType.Construction);
+        public bool IsConstructor => Ships.Any(s => s.ShipType == ShipType.Construction);
         public bool MultiFleetHasAConstructor => Ships.Any(s => s.ShipType == ShipType.Construction) && Ships.Any(t => t.ShipType >= ShipType.FastAttack);
 
-        public bool IsDiplomatic => Ships.Count == 1 && Ships[0].ShipType == ShipType.Diplomatic;
+        public bool IsDiplomatic => Ships.Any(s => s.ShipType == ShipType.Diplomatic);
 
-        public bool IsSpy => Ships.Count == 1 && Ships[0].ShipType == ShipType.Spy;
+        public bool IsSpy => Ships.Any(s => s.ShipType == ShipType.Spy);
+        //public bool IsSpy => Ships.Count == 1 && Ships[0].ShipType == ShipType.Spy;
 
-        public bool IsMedical => Ships.Count == 1 && Ships[0].ShipType == ShipType.Medical;
+        public bool IsMedical => Ships.Any(s => s.ShipType == ShipType.Medical);
 
-        public bool IsScience => Ships.Count == 1 && Ships[0].ShipType == ShipType.Science;
+        public bool IsScience => Ships.Any(s => s.ShipType == ShipType.Science);
 
         /// <summary>
         /// Gets a value indicating whether this <see cref="Fleet"/> contains any troop transport ships.
@@ -898,7 +897,7 @@ namespace Supremacy.Orbitals
             SetRouteInternal(route);
             OnPropertyChanged("Route");
 
-            this.Activity = UnitActivity.Mission;
+            //this.Activity = UnitActivity.Mission;
             //GameLog.Core.Combat.DebugFormat("SetRoute changed...");
 
             if ((lastRoute == route) || (_order == null) || !_order.IsAssigned)
@@ -913,18 +912,18 @@ namespace Supremacy.Orbitals
             }
             else
                 if (_order is AssaultSystemOrder)
-            {
-                //GameLog.Core.Combat.DebugFormat("if (_order is AssaultSystemOrder)...");
-                CancelOrder();
-                OnPropertyChanged("Order");
-                //GameLog.Core.Combat.DebugFormat("if (_order is AssaultSystemOrder)... order NEW = {0}", _order);
-            }
-            else
-            {
-                //GameLog.Core.Combat.DebugFormat("_order.OnFleetRouteChanged();...");
-                _order.OnFleetRouteChanged();
-                OnPropertyChanged("Order");
-            }
+                {
+                    //GameLog.Core.Combat.DebugFormat("if (_order is AssaultSystemOrder)...");
+                    CancelOrder();
+                    OnPropertyChanged("Order");
+                    //GameLog.Core.Combat.DebugFormat("if (_order is AssaultSystemOrder)... order NEW = {0}", _order);
+                }
+                else
+                {
+                    //GameLog.Core.Combat.DebugFormat("_order.OnFleetRouteChanged();...");
+                    _order.OnFleetRouteChanged();
+                    OnPropertyChanged("Order");
+                }
         }
 
         /// <summary>
@@ -1106,7 +1105,7 @@ namespace Supremacy.Orbitals
 
         internal Civilization GetCiv(Fleet fleet, out Civilization civ)
         {
-            
+
             civ = GameContext.Current.CivilizationManagers[fleet.Owner].Civilization;
             return civ;
         }

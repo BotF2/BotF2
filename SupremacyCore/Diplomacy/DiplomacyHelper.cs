@@ -73,7 +73,7 @@ namespace Supremacy.Diplomacy
         {
             if (civ == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             int civId = civ.CivID;
@@ -103,7 +103,7 @@ namespace Supremacy.Diplomacy
 
             if (_civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (_civ2 == null)
@@ -113,12 +113,12 @@ namespace Supremacy.Diplomacy
 
             Diplomat diplomat = Diplomat.Get(_civ2);
             ForeignPower foreignPower = diplomat.GetForeignPower(_civ1);
-            //GameLog.Core.Diplomacy.DebugFormat("BEFORE: _civ_1 = {0}, _civ2.CivID = {1}, _trust_delta = {2}, _diplomat.Owner = {3}, _foreignPower_civ2.OwnerID =n/v, CurrentTrust =n/v",
-            //_civ_1, _civ2.CivID, _trust_delta, _diplomat.Owner);
+            //GameLog.Core.Diplomacy.DebugFormat("BEFORE: _civ1 = {0}, _civ2.CivID = {1}, _trust_delta = {2}, _diplomat.Owner = {3}, _foreignPower_civ2.OwnerID =n/v, CurrentTrust =n/v",
+            //_civ1, _civ2.CivID, _trust_delta, _diplomat.Owner);
 
             //GameLog.Core.Diplomacy.DebugFormat(
-            //    "BEFORE: _civ_1 = {0}, _civ2 = {1}, _trust_delta = {2}, _diplomat.Owner = {3}, _foreignPower_civ2 = {4}, CurrentTrust = {5}",
-            //    GameContext.Current.CivilizationManagers[_civ_1.CivID].Civilization.ShortName,
+            //    "BEFORE: _civ1 = {0}, _civ2 = {1}, _trust_delta = {2}, _diplomat.Owner = {3}, _foreignPower_civ2 = {4}, CurrentTrust = {5}",
+            //    GameContext.Current.CivilizationManagers[_civ1.CivID].Civilization.ShortName,
             //    GameContext.Current.CivilizationManagers[_civ2.CivID].Civilization.ShortName,
             //    _trust_delta, _diplomat.Owner,
             //    GameContext.Current.CivilizationManagers[_foreignPower_civ2.OwnerID].Civilization.ShortName,
@@ -146,8 +146,8 @@ namespace Supremacy.Diplomacy
             }
 
             //GameLog.Core.Diplomacy.DebugFormat(
-            //    "AFTER : _civ_1 = {0}, _civ2 = {1}, _trust_delta = {2}, _diplomat.Owner = {3}, _foreignPower_civ2 = {4}, CurrentTrust = {5}",
-            //    GameContext.Current.CivilizationManagers[_civ_1.CivID].Civilization.ShortName,
+            //    "AFTER : _civ1 = {0}, _civ2 = {1}, _trust_delta = {2}, _diplomat.Owner = {3}, _foreignPower_civ2 = {4}, CurrentTrust = {5}",
+            //    GameContext.Current.CivilizationManagers[_civ1.CivID].Civilization.ShortName,
             //    GameContext.Current.CivilizationManagers[_civ2.CivID].Civilization.ShortName,
             //    _trust_delta, _diplomat.Owner,
             //    GameContext.Current.CivilizationManagers[_foreignPower_civ2.OwnerID].Civilization.ShortName,
@@ -157,7 +157,7 @@ namespace Supremacy.Diplomacy
         {
             if (_civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (_civ2 == null)
@@ -168,8 +168,8 @@ namespace Supremacy.Diplomacy
             Diplomat diplomat = Diplomat.Get(_civ2);
             ForeignPower foreignPower = diplomat.GetForeignPower(_civ1);
 
-            // GameLog.Core.Diplomacy.DebugFormat(Environment.NewLine + "   Turn {6};BEFORE: _civ2.CivID=;{1};_foreignPower_civ2.OwnerID=;{4};_regard_delta=;{2};CurrentTrust=;{5};_diplomat.Owner=;{3};_civ_1=;{0}" + Environment.NewLine,
-            // _civ_1, _civ2.CivID, _regard_delta, _diplomat.Owner, _foreignPower_civ2.OwnerID, _foreignPower_civ2.DiplomacyData.Trust.CurrentValue, GameContext.Current.TurnNumber);
+            // GameLog.Core.Diplomacy.DebugFormat(Environment.NewLine + "   Turn {6};BEFORE: _civ2.CivID=;{1};_foreignPower_civ2.OwnerID=;{4};_regard_delta=;{2};CurrentTrust=;{5};_diplomat.Owner=;{3};_civ1=;{0}" + Environment.NewLine,
+            // _civ1, _civ2.CivID, _regard_delta, _diplomat.Owner, _foreignPower_civ2.OwnerID, _foreignPower_civ2.DiplomacyData.Trust.CurrentValue, GameContext.Current.TurnNumber);
 
             if (foreignPower != null)
             {
@@ -192,8 +192,8 @@ namespace Supremacy.Diplomacy
                 Console.WriteLine("Step_1386:; REGARD changed " + _text);
             }
 
-            // GameLog.Core.Diplomacy.DebugFormat(Environment.NewLine + "   Turn {6};AFTER : _civ2.CivID=;{1};_foreignPower_civ2.OwnerID=;{4};_regard_delta=;{2};CurrentTrust=;{5};_diplomat.Owner=;{3};_civ_1=;{0}" + Environment.NewLine,
-            //_civ_1, _civ2.CivID, _regard_delta, _diplomat.Owner, _foreignPower_civ2.OwnerID, _foreignPower_civ2.DiplomacyData.Trust.CurrentValue, GameContext.Current.TurnNumber);
+            // GameLog.Core.Diplomacy.DebugFormat(Environment.NewLine + "   Turn {6};AFTER : _civ2.CivID=;{1};_foreignPower_civ2.OwnerID=;{4};_regard_delta=;{2};CurrentTrust=;{5};_diplomat.Owner=;{3};_civ1=;{0}" + Environment.NewLine,
+            //_civ1, _civ2.CivID, _regard_delta, _diplomat.Owner, _foreignPower_civ2.OwnerID, _foreignPower_civ2.DiplomacyData.Trust.CurrentValue, GameContext.Current.TurnNumber);
         }
         public static void ApplyRegardDecay(RegardEventCategories category, RegardDecay decay)
         {
@@ -236,7 +236,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             Diplomat diplomat = GameContext.Current.Diplomats[who.CivID];
@@ -253,7 +253,7 @@ namespace Supremacy.Diplomacy
             GameLog.Client.Diplomacy.DebugFormat("************** Diplo: SendWarDeclaration...");
             if (_civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (_civ2 == null)
@@ -317,7 +317,7 @@ namespace Supremacy.Diplomacy
 
             if (accepting)
             {
-                if (foreignPower.CounterpartyForeignPower.LastProposalSent != null) // _civ_1 is owner of the foreignpower looking for a ProposalRecieved
+                if (foreignPower.CounterpartyForeignPower.LastProposalSent != null) // _civ1 is owner of the foreignpower looking for a ProposalRecieved
                 {
                     _ = AcceptProposalVisitor.Visit(foreignPower.CounterpartyForeignPower.LastProposalSent);
                     CivilizationManagerMap civManagers = GameContext.Current.CivilizationManagers;
@@ -336,7 +336,7 @@ namespace Supremacy.Diplomacy
             }
             else
             {
-                if (foreignPower.CounterpartyForeignPower.LastProposalSent != null) // _civ_1 is owner of the foreignpower looking for a ProposalRecieved
+                if (foreignPower.CounterpartyForeignPower.LastProposalSent != null) // _civ1 is owner of the foreignpower looking for a ProposalRecieved
                 {
                     RejectProposalVisitor.Visit(foreignPower.CounterpartyForeignPower.LastProposalSent);
                     CivilizationManagerMap civManagers = GameContext.Current.CivilizationManagers;
@@ -358,41 +358,42 @@ namespace Supremacy.Diplomacy
 
         // find entry in dictionary and send as _foreignPower_civ2.PendingAction = PendingDiplomacyAction.AcceptProposal; or Reject
         //public static void AcceptingRejecting([NotNull] ICivIdentity _civ)
-        public static void AcceptingRejecting([NotNull] Civilization _civ_1)
+        public static void AcceptingRejecting([NotNull] Civilization _civ1)
         {
 
-            _text = "Step_1371:; AcceptingRejecting... for " + _civ_1;
+            _text = "Step_1371:; AcceptingRejecting... for " + _civ1;
             Console.WriteLine(_text);
 
-            if (_civ_1 == null)
+            if (_civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             //bool _bool_diplo_is_AI_controlled = false;
+            bool _player_is_human = _civ1.IsHuman;
 
-            if (_civ_1.IsHuman)
+            if (_player_is_human)
             {
                 _text = /*_newline +*/ "Step_1113:; _diplo_is_AI_controlled= "
                         + " * > AIcontrolled= " + _bool_diplo_is_AI_controlled
-                        + " for " + _civ_1
+                        + " for " + _civ1
                         ;
                 Console.WriteLine(_text);
             }
 
-            Diplomat _diplomat = Diplomat.Get(_civ_1);
+            Diplomat _diplomat = Diplomat.Get(_civ1);
 
 
 
             foreach (Civilization _civ_2 in GameContext.Current.Civilizations)
             {
-                if (_civ_2.CivID == _civ_1.CivID)
+                if (_civ_2.CivID == _civ1.CivID)
                 {
                     continue;
                 }
                 //if (!_civ_2.IsEmpire)  // do it as well for minors {continue};
 
-                ForeignPower _foreignPower_civ2 = _diplomat.GetForeignPower(_civ_1);
+                ForeignPower _foreignPower_civ2 = _diplomat.GetForeignPower(_civ1);
 
                 if (_civ_2.CivID != _foreignPower_civ2.CounterpartyForeignPower.OwnerID)
                 {
@@ -409,7 +410,7 @@ namespace Supremacy.Diplomacy
                     ;
                 Console.WriteLine(_text);
 
-                if (_civ_1.Key == GameEngine.Played_or_Tested_Civ())
+                if (_civ1.Key == GameEngine.Played_or_Tested_Civ())
                 {
                     Debugger.Break();
                 }
@@ -441,7 +442,7 @@ namespace Supremacy.Diplomacy
                 //    accepting = _acceptRejectDictionary[_powerID];
                 if (accepting)
                 {
-                    if (_foreignPower_civ2.ProposalReceived != null) // _civ_1 is owner of the foreignpower looking for a ProposalRecieved
+                    if (_foreignPower_civ2.ProposalReceived != null) // _civ1 is owner of the foreignpower looking for a ProposalRecieved
                     {
                         _foreignPower_civ2.PendingAction = PendingDiplomacyAction.AcceptProposal;
 
@@ -522,7 +523,7 @@ namespace Supremacy.Diplomacy
 
                 CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ1];
                 Diplomat _diplomat_civ1 = Diplomat.Get(_civ1);
-                _civM_1.Assault_Value_Defense_and_Distance = 999993;
+                //_civM_1.Assault_Value_Defense_and_Distance = 999993;
 
                 bool _player_is_human = GameEngine.IsCivM_Human_Player(_civM_1);
 
@@ -569,7 +570,7 @@ namespace Supremacy.Diplomacy
                         continue;
                     }
 
-                    //string _civ_pair = _civ_1.Key + "-" + _civ2.Key;
+                    //string _civ_pair = _civ1.Key + "-" + _civ2.Key;
 
                     _text = "\r\nStep_3192:; " + DateTime.Now
                         + " > Diplomacy now > " + _civ1 + " vs " + _civ2;
@@ -586,14 +587,14 @@ namespace Supremacy.Diplomacy
                         //    + DateTime.Now
                         //    + " > _sender_civ= " + _sender_civ
                         //    + " > " 
-                        //    + ", _civ_1.LongName= " + _civ_1.LongName
+                        //    + ", _civ1.LongName= " + _civ1.LongName
                         //    + " > must be identical !!" 
 
                         //    ;
                         //Console.WriteLine(_text);
 
 
-                        //if (_sender_civ == _civ_1.LongName)
+                        //if (_sender_civ == _civ1.LongName)
                         //{
                         //Diplomacy.DiplomacyHelper.Diplomacy_5_Proposal_Sent(_civ2_foreign_power.ProposalSent);//  Second.2 = proposalSent
                         //}
@@ -605,7 +606,7 @@ namespace Supremacy.Diplomacy
                         _sender_civ = _civ2_foreign_power.StatementSent.Sender.ToString();
                         _recipient_civ = _civ2_foreign_power.StatementSent.Recipient.ToString();
 
-                        //if (_sender_civ == _civ_1.Key)
+                        //if (_sender_civ == _civ1.Key)
                         //{
                         Diplomacy.DiplomacyHelper.Diplomacy_6_Statement_Sent(_civ2_foreign_power.StatementSent);//  Second.3 = statementSent
                                                                                                                 //}
@@ -616,7 +617,7 @@ namespace Supremacy.Diplomacy
                         _sender_civ = _civ2_foreign_power.ResponseSent.Sender.ToString();
                         _recipient_civ = _civ2_foreign_power.ResponseSent.Recipient.ToString();
 
-                        //if (_sender_civ == _civ_1.Key)
+                        //if (_sender_civ == _civ1.Key)
                         //{
                         Diplomacy.DiplomacyHelper.Diplomacy_7_Response_Sent(_civ2_foreign_power.ResponseSent);//  Second.4 = responseSent
                                                                                                               //}
@@ -634,9 +635,9 @@ namespace Supremacy.Diplomacy
 
 
 
-                if (_civM_1.Assault_TargetCiv != null)
+                if (_civM_1.Assault_A_TargetCiv != null)
                 {
-                    _text = "Step_7729:; Assault_TargetCiv= " + _civM_1.Assault_TargetCiv.Name
+                    _text = "Step_7729:; Assault_A_TargetCiv= " + _civM_1.Assault_A_TargetCiv.Name
                             + " at " + _civM_1.HomeSystem.Location
                             + " for " + _civM_1.Civilization.Key
                             ;
@@ -646,7 +647,7 @@ namespace Supremacy.Diplomacy
                 //For_Human_Players_no_AI_Assault_Locations:;
 
 
-            } // End of foreach _civ_1
+            } // End of foreach _civ1
             Report_Agreement_Matrix();
         }
 
@@ -661,7 +662,7 @@ namespace Supremacy.Diplomacy
                 }
 
                 Diplomat _diplomat1 = Diplomat.Get(_civ1);
-                //CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ_1];
+                //CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ1];
 
                 ForeignPower _diplomatForeignPower_Civ2 = _diplomat1.GetForeignPower(_civ2);
                 CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civ2];
@@ -754,7 +755,7 @@ namespace Supremacy.Diplomacy
                 }
 
                 Diplomat _diplomat_civ1 = Diplomat.Get(_civ1);
-                //CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ_1];
+                //CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ1];
 
                 ForeignPower _diplomatForeignPower_Civ2 = _diplomat_civ1.GetForeignPower(_civ2);
                 CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civ2];
@@ -793,7 +794,7 @@ namespace Supremacy.Diplomacy
 
 
 
-                // Find Assault_TargetCiv
+                // Find Assault_A_TargetCiv
                 if (_player_is_human)
                 {
                     //Debugger.Break();
@@ -838,10 +839,10 @@ namespace Supremacy.Diplomacy
 
 
 
-                //_text = "Step_7742:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 
+                //_text = "Step_7742:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 
                 //    + "; > Regard =;" + _regard + "; > Trust =;" + _trust;
                 //if (_writeDirectly) Console.WriteLine(_text);
-                //////_text = "Step_7744:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Trust =;" + _trust;
+                //////_text = "Step_7744:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Trust =;" + _trust;
                 //////if (_writeDirectly) Console.WriteLine(_text);
                 ///
                 List<Clause> _clauses = new List<Clause>();
@@ -851,13 +852,22 @@ namespace Supremacy.Diplomacy
                     _text = "_break_1302 - just for info > Diplomacy_1_Basics > for switch (_foreignPowerStatus)";
                     Console.WriteLine(_text);
 
-                    Debugger.Break(); // for switch (_foreignPowerStatus)
+                    if (_foreignPowerStatus != ForeignPowerStatus.NoContact
+                        && _foreignPowerStatus != ForeignPowerStatus.Neutral
+                        && _foreignPowerStatus != ForeignPowerStatus.AtWar
+                        )
+                    {
+                        _text = "_break_1307 - just for info > Diplomacy_1_Basics > for switch (_foreignPowerStatus)";
+                        Console.WriteLine(_text);
+                        Debugger.Break(); // for switch (_foreignPowerStatus)
+                    }
+
                 }
 
                 switch (_foreignPowerStatus)
                 {
                     case ForeignPowerStatus.Affiliated:
-                        //_text = "Step_7750:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Affiliated";
+                        //_text = "Step_7750:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Affiliated";
                         //if (_writeDirectly) Console.WriteLine(_text);
                         _text = "IMPACT";
                         if (_regard < 850)
@@ -894,7 +904,7 @@ namespace Supremacy.Diplomacy
                         break;
                     case ForeignPowerStatus.Friendly:
 
-                        //_text = "Step_7770:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Friendly";
+                        //_text = "Step_7770:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Friendly";
                         //if (_writeDirectly) Console.WriteLine(_text);
                         _text = "IMPACT";
                         if (_regard < 650)
@@ -926,7 +936,7 @@ namespace Supremacy.Diplomacy
                         }
 
                         _text = "OFFER_2";
-                        if (!_civ1.IsHuman && _regard > 700 && _random == 1)
+                        if (!_player_is_human && _regard > 700 && _random == 1)
                         {
                             //List<Clause> _clauses = new List<Clause>();
 
@@ -953,7 +963,7 @@ namespace Supremacy.Diplomacy
                     case ForeignPowerStatus.Peace:
                         //if (_foreignPowerStatus == ForeignPowerStatus.Peace) // > 500
                         //{
-                        //_text = "Step_7780:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Peace";
+                        //_text = "Step_7780:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Peace";
                         //if (_writeDirectly) Console.WriteLine(_text);
                         //if (_regard < 850)
                         //    DiplomacyHelper.ApplyRegardChange("",_diplomatForeignPower_Civ2.Counterparty, _diplomatForeignPower_Civ2.Owner, 2); // 2 each turnnumber
@@ -991,7 +1001,7 @@ namespace Supremacy.Diplomacy
                     case ForeignPowerStatus.Neutral:
                         //if (_foreignPowerStatus == ForeignPowerStatus.Neutral)
                         //{
-                        //_text = "Step_7710:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Neutral";
+                        //_text = "Step_7710:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Neutral";
                         //if (_writeDirectly) Console.WriteLine(_text);
                         _text = "IMPACT";
                         if (_regard < 650)
@@ -1045,11 +1055,11 @@ namespace Supremacy.Diplomacy
                 //// doubled))
                 //if (l.Value < r.Value)
                 //{
-                //    _civM_1.Assault_TargetCiv = _target_colonies_locations.Aggregate((l, r) => l).Key;
+                //    _civM_1.Assault_A_TargetCiv = _target_colonies_locations.Aggregate((l, r) => l).Key;
                 //}
                 //else
                 //{
-                //    _civM_1.Assault_TargetCiv = _target_colonies_locations.Aggregate((l, r) => r).Key;
+                //    _civM_1.Assault_A_TargetCiv = _target_colonies_locations.Aggregate((l, r) => r).Key;
                 //}
 
 
@@ -1059,7 +1069,7 @@ namespace Supremacy.Diplomacy
                 //Borg                    
                 //if (_itIsBorg == true)
                 ////{
-                //if (_civ_1.CivID == 6 || _civ_1.Key == "BORG")
+                //if (_civ1.CivID == 6 || _civ1.Key == "BORG")
                 //{
                 //    //var aForeignPower = _diplomat_civ1.GetForeignPower(_civ2);
                 //    DiplomacyHelper.Apply_TrustChange("",_diplomatForeignPower_Civ2.Counterparty, _diplomatForeignPower_Civ2.Owner, -1000);
@@ -1074,7 +1084,7 @@ namespace Supremacy.Diplomacy
 
                 //    continue;
                 //}
-                //_text = "Step_7720:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Borg involved";
+                //_text = "Step_7720:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Borg involved";
                 ////if (_writeDirectly) Console.WriteLine(_text);
                 ////continue;
                 ////}
@@ -1084,7 +1094,7 @@ namespace Supremacy.Diplomacy
 
 
 
-                //DoBorgDiploApply(_civ_1, _civ2); // not worth
+                //DoBorgDiploApply(_civ1, _civ2); // not worth
                 ////Borg                    
                 if (_civ1.CivID == 6 || _civ1.Key == "BORG")
                 {
@@ -1101,7 +1111,7 @@ namespace Supremacy.Diplomacy
 
                     continue;
                 }
-                //_text = "Step_7720:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Borg involved";
+                //_text = "Step_7720:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Borg involved";
                 ////if (_writeDirectly) Console.WriteLine(_text);
                 //continue;
                 //}
@@ -1115,16 +1125,16 @@ namespace Supremacy.Diplomacy
                     == ForeignPowerStatus.NoContact)
                 {
                     _Contact = " > No Contact !";
-                    //_text = "Step_7710:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > NoContact";
+                    //_text = "Step_7710:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > NoContact";
                     //if (_writeDirectly) Console.WriteLine(_text);
-                    //GameLog.Core.DiplomacyDetails.DebugFormat("DiplomacyData.Status = NoContact for {0} vs {1}", _civ_1, _civ2);
+                    //GameLog.Core.DiplomacyDetails.DebugFormat("DiplomacyData.Status = NoContact for {0} vs {1}", _civ1, _civ2);
                     continue;
                 }
 
-                //if (_civ_1.Key == GameEngine.Played_or_Tested_Civ() || _civ2.Key == GameEngine.Played_or_Tested_Civ())
+                //if (_civ1.Key == GameEngine.Played_or_Tested_Civ() || _civ2.Key == GameEngine.Played_or_Tested_Civ())
                 //{
                 //    _checkRace = true;
-                //    _text = "Step_7702:; Do_13_Diplomacy > * " + _civ_1.Key + " * vs * " + _civ2.Key
+                //    _text = "Step_7702:; Do_13_Diplomacy > * " + _civ1.Key + " * vs * " + _civ2.Key
                 //        + " > " + _foreignPowerStatus
                 //        + "" + _Contact
                 //        ;
@@ -1139,14 +1149,14 @@ namespace Supremacy.Diplomacy
 
 
 
-                //DiplomacyDoStatus(_civ_1, _civ2);  // like War
+                //DiplomacyDoStatus(_civ1, _civ2);  // like War
 
 
 
                 //Diplomacy_2_PendingActions(_civ1, _civ2);
 
 
-                //var _diplomacyData = GameContext.Current.DiplomacyData[_civ_1, _civ2];
+                //var _diplomacyData = GameContext.Current.DiplomacyData[_civ1, _civ2];
 
                 //string _diplomat1_Location_String = "( Empire )";
                 //if (!_diplomat_civ1.Owner.IsEmpire && _diplomat_civ1.SeatOfGovernment != null)
@@ -1210,8 +1220,10 @@ namespace Supremacy.Diplomacy
             if (_trust < 800)
                 DiplomacyHelper.Apply_TrustChange("Allied status", 3, _diplomatForeignPower_Civ2.Counterparty, _diplomatForeignPower_Civ2.Owner);
 
+            bool _player_is_human = _civ1.IsHuman;
+
             _text = "OFFER_1";
-            if (!_civ1.IsHuman && _regard > 800 && _random == 1)
+            if (!_player_is_human && _regard > 800 && _random == 1)
             {
                 List<Clause> _clauses = new List<Clause>();
 
@@ -1238,7 +1250,7 @@ namespace Supremacy.Diplomacy
             CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civ2];
 
             List<Civilization> _possibleTargetCivs = new List<Civilization>();
-            MapLocation _new_assault_location = new MapLocation();
+            //MapLocation _new_assault_location = new MapLocation();
 
             bool _player_is_human = GameEngine.IsCivM_Human_Player(_civM_1);
             //int _targetDistance;
@@ -1261,14 +1273,18 @@ namespace Supremacy.Diplomacy
             string _test_civ = GameEngine.Played_or_Tested_Civ();
             if (_civ1.Key == _test_civ)
             {
-                Debugger.Break(); // Do_AI_for_AtWar
+                _text = "_break_9445 - just for info > ";
+                Console.WriteLine(_text);
+                //Debugger.Break(); // Do_AI_for_AtWar - F5 for next Break
             }
+
+            _civM_1.Assault_Location = _civM_2.HomeSystem.Location;
 
             Target_CivList_Update_and_TargetColonies(_civ1, _civ2);
 
             if (_random_end_war == 1
                 //&& _random_end_war == 1
-                // nonsense >> && !agreementMatrix.IsAgreementActive(_civ_1, _civ2, ClauseType.)
+                // nonsense >> && !agreementMatrix.IsAgreementActive(_civ1, _civ2, ClauseType.)
                 && _turns_ago > 1
                 )
             {
@@ -1286,7 +1302,10 @@ namespace Supremacy.Diplomacy
                 }
                 if (_civ1.Key == GameEngine.Played_or_Tested_Civ())
                 {
-                    Debugger.Break(); // Do_AI_for_AtWar
+                    _text = "Step_9452:;  - just for info > ";
+                    Console.WriteLine(_text);
+
+                    //Debugger.Break(); // Do_AI_for_AtWar
                 }
             }
 
@@ -1304,7 +1323,7 @@ namespace Supremacy.Diplomacy
 
             //Console.WriteLine(_newline + "Step_7734:; Begin of _diplomacyBasicsSummary_Text" + /*_newline + */_diplomacyBasicsSummary_Text + _newline + "End of _diplomacyBasicsSummary_Text" + _newline);
 
-            //if (_civ_1.IsHuman) { Debugger.Break(); }
+            //if (_player_is_human) { Debugger.Break(); }
 
             //if (_player_is_human
             //    //&& _foreignPowerStatus != ForeignPowerStatus.NoContact
@@ -1327,7 +1346,7 @@ namespace Supremacy.Diplomacy
 
             //if (_foreignPowerStatus == ForeignPowerStatus.Affiliated)
             //{
-            //    //_text = "Step_7750:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Affiliated";
+            //    //_text = "Step_7750:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Affiliated";
             //    //if (_writeDirectly) Console.WriteLine(_text);
             //    _text = "IMPACT";
             //    if (_regard < 850)
@@ -1336,7 +1355,7 @@ namespace Supremacy.Diplomacy
             //        DiplomacyHelper.Apply_TrustChange("",_diplomatForeignPower_Civ2.Counterparty, _diplomatForeignPower_Civ2.Owner, 4);
 
             //    _text = "OFFER_2";
-            //    if (!_civ1.IsHuman && !_civ2.IsEmpire && _regard > 800 && _random == 1)
+            //    if (!_player_is_human && !_civ2.IsEmpire && _regard > 800 && _random == 1)
             //    {
             //        List<Clause> _clauses = new List<Clause>();
 
@@ -1360,7 +1379,7 @@ namespace Supremacy.Diplomacy
 
             //if (_foreignPowerStatus == ForeignPowerStatus.Allied)
             //{
-            //    //_text = "Step_7760:; Do_13_Diplomacy > " + _civ_1 + "; vs; " + _civ2 + "; > Allied";
+            //    //_text = "Step_7760:; Do_13_Diplomacy > " + _civ1 + "; vs; " + _civ2 + "; > Allied";
             //    //if (_writeDirectly) Console.WriteLine(_text);
             //    _text = "IMPACT";
             //    if (_regard < 850)
@@ -1369,7 +1388,7 @@ namespace Supremacy.Diplomacy
             //        DiplomacyHelper.Apply_TrustChange("",_diplomatForeignPower_Civ2.Counterparty, _diplomatForeignPower_Civ2.Owner, 3);
 
             //    _text = "OFFER_1";
-            //    if (!_civ1.IsHuman && _regard > 800 && _random == 1)
+            //    if (!_player_is_human && _regard > 800 && _random == 1)
             //    {
             //        List<Clause> _clauses = new List<Clause>();
 
@@ -1393,7 +1412,7 @@ namespace Supremacy.Diplomacy
 
 
             //Debugger.Break()
-            //if (_civ_1.IsHuman && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
+            //if (_player_is_human && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
 
             //Console.WriteLine(_all_attack_location_text + "        > from Step_7725 = _all_attack_location_text");
 
@@ -1404,18 +1423,19 @@ namespace Supremacy.Diplomacy
                         + _civ1 + " at " + GameEngine.LocationString(_civM_1.HomeSystem.Location.ToString())
 
                         + " possible  > "
-                        + " Colony= " + GameEngine.LocationString(_new_assault_location.ToString())
-                        + " "
                         + _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
+                        + " Colony= " + GameEngine.LocationString(_civM_1.Assault_Location.ToString())
+                        + " "
 
-                        + "   ; Defense= " + GameEngine.Do_x_Digit_String(5, _civM_1.Assault_DefenseValue.ToString())
+
+                        + " ; Defense= " + GameEngine.Do_x_Digit_String(5, _civM_1.Assault_DefenseValue.ToString())
 
                         ////+ "   ; _regard= " + _regard
-                        + "   ; Attack= " + _civM_1.Assault_Attack_Value //GameEngine.Do_x_Digit_String(5, _civM_1.Assault_AttackValue.ToString())
-                        + "   ; Distance= " + GameEngine.Do_x_Digit_String(2, MapLocation.GetDistance(_civM_1.HomeSystem.Location, _new_assault_location).ToString())
+                        + "   ; Attack= " + _civM_1.Assault_Attack_Value_at_Accumulate //GameEngine.Do_x_Digit_String(5, _civM_1.Assault_AttackValue.ToString())
+                        + "   ; Distance= " + GameEngine.Do_x_Digit_String(2, MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_1.Assault_Location).ToString())
 
                         //+ "; _target_colony_defense_value= " + _target_colony_defense_value
-                        //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+                        //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
 
                         //+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
@@ -1439,23 +1459,24 @@ namespace Supremacy.Diplomacy
             List<Civilization> _possibleTargetCivs = new List<Civilization>();
             int _targetDistance = 99;
             _civM_1.Assault_Value_Defense_and_Distance = 9999997;
+            Colony _colony_local = null;
 
             int _regard = _diplomatForeignPower_Civ2.DiplomacyData.Regard.CurrentValue;
             int _trust = _diplomatForeignPower_Civ2.DiplomacyData.Trust.CurrentValue;
             string _text = "";
             string _diplomacyBasicsSummary_Text = "";
-            //// Find Assault_TargetCiv
-            //if (_civ_1.IsHuman)
+            //// Find Assault_A_TargetCiv
+            //if (_player_is_human)
             //{
             //    //Debugger.Break();
             //}
 
-            //_possibleTargetCivs.Add(_civ2);
-            //_possibleTargetCivs.Distinct();
+            _possibleTargetCivs.Add(_civ2);
+            _possibleTargetCivs.Distinct();
 
 
 
-            //Find_Assault_Targets(_civ_1, _civM_1);
+            //Find_Assault_Targets(_civ1, _civM_1);
 
             if (_player_is_human)
             {
@@ -1463,9 +1484,9 @@ namespace Supremacy.Diplomacy
             }
 
             // Find new TargetCiv
-            List<Civilization> _target_help_list = new List<Civilization>() { _civ1 };
+            List<Civilization> _target_help_list = new List<Civilization>() { _civ2 };
 
-            //_target_help_list.Add(_civ_1);
+            //_target_help_list.Add(_civ1);
             if (_civM_1.Assault_Target_CivList == null
                 || _civM_1.Assault_Target_CivList.Count == 0)
             {
@@ -1475,15 +1496,15 @@ namespace Supremacy.Diplomacy
 
             //else
             //{
-                //_civM_1.Assault_Target_CivList.AddRange(_possibleTargetCivs);
-                _target_help_list.AddRange(_possibleTargetCivs);
+            //_civM_1.Assault_Target_CivList.AddRange(_possibleTargetCivs);
+            _target_help_list.AddRange(_possibleTargetCivs);
 
-                //_target_help_list = _civM_1.Assault_Target_CivList;
-                //_target_help_list = _target_help_list;
-                _civM_1.Assault_Target_CivList = _target_help_list.Distinct().ToList();
+            //_target_help_list = _civM_1.Assault_Target_CivList;
+            //_target_help_list = _target_help_list;
+            _civM_1.Assault_Target_CivList = _target_help_list.Distinct().ToList();
 
-                //Debugger.Break()
-                //if (_civ_1.IsHuman && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
+            //Debugger.Break()
+            //if (_player_is_human && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
 
             //}
 
@@ -1496,7 +1517,7 @@ namespace Supremacy.Diplomacy
 
 
             //_civM_1.TargetList_Update(_target_help_list);
-            //_civM_1.TargetList_Update(_civ_1);
+            //_civM_1.TargetList_Update(_civ1);
 
             //Array<Civilization, int distance, int defense_value> _target_colonies_locations = new Array<Civilization, int, int>(); // find out the nearest one
 
@@ -1508,7 +1529,7 @@ namespace Supremacy.Diplomacy
             //var _colonyTargetValues = new ColonyTargetValues(99, 999999);
             //_target_colonies_locations.Add(_civM_1.HomeColony, 99 ,999999);  // avoid an empty Dictionary
 
-            _target_colonies_locations.Add(_civM_1.HomeColony.Location, new ColonyTargetValues(99, 999999));
+            _target_colonies_locations.Add(_civM_2.HomeColony.Location, new ColonyTargetValues(99, 999999));
             //_target_colonies_locations[colonyB] = new ColonyTargetValues(200, 60);
             int _lowest_targetDistance = 99;
 
@@ -1529,22 +1550,15 @@ namespace Supremacy.Diplomacy
                 _text = "break_1303 - about line 1536 > just for info > Do_AI_for_AtWar";
                 Console.WriteLine(_text);
 
-                Debugger.Break();
+                //Debugger.Break();
             }
 
             if (_civM_1.Assault_Target_CivList != null && _civM_1.Assault_Target_CivList.Count > 0)
             {
                 foreach (var item in _civM_1.Assault_Target_CivList)
                 {
-                    _text = "Step_1306:; > " + item.Key + " is part of Assault_Target_CivList of > " + _civ1.Key;
+                    _text = "Step_1306:; > " + _civ1.Key + " > part of Assault_Target_CivList = " + item.Key;
                     Console.WriteLine(_text);
-                }
-
-                // see next lines
-                if (_civM_1.Assault_Target_CivList[0].Key == _civ1.Key)
-                {
-
-                    goto Skipped_Target_Colony;
                 }
 
                 if (_player_is_human)
@@ -1552,7 +1566,7 @@ namespace Supremacy.Diplomacy
                     _text = "break_1306 - about line 1546 > just for info > Do_AI_for_AtWar";
                     Console.WriteLine(_text);
 
-                    Debugger.Break();
+                    //Debugger.Break();
                 }
 
 
@@ -1586,7 +1600,7 @@ namespace Supremacy.Diplomacy
 
 
                     }
-                    //if (_civ_1.IsHuman && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
+                    //if (_player_is_human && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
                 }
 
                 if (_player_is_human)
@@ -1606,6 +1620,7 @@ namespace Supremacy.Diplomacy
                                 + " vs " + _civ2
                                 + "= " + _civM_2.Colonies.Count + " colonies"
                                 ;
+                Console.WriteLine(_text_header);
 
                 foreach (var item in _target_colonies_locations)
                 {
@@ -1616,7 +1631,7 @@ namespace Supremacy.Diplomacy
                         //if (_targetDistance < MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_2.HomeSystem.Location))
                         //{
                         _targetDistance = MapLocation.GetDistance(_civM_1.HomeSystem.Location, item.Key);
-                        //_civM_1.Assault_TargetCiv = GameContext.Current.CivilizationManagers[item.Key].Civilization;
+                        //_civM_1.Assault_A_TargetCiv = GameContext.Current.CivilizationManagers[item.Key].Civilization;
                         if (_targetDistance > 0 && _targetDistance < _lowest_targetDistance)
                         {
                             //_text = "Step_7720:; Do_13_Diplomacy > "
@@ -1643,7 +1658,7 @@ namespace Supremacy.Diplomacy
                                                         .ToList()
                                                         ;
 
-                            Colony _colony_local = null;
+                            _colony_local = null;
 
                             //Debugger.Break();
 
@@ -1667,40 +1682,54 @@ namespace Supremacy.Diplomacy
                             {
                                 _target_colony_defense_value += Colony.DefenseValue(_colony_local);
 
-                                _text += Environment.NewLine
-                                + "Step_7727:; possible  > "
-                                + " Colony= " + _colony_local.ObjectID + " at " + _colony_local.LocationStringColony
-                                + " "
-                                + _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
+                                _next_target_fire_power = _target_colony_defense_value
+                                    + ((_targetDistance * _targetDistance) * 100);
 
-                                + "   ; Def= " + GameEngine.Do_x_Digit_String(5, _target_colony_defense_value.ToString())
+                                _civM_1.Assault_Value_Defense_and_Distance = _next_target_fire_power; // okay
+
+                                //_text +=
+                                _text += Environment.NewLine +
+                                "Step_7727:; "
+                                /*+ " at " */+ _colony_local.LocationStringColony
+                                + " > possible > "
+
+                                + " Def= " + GameEngine.Do_x_Digit_String(5, _target_colony_defense_value.ToString())
 
                                 //+ "   ; _regard= " + _regard
-                                + "   ; Att= " + _civM_1.Assault_Attack_Value
+                                + "   ; Att= " + _civM_1.Assault_Attack_Value_at_Accumulate
                                 + "   ; Dist= " + GameEngine.Do_x_Digit_String(2, _targetDistance.ToString())
                                 + "   ; _next_target_fp= " + GameEngine.Do_x_Digit_String(5, _next_target_fire_power.ToString())
                                 + "   ; AssVal_Defense+Dist= " + GameEngine.Do_x_Digit_String(5, _civM_1.Assault_Value_Defense_and_Distance.ToString())
+                                + "   for ColonyID= " + _colony_local.ObjectID
+                                + " "
+                                + _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
+
                                     //+ "XXXXX >"
                                     //+ " Distance= " + GameEngine.Do_x_Digit_String(_targetDistance.ToString())
                                     //+ " for "
-                                    //+ _civ_1 + " at " + LocationString(_civM_1.HomeSystem.Location.ToString()) + "   ; vs ; "
+                                    //+ _civ1 + " at " + LocationString(_civM_1.HomeSystem.Location.ToString()) + "   ; vs ; "
                                     //+ _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
                                     ////+ "   ; _regard= " + _regard
                                     //+ "; Colony= " + item.Key
                                     //+ "; _target_colony_defense_value= " + GameEngine.Do_x_Digit_String( 5, (_target_colony_defense_value.ToString())
-                                    ////+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+                                    ////+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
 
                                     ////+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
                                     ;
+                                //Console.WriteLine(_text);
+
                             }
 
-                            _next_target_fire_power = _target_colony_defense_value
-                                + ((_targetDistance * _targetDistance) * 100);
+                            //_next_target_fire_power = _target_colony_defense_value
+                            //    + ((_targetDistance * _targetDistance) * 100);
 
 
                             //if (_writeDirectly)
+
                             //Console.WriteLine(_text);
+
+
                             _all_attack_location_text += string.Concat(_all_attack_location_text, _text);
                             //_distance_text += /*_newline +*/ _text;
                             //Console.WriteLine(_all_attack_location_text);  see below
@@ -1712,7 +1741,7 @@ namespace Supremacy.Diplomacy
 
                         //Console.WriteLine(_all_attack_location_text + " > from Step_7722");
 
-                        //if (_civ_1.IsHuman)
+                        //if (_player_is_human)
                         //{
                         //    Debugger.Break();
                         //}
@@ -1721,7 +1750,7 @@ namespace Supremacy.Diplomacy
 
                         //Console.WriteLine(_all_attack_location_text + " > from Step_7723");
 
-                        //if (_civ_1.IsHuman)
+                        //if (_player_is_human)
                         //{
                         //    Debugger.Break();
                         //}
@@ -1731,12 +1760,60 @@ namespace Supremacy.Diplomacy
 
                         if (_next_target_fire_power < _last_target_fire_power)
                         {
-                            _new_assault_location = item.Key;
+                            if (_player_is_human)
+                            {
+                                _text = "_break_7729 - just for info > ";
+                                Console.WriteLine(_text);
+                                //Debugger.Break();
+                            }
+
+                            _civM_1.Assault_Location = item.Key;
+                            _civM_1.Assault_A_TargetCiv = _civ2;
                             _lowest_defense_value = _next_target_fire_power;
 
                             _last_target_fire_power = _lowest_defense_value;
+                            GameEngine.Assault_Accumulate_Location_1_Handle(_civM_1);
                         }
+                        _civM_1.Assault_DefenseValue = _lowest_defense_value;
+                        _civM_1.Assault_Value_Defense_and_Distance = _next_target_fire_power;
                     }
+
+                    _text +=
+                            Environment.NewLine +
+                            "Step_7728:; "
+                            //+ " at " 
+                            + _colony_local.LocationStringColony
+                            + " > possible > "
+
+                            + " Def= " + GameEngine.Do_x_Digit_String(5, _target_colony_defense_value.ToString())
+
+                            //+ "   ; _regard= " + _regard
+                            + "   ; Att= " + _civM_1.Assault_Attack_Value_at_Accumulate
+                            + "   ; Dist= " + GameEngine.Do_x_Digit_String(2, _targetDistance.ToString())
+                            + "   ; _next_target_fp= " + GameEngine.Do_x_Digit_String(5, _next_target_fire_power.ToString())
+                            + "   ; AssVal_Defense+Dist= " + GameEngine.Do_x_Digit_String(5, _civM_1.Assault_Value_Defense_and_Distance.ToString())
+
+                            + "   for ColonyID= " + _colony_local.ObjectID
+                                + " "
+                                + _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
+
+                                //+ "XXXXX >"
+                                //+ " Distance= " + GameEngine.Do_x_Digit_String(_targetDistance.ToString())
+                                //+ " for "
+                                //+ _civ1 + " at " + LocationString(_civM_1.HomeSystem.Location.ToString()) + "   ; vs ; "
+                                //+ _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
+                                ////+ "   ; _regard= " + _regard
+                                //+ "; Colony= " + item.Key
+                                //+ "; _target_colony_defense_value= " + GameEngine.Do_x_Digit_String( 5, (_target_colony_defense_value.ToString())
+                                ////+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
+
+                                ////+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
+
+                                ;
+                    Console.WriteLine(_text);
+
+                    //CivilizationManager.
+                    string _assault_values = GameEngine.Report_Assault_Values(_civM_1);
 
                     if (_player_is_human)
                     {
@@ -1773,26 +1850,26 @@ namespace Supremacy.Diplomacy
                             + _civ1 + " at " + GameEngine.LocationString(_civM_1.HomeSystem.Location.ToString())
 
                             + " possible  > "
-                            + " Colony= " + GameEngine.LocationString(_new_assault_location.ToString())
+                            + " Colony= " + GameEngine.LocationString(_civM_1.Assault_Location.ToString())
                             + " "
                             + _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
 
                             + "   ; Defense= " + GameEngine.Do_x_Digit_String(5, _civM_1.Assault_DefenseValue.ToString())
 
                             //+ "   ; _regard= " + _regard
-                            + "   ; Attack= " + _civM_1.Assault_Attack_Value //GameEngine.Do_x_Digit_String(5, _civM_1.Assault_AttackValue.ToString())
-                                                                             //+ "  ; Distance= " + GameEngine.Do_x_Digit_String(_targetDistance.ToString())
+                            + "   ; Attack= " + _civM_1.Assault_Attack_Value_at_Accumulate //GameEngine.Do_x_Digit_String(5, _civM_1.Assault_AttackValue.ToString())
+                                                                                           //+ "  ; Distance= " + GameEngine.Do_x_Digit_String(_targetDistance.ToString())
 
                                 //+ "_civM_1.Assault_Location possible  >"
                                 ////+ " Distance= " + GameEngine.Do_x_Digit_String(_targetDistance.ToString())
                                 //+ " for "
-                                //+ _civ_1 + " at " + LocationString(_civM_1.HomeSystem.Location.ToString()) + "   ; vs ; "
+                                //+ _civ1 + " at " + LocationString(_civM_1.HomeSystem.Location.ToString()) + "   ; vs ; "
                                 //+ _civM_2.Civilization /*+ " at " + LocationString(item.Key.ToString())*/
                                 //+ " for Colony= " + _new_assault_location
                                 ////+ "   ; _regard= " + _regard
 
                                 //+ "; _target_colony_defense_value= " + _target_colony_defense_value
-                                //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+                                //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
 
                                 //+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
@@ -1803,14 +1880,15 @@ namespace Supremacy.Diplomacy
 
                     _text = _text + "";  // just for checking
 
-                    _civM_1.Assault_Location = _new_assault_location;
+                    //_civM_1.Assault_Location = _new_assault_location;
                     _civM_1.Assault_Value_Defense_and_Distance = _new_target_fire_power;
+                    _civM_1.Assault_A_TargetCiv = _civM_2.Civilization;
 
                     _last_target_fire_power = _new_target_fire_power;
 
                     if (_player_is_human)
                     {
-                        //Debugger.Break();
+                        Debugger.Break();
                     }
 
                 }
@@ -1826,7 +1904,9 @@ namespace Supremacy.Diplomacy
 
                 if (_player_is_human)
                 {
-                    Debugger.Break();
+                    _text = "_break_1402 - just for info > ";
+                    Console.WriteLine(_text);
+                    //Debugger.Break();
                 }
 
                 //if (_writeDirectly) Console.WriteLine("Step_7727:; _diplomacyBasicsSummary_Text="
@@ -1845,7 +1925,7 @@ namespace Supremacy.Diplomacy
                 {
 
                     //_target_colonies_locations = new Dictionary<Civilization, int>(); // find out the nearest one
-                    //_target_colonies_locations.Add(_civ_1, 99);  // avoid an empty Dictionary
+                    //_target_colonies_locations.Add(_civ1, 99);  // avoid an empty Dictionary
 
 
                     //foreach (var _item in _civM_1.Assault_Target_CivList)
@@ -1866,20 +1946,20 @@ namespace Supremacy.Diplomacy
                     //        }
 
                     //    }
-                    //    //if (_civ_1.IsHuman && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
+                    //    //if (_player_is_human && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
                     //}
 
                     //Debugger.Break()
-                    //if (_civ_1.IsHuman && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
+                    //if (_player_is_human && _foreignPowerStatus != ForeignPowerStatus.NoContact) { Debugger.Break(); }
 
                     //var _nearest_target = _target_colonies_locations.Aggregate((l, r) => l.Value < r.Value ? l : r).Key;
 
-                    //_civM_1.Assault_TargetCiv = _nearest_target;
+                    //_civM_1.Assault_A_TargetCiv = _nearest_target;
                     //_text = "Step_7737:; Do_13_Diplomacy > "
                     //    + "AtWar > nearest Target: "
-                    //    + _civ_1 + " at " + _civM_1.HomeSystem.Location + "; vs ; "
+                    //    + _civ1 + " at " + _civM_1.HomeSystem.Location + "; vs ; "
                     //    + _civ2 + " at " + _civM_2.HomeSystem.Location
-                    //    //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+                    //    //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
                     //    + ", Distance= " + MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_2.HomeSystem.Location)
                     //    //+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
@@ -1899,17 +1979,17 @@ namespace Supremacy.Diplomacy
                     //    if (item.Value < _minValue)
                     //    {
                     //        _minValue = item.Value;
-                    //        _civM_1.Assault_TargetCiv = item.Key;
+                    //        _civM_1.Assault_A_TargetCiv = item.Key;
 
                     //        _text = "Step_7736:; Do_13_Diplomacy > "
                     //                    + "AtWar >"
                     //                    + " Distance= " + GameEngine.Do_x_Digit_String(MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_2.HomeSystem.Location).ToString())
                     //                    + " for "
-                    //                    + _civ_1 + " at " + _civM_1.HomeSystem.Location + "    ; vs ; "
+                    //                    + _civ1 + " at " + _civM_1.HomeSystem.Location + "    ; vs ; "
                     //                    + _civ2 + " at " + _civM_2.HomeSystem.Location
 
-                    //                    + "; Assault_TargetCiv= " + _civM_1.Assault_TargetCiv
-                    //                    //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_TargetCiv].HomeSystem.Location
+                    //                    + "; Assault_A_TargetCiv= " + _civM_1.Assault_A_TargetCiv
+                    //                    //+ _civ2 + " at " + GameContext.Current.CivilizationManagers[_civM_1.Assault_A_TargetCiv].HomeSystem.Location
 
                     //                    //+ ", Distance=" + MapLocation.GetDistance(_civM_1.HomeSystem.Location, GameContext.Current.CivilizationManagers[_civ2.CivID].HomeSystem.Location)
 
@@ -1917,7 +1997,7 @@ namespace Supremacy.Diplomacy
                     //        if (_writeDirectly) Console.WriteLine(_text);
                     //        _diplomacyBasicsSummary_Text += _newline + _text;
 
-                    //        //if (_civ_1.IsHuman) { Debugger.Break(); }
+                    //        //if (_player_is_human) { Debugger.Break(); }
 
                     //    }
                     //}
@@ -1927,8 +2007,8 @@ namespace Supremacy.Diplomacy
 
                             + _civ1 + " at " + _civM_1.HomeSystem.Location /*+ "; vs ; "*/
                             //+ " nearest Target: "
-                            + "; AtWar > Distance= * " + GameEngine.Do_x_Digit_String(2, MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_2.HomeSystem.Location).ToString())
-                            + " * for " + _civ2 + " at " + _civM_2.HomeSystem.Location
+                            + "; AtWar > Distance= * " + GameEngine.Do_x_Digit_String(2, MapLocation.GetDistance(_civM_1.HomeSystem.Location, _civM_1.Assault_Location).ToString())
+                            + " * for " + _civ2 + " at " + _civM_1.Assault_Location
                             + " <<<<<<<<<<<<<<<<<<"
                             ;
                     //if (_writeDirectly)
@@ -1938,12 +2018,14 @@ namespace Supremacy.Diplomacy
 
                     if (_player_is_human)
                     {
-                        Debugger.Break();
+                        _text = "_break_7738 - just for info > ";
+                        Console.WriteLine(_text);
+                        //Debugger.Break();
                     }
 
                 }
             }
-        Skipped_Target_Colony:;
+            //Skipped_Target_Colony:;
         }
 
         public static void Diplomacy_2_PendingActions(Civilization _civ1, Civilization _civ2)
@@ -1956,13 +2038,13 @@ namespace Supremacy.Diplomacy
             string _text;
 
             //GameLog.Core.DiplomacyDetails.DebugFormat("---------------------------------------");
-            //GameLog.Core.DiplomacyDetails.DebugFormat("_foreignPowerStatus = {2} for {0} vs {1}", _civ_1, _civ2, _foreignPowerStatus.ToString());
+            //GameLog.Core.DiplomacyDetails.DebugFormat("_foreignPowerStatus = {2} for {0} vs {1}", _civ1, _civ2, _foreignPowerStatus.ToString());
 
             try
             {
 
 
-                //_text = "Step_7720:; Do_13_Diplomacy > * " + _civ_1.Key 
+                //_text = "Step_7720:; Do_13_Diplomacy > * " + _civ1.Key 
                 //        + " * vs * " + _civ2.Key
                 //        + ": PendingAction > Status= >>> " + _civ2_foreign_power.PendingAction.ToString()
                 //        ;
@@ -1977,7 +2059,7 @@ namespace Supremacy.Diplomacy
                 switch (_diplomatCiv2.PendingAction)
                 {
                     case PendingDiplomacyAction.None:
-                        //_text = "Step_7721:; Do_13_Diplomacy > * " + _civ_1.Key + " * vs * " + _civ2.Key
+                        //_text = "Step_7721:; Do_13_Diplomacy > * " + _civ1.Key + " * vs * " + _civ2.Key
                         //        + ": PendingAction > Status= >>> " + _civ2_foreign_power.PendingAction.ToString()
                         //        ;
                         //Console.WriteLine(_text);
@@ -2136,7 +2218,7 @@ namespace Supremacy.Diplomacy
                         _diplomatCiv2.StatementReceived.Parameter.ToString(), 99999);
                     break;
                 case StatementType.SabotageFood:
-                    //if (_civ2.CivID > _civ_1.CivID)
+                    //if (_civ2.CivID > _civ1.CivID)
                     //{
                     IntelHelper.SabotageFoodExecute(_civ2, _civ1,
                         _diplomatCiv2.StatementReceived.Parameter.ToString(), 99999);
@@ -2144,7 +2226,7 @@ namespace Supremacy.Diplomacy
 
                     break;
                 case StatementType.SabotageIndustry:
-                    //if (_civ2.CivID > _civ_1.CivID)
+                    //if (_civ2.CivID > _civ1.CivID)
                     //{
                     IntelHelper.SabotageIndustryExecute(_civ2, _civ1,
                         _diplomatCiv2.StatementReceived.Parameter.ToString(), 99999);
@@ -2152,7 +2234,7 @@ namespace Supremacy.Diplomacy
 
                     break;
                 case StatementType.SabotageEnergy:
-                    //if (_civ2.CivID > _civ_1.CivID)
+                    //if (_civ2.CivID > _civ1.CivID)
                     //{
                     IntelHelper.SabotageEnergyExecute(_civ2, _civ1,
                         _diplomatCiv2.StatementReceived.Parameter.ToString(), 99999);
@@ -2160,7 +2242,7 @@ namespace Supremacy.Diplomacy
 
                     break;
 
-                // T01 = _civ_1 0 vs _civ_1 1 (up to 5 without 6=Borg)
+                // T01 = _civ1 0 vs _civ1 1 (up to 5 without 6=Borg)
                 case StatementType.T01: // read statement type off of _diplomatForeignPower_Civ2 and send it to accept - reject dictionary
                 case StatementType.T02:
                 case StatementType.T03:
@@ -2319,7 +2401,7 @@ namespace Supremacy.Diplomacy
                 {
                     _sender_civ = responseSent.Sender.ToString();
                     _recipient_civ = responseSent.Recipient.ToString();
-                    //if (_civ_1.IsEmpire)
+                    //if (_civ1.IsEmpire)
                     //{
                     GameContext.Current.CivilizationManagers[civ1].SitRepEntries.Add(new DiplomaticSitRepEntry(civ1, responseSent));
                     //}
@@ -2985,7 +3067,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             return (from whoElse in GameContext.Current.Civilizations
@@ -2998,7 +3080,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (!who.IsEmpire)
@@ -3011,7 +3093,7 @@ namespace Supremacy.Diplomacy
                     select whoElse).ToList();
         }
         /// <summary>
-        /// retruns the list of civilzations any '_civ_1' civilization is in contact with.
+        /// retruns the list of civilzations any '_civ1' civilization is in contact with.
         /// </summary>
         /// <param name="who"></param>
         /// <returns>IList<Civilization></returns>
@@ -3019,7 +3101,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             return (from whoElse in GameContext.Current.Civilizations
@@ -3036,7 +3118,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             int civId = GameContext.Current.DiplomacyData.GetValuesForOwner(who)
@@ -3106,7 +3188,7 @@ namespace Supremacy.Diplomacy
             bool travel = true;
             if (traveller == null)
             {
-                GameLog.Client.AI.DebugFormat("Null _civ_1 for sector ={0} {1}", sector.Name, sector.Location);
+                GameLog.Client.AI.DebugFormat("Null _civ1 for sector ={0} {1}", sector.Name, sector.Location);
                 throw new ArgumentNullException("traveller");
             }
             if (sector == null)
@@ -3135,7 +3217,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (whoElse == null)
@@ -3158,7 +3240,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (whoElse == null)
@@ -3181,7 +3263,7 @@ namespace Supremacy.Diplomacy
         {
             if (_civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (_civ2 == null)
@@ -3279,7 +3361,7 @@ namespace Supremacy.Diplomacy
         {
             if (who == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (whoElse == null)
@@ -3287,7 +3369,7 @@ namespace Supremacy.Diplomacy
                 throw new ArgumentNullException("_civ2");
             }
 
-            if (who == whoElse) // && !IsContactMade(_civ_1, _civ2))
+            if (who == whoElse) // && !IsContactMade(_civ1, _civ2))
             {
                 return false;
             }
@@ -3299,15 +3381,15 @@ namespace Supremacy.Diplomacy
         /// <summary>
         /// Determines whether two particular <see cref="Civilization"/>s are in Totalwar
         /// </summary>
-        //public static bool AreTotalWar(Civilization _civ_1, Civilization _civ2)
+        //public static bool AreTotalWar(Civilization _civ1, Civilization _civ2)
         //{
-        //    if (_civ_1 == null)
-        //        throw new ArgumentNullException("_civ_1");
+        //    if (_civ1 == null)
+        //        throw new ArgumentNullException("_civ1");
         //    if (_civ2 == null)
         //        throw new ArgumentNullException("_civ2");
-        //    if (_civ_1 == _civ2) // && !IsContactMade(_civ_1, _civ2))
+        //    if (_civ1 == _civ2) // && !IsContactMade(_civ1, _civ2))
         //        return false;
-        //    var diplomacyData = GameContext.Current.DiplomacyData[_civ_1, _civ2];
+        //    var diplomacyData = GameContext.Current.DiplomacyData[_civ1, _civ2];
         //    return diplomacyData.Status == ForeignPowerStatus.TotalWar;
         //}
 
@@ -3323,7 +3405,7 @@ namespace Supremacy.Diplomacy
         {
             if (civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (civ2 == null)
@@ -3351,7 +3433,7 @@ namespace Supremacy.Diplomacy
         {
             if (_civ1 == null)
             {
-                throw new ArgumentNullException("_civ_1");
+                throw new ArgumentNullException("_civ1");
             }
 
             if (_civ2 == null)
@@ -3627,7 +3709,7 @@ namespace Supremacy.Diplomacy
                 int _random = RandomHelper.Random(2);
 
 
-                //Report_Diplomacy_Situation(_civ_1, _civ2, _random, _civ1_firepower, _civ2_firepower);
+                //Report_Diplomacy_Situation(_civ1, _civ2, _random, _civ1_firepower, _civ2_firepower);
                 // 
                 // for this > GalaxyMAP + press ALT+M + look at \Resources\Data\Addon\_diplomacyData.txt
 
@@ -3637,8 +3719,8 @@ namespace Supremacy.Diplomacy
                         && _are_not_friendly || _are_neutral
                         && _random == 1
                         )
-                    //if (!_civ_1.Traits.Contains("Peaceful") 
-                    //    && (AreNotFriendly(_civ_1, _civ2) || (Status_Neutral(_civ_1, _civ2) 
+                    //if (!_civ1.Traits.Contains("Peaceful") 
+                    //    && (AreNotFriendly(_civ1, _civ2) || (Status_Neutral(_civ1, _civ2) 
                     //    && RandomHelper.Random(2) == 1)))
                     {
 
@@ -3653,20 +3735,20 @@ namespace Supremacy.Diplomacy
             return false;
         }
 
-        //public static void Report_Diplomacy_Situation(Civilization _civ_1, Civilization _civ2, int _random
+        //public static void Report_Diplomacy_Situation(Civilization _civ1, Civilization _civ2, int _random
         //    , int _civ1_firepower, int _civ2_firepower)
         //{
-        //    Diplomat _diplomat_civ1 = Diplomat.Get(_civ_1);
-        //    //CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ_1];
+        //    Diplomat _diplomat_civ1 = Diplomat.Get(_civ1);
+        //    //CivilizationManager _civM_1 = GameContext.Current.CivilizationManagers[_civ1];
 
         //    ForeignPower _diplomatForeignPower_Civ2 = _diplomat_civ1.GetForeignPower(_civ2);
         //    CivilizationManager _civM_2 = GameContext.Current.CivilizationManagers[_civ2];
 
         //    ForeignPowerStatus _foreignPowerStatus = _diplomat_civ1.GetForeignPower(_civ2).DiplomacyData.Status;
 
-        //    string _are_not_friendly = AreNotFriendly(_civ_1, _civ2) ? "Not Friendly" : "AreFriendly";
+        //    string _are_not_friendly = AreNotFriendly(_civ1, _civ2) ? "Not Friendly" : "AreFriendly";
 
-        //    //if (AreNotFriendly(_civ_1, _civ2)) ? _are_not_friendly = "Not Friendly" : _are_not_friendly = "AreFriendly";
+        //    //if (AreNotFriendly(_civ1, _civ2)) ? _are_not_friendly = "Not Friendly" : _are_not_friendly = "AreFriendly";
         //    //{
         //    //    _are_not_friendly = "Not Friendly";
         //    //}
@@ -3674,13 +3756,13 @@ namespace Supremacy.Diplomacy
         //    //{
         //    //    _are_not_friendly = "AreFriendly";
         //    //}
-        //    string _are_neutral = Status_Neutral(_civ_1, _civ2) ? "Neutral" : "Not Neutral";            
+        //    string _are_neutral = Status_Neutral(_civ1, _civ2) ? "Neutral" : "Not Neutral";            
 
         //    _text = "Step_7466:; " 
         //            + " T= " + _diplomat_civ1.GetForeignPower(_civ2).DiplomacyData.Trust.CurrentValue
         //            + " R= " + _diplomat_civ1.GetForeignPower(_civ2).DiplomacyData.Regard.CurrentValue
-        //            + " > " + _civ_1
-        //            //+ " > " + _civ_1
+        //            + " > " + _civ1
+        //            //+ " > " + _civ1
         //            + "= " + _civ1_firepower
         //            + " vs " + _civ2_firepower + " (FirePowerSpace)"
         //            + " for " + _civ2

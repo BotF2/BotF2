@@ -409,10 +409,13 @@
                            Fill="Red"/>-->
                 <!-- Upper Left Buttons -->
 
-                <TextBlock Text="{Binding Path=TurnNumberText}" Margin="0,16,0,10" HorizontalAlignment="Center" VerticalAlignment="Top"
+                <TextBlock Text="{Binding Path=TurnNumberText}" Margin="0,26,0,10" HorizontalAlignment="Center" VerticalAlignment="Top"
                             Foreground="{StaticResource HeaderTextBrush}" FontSize="28" FontWeight="Normal"
                             FontFamily="{StaticResource {x:Static scc:ClientResources.HeaderFontFamilyKey}}"/>
-                <!--</TextBlock>-->
+
+                <TextBlock Text="click HEADERs to sort >" Margin="0,0,0,10" HorizontalAlignment="Center" VerticalAlignment="Top"
+                            Foreground="{StaticResource HeaderTextBrush}" FontSize="12" FontWeight="Normal"
+                            FontFamily="{StaticResource {x:Static scc:ClientResources.HeaderFontFamilyKey}}"/>
 
                 <StackPanel x:Name="UpperLeftButtons"
                     Grid.Column="0"
