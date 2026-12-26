@@ -55,8 +55,8 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="log4net, Version=3.5.0.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
-      <HintPath>..\packages\log4net.3.5.0\lib\net462\log4net.dll</HintPath>
+    <Reference Include="log4net, Version=3.6.0.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.3.6.0\lib\net462\log4net.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Composite, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\Common\Microsoft.Practices.Composite.dll</HintPath>
@@ -123,9 +123,9 @@
     <Compile Include="SupremacyServiceHost.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Supremacy.Scripting\Supremacy.Scripting.csproj">
+    <ProjectReference Include="..\Supremacy.Scripting\Supremacy_0_Scripting.csproj">
       <Project>{25AEA57E-9376-4B73-93D4-A2DCDB15D2D2}</Project>
-      <Name>Supremacy.Scripting</Name>
+      <Name>Supremacy_0_Scripting</Name>
       <Private>False</Private>
     </ProjectReference>
     <ProjectReference Include="..\SupremacyClientComponents\Supremacy_3_ClientComponents.csproj">

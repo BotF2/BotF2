@@ -591,6 +591,8 @@ namespace Supremacy.WCF
                     GameLog.Core.GeneralDetails.DebugFormat(_text);
                     Thread.Sleep(0050);
 
+                    Debugger.Break();
+
                     goto OH;  // try again
                 }
 
@@ -650,7 +652,7 @@ namespace Supremacy.WCF
         {
             string _text = "Step_0577:; DoTurnCore... to go to the next Turn";
             Console.WriteLine(_text);
-            _text = "//GameLog.Core.GameDataDetails.DebugFormat(_text);";
+            //_text = "//GameLog.Core.GameDataDetails.DebugFormat(_text);";
 
             //TaskCompletionSource<Unit> tcs = new TaskCompletionSource<Unit>();
 
@@ -870,6 +872,10 @@ namespace Supremacy.WCF
 
         private void OnGameEngineTurnPhaseChanged(TurnPhase phase)
         {
+            //doubled 
+            //string _text = "Step_1111:; > new TurnPhase= " + phase;
+            //Console.WriteLine(_text);
+
             OnTurnPhaseChanged(phase);
         }
 

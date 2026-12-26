@@ -10,7 +10,7 @@
 
 namespace Supremacy.Game
 {
-public partial class GameEngine
+    public partial class GameEngine
     {
         public class CivRank
         {

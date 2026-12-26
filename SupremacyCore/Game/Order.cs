@@ -840,7 +840,7 @@ namespace Supremacy.Game
             }
             else
             {
-                fleet.Order = FleetOrders.TravelOrder;
+                fleet.Order = FleetOrders_All.TravelOrder.Create();
             }
 
             _route = fleet.Route;

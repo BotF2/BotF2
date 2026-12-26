@@ -36,11 +36,7 @@ namespace Supremacy.Game
     //    public List<XML_Item> Items { get; set; } = new List<XML_Item>();
     //}
 
-    public class CsvItem
-    {
-        public string Key { get; set; }
-        public string Value { get; set; }
-    }
+
 
     /// <summary>
     /// Helper class for managing saved _game files.
@@ -652,7 +648,10 @@ namespace Supremacy.Game
                 string file_autosav_3_turns_ago = SavedGameFolder + "autosav_3_turns_ago.sav";
                 string file_autosav_4_turns_ago = SavedGameFolder + "autosav_4_turns_ago.sav";
 
-                _text = "Step_9501:; Turn " + game.TurnNumber + " > Autosaving > " + file_autosav_current;
+                _text = "Step_9501:; Turn " + game.TurnNumber
+                    + " > Autosaving > " + file_autosav_current
+                    + " -------------------- "
+                    ;
                 Console.WriteLine(_text);
                 GameLog.Core.General.InfoFormat(_text);
 
@@ -688,7 +687,11 @@ namespace Supremacy.Game
         }
     }
 
-
+    public class CsvItem
+    {
+        public string Key { get; set; }
+        public string Value { get; set; }
+    }
 
 
 }

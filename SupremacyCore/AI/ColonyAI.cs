@@ -370,7 +370,7 @@ namespace Supremacy.AI
                                 + " " + _colony.Name
                                 + " > Empire is in financial problems and can not afford ShipBuilding ( Limit is -2000 )"
                                 ;
-                            _civM.SitRepEntries.Add(new ReportEntry_ShowColony(_civM.Civilization, _colony, _text, _text, "", SitRepPriority.RedYellow));
+                            _civM.SitRepEntries.Add(new ReportEntry_ShowColony(_civM.Civilization, _colony, _text, _text, "", SitRepPriority.RedYellow));// financial problems
 
                             if (_writeDirectly_Colony) Console.WriteLine("Step_1426:; " + _text);
                             _colony_full_Report += Environment.NewLine + "Step_1426:; " + _text;
@@ -3581,7 +3581,7 @@ namespace Supremacy.AI
                     int _turnsNeeded = _industryNeeded == 0 ? 0 : (int)Math.Ceiling(_industryNeeded / (_colony.GetProductionModifier(ProductionCategory.Industry).Bonus + (maxProdFacility * prodOutput)));
 
                     bool _buyQuick = false;
-                    if (_cost < _civM.Credits.CurrentValue / 4 && _turnsNeeded > 4)
+                    if (_civM.Credits.CurrentValue > 600 && _cost < _civM.Credits.CurrentValue / 4 && _turnsNeeded > 4)
                     {
                         _buyQuick = true;
                     }
@@ -3613,7 +3613,7 @@ namespace Supremacy.AI
                             ;
                         _civM.SitRepEntries.Add(new ReportEntry_ShowColony(_civM.Civilization, _colony, _text, _text, "", SitRepPriority.Gray));
 
-                        if (_writeDirectly_Colony) Console.WriteLine("Step_1522:; " + _text);
+                        if (_writeDirectly_Colony) Console.WriteLine("Step_1622:; " + _text);
                         _colony_full_Report += _newline + "Step_1426:; " + _text;
 
                         //while (_colony.Facility_Deactivate(ProductionCategory.Industry)) { }  ??

@@ -133,13 +133,14 @@ namespace Supremacy.Client.Views
                 }
                 else
                 {
-                    return GameEngine.Get_civM(_foreignPower.Counterparty).HomeSystem.Location.ToString();
+                    GameEngine.Get_civM(_foreignPower.Counterparty, out var _civM);
+                    return _civM.HomeSystem.Location.ToString();
                     //return _foreignPower.Counterparty.CivID.ToString();
                 }
 
             }
 
-            }
+        }
 
         public Civilization Owner => _foreignPower.Owner;
 

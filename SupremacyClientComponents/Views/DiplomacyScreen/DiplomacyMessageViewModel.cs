@@ -7,7 +7,6 @@ using Supremacy.Collections;
 using Supremacy.Diplomacy;
 using Supremacy.Entities;
 using Supremacy.Game;
-using Supremacy.Orbitals;
 using Supremacy.Resources;
 using Supremacy.Scripting;
 using Supremacy.Text;
@@ -722,7 +721,7 @@ namespace Supremacy.Client.Views
                     break;
                 case DiplomacyMessageElementActionCategory.WarDeclaration:
                     st = ResourceManager.GetString("DECLARE_WAR_DIALOG_HINT"); // need to update the embassy screen with a new window to get the send button activated without delay.
-                    _ = MessageDialog.Show(st, MessageDialogButtons.Ok);
+                    MessageDialog.Show(st, MessageDialogButtons.Ok);
                     //Console.WriteLine("DECLARE_WAR_DIALOG_HINT is outcommented");
                     _text = "Step_8734:; " // WarDeclaration: (Send-Button)
                             + "WarDeclaration (Send-Button) > " + element.ElementType.ToString()
@@ -1240,7 +1239,7 @@ namespace Supremacy.Client.Views
 
         public static DiplomacyMessageViewModel FromReponse([NotNull] IResponse response)
         {
-            string _text = "Step_3366:; Turn " + GameContext.Current.TurnNumber + " > Diplomacy " 
+            string _text = "Step_3366:; Turn " + GameContext.Current.TurnNumber + " > Diplomacy "
                 + "> sender= " + response.Sender.ShortName
                 + ", recipient= " + response.Recipient.ShortName
 
@@ -1248,9 +1247,9 @@ namespace Supremacy.Client.Views
 
                 + ", responce type= " + response.ResponseType.ToString()
                 + ", proposal clause type= " + response.Proposal.Clauses[0].ClauseType.ToString()
-                //+ "FromResponse() proposal turnSent= " + response.Proposal.TurnSent
             //+ "FromResponse() proposal turnSent= " + response.Proposal.TurnSent
-                //+ Supremacy.AI.UnitAI.CreateShipText(ship, out string _shipText) + " > is new ordered "
+            //+ "FromResponse() proposal turnSent= " + response.Proposal.TurnSent
+            //+ Supremacy.AI.UnitAI.CreateShipText(ship, out string _shipText) + " > is new ordered "
             ;
             //if (_writeDirectly_Fleets) 
             Console.WriteLine(_text);

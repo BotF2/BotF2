@@ -131,7 +131,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Supremacy_4_Service", "Supr
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Supremacy_3_ClientComponents", "SupremacyClientComponents\Supremacy_3_ClientComponents.csproj", "{4836D1C7-B3C6-4021-9B5F-CEEF027251EC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Supremacy.Scripting", "Supremacy.Scripting\Supremacy.Scripting.csproj", "{25AEA57E-9376-4B73-93D4-A2DCDB15D2D2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Supremacy_0_Scripting", "Supremacy.Scripting\Supremacy_0_Scripting.csproj", "{25AEA57E-9376-4B73-93D4-A2DCDB15D2D2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Supremacy_2_Xna", "Supremacy.Xna\Supremacy_2_Xna.csproj", "{D6643396-9911-4B24-95C0-B94717B280A9}"
 EndProject

@@ -10,7 +10,6 @@ using Supremacy.Utility;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Media;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -351,7 +350,7 @@ namespace Supremacy.Client.Dialogs
             Close();
             if (_musicPlayer != null)
             {
-            _musicPlayer.SwitchMusic("DefaultMusic");
+                _musicPlayer.SwitchMusic("DefaultMusic");
             }
 
         }

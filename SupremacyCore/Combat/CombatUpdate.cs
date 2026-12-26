@@ -143,7 +143,7 @@ namespace Supremacy.Combat
                 foreach (CombatAssets fa in Assets_Friendly)
                 {
                     Civilization civ = GameContext.Current.Civilizations.First();
-                    _sectorString = Assets_Friendly.First().Location.ToString();
+                    _sectorString = GameEngine.LocationString(Assets_Friendly.First().Location.ToString());
 
                     // Update X 25 june 2019 Added this foreach for noncombatships because other empires has it too, i considered the noncombatships weapons to be missing, so i inserted them
                     foreach (CombatUnit ncs in fa.Ships_NonCombat)   // only NonCombat ships 
@@ -220,7 +220,7 @@ namespace Supremacy.Combat
                 foreach (CombatAssets ha in Assets_Hostile)
                 {
                     Civilization civ = GameContext.Current.Civilizations.First();
-                    _sectorString = Assets_Hostile.First().Location.ToString();
+                    _sectorString = GameEngine.LocationString(Assets_Hostile.First().Location.ToString());
 
                     foreach (CombatUnit ncs in ha.Ships_NonCombat)   // only NonCombat ships 
                     {

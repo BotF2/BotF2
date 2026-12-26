@@ -235,8 +235,8 @@ namespace Supremacy.AI
                 bool _accumulateAble = false;
                 AccumulateAble_Get(_fleet, out _accumulateAble);
 
-                _text = "ToDo - bring back ACCUMULATE for human players";
-                if (_accumulateAble && !_is_owner_human)
+                _text = "ToDo - bring back ACCUMULATE for human players - DONE";
+                if (_accumulateAble)// && _is_playerCiv_AI_controlled)
                 {
                     Do_2_Accumulate(_fleet);
                 }
@@ -245,7 +245,7 @@ namespace Supremacy.AI
                 // no more actions here if owner is human player
                 if (_is_owner_human)
                 {
-                    //continue;
+                    //Debugger.Break();
                 }
 
                 //SELECT
@@ -360,7 +360,7 @@ namespace Supremacy.AI
             Sector _accumulateSector = _civM.AccumulateSector;
 
             _fleet.AITypeUnit = UnitAIType.SystemDefense;
-            _fleet.Order = FleetOrders.DefendOrder;
+            _fleet.SetOrder(new DefendOrder());
 
             string _text = /*"UnitAI-Do_0_Turn_Unit; "*/
 /*+ */"Step_3657:; " + _fleets_Summary
@@ -507,7 +507,7 @@ namespace Supremacy.AI
                     }
 
                     _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _accumulateSector }));
-                    _fleet.Order = FleetOrders.TravelOrder.Create();
+                    _fleet.Order = FleetOrders_All.TravelOrder.Create();
 
                     foreach (var ship in _fleet.Ships)
                     {
@@ -797,7 +797,7 @@ namespace Supremacy.AI
         {
             if (_is_playerCiv_AI_controlled == true)
             {
-                string _text = " > UnitAI.Do_0_Turn_Unit > _is_playerCiv_AI_controlled="
+                string _text = " > UnitAI.Do_0_Turn_Unit > _is_playerCiv_AI_controlled= > "
                     + _is_playerCiv_AI_controlled + " for  " + _civM.Civilization.Key
                 ;
 
@@ -813,7 +813,7 @@ namespace Supremacy.AI
             switch (_fleet.Order.OrderName)
             {
 
-                //case FleetOrders.IdleOrder.OrderName:
+                //case FleetOrders_All.IdleOrder.OrderName:
                 case "On Idle Status":
                 case "Engage":
                     _accumulateAble = true;
@@ -1124,7 +1124,7 @@ namespace Supremacy.AI
                 //_fleetInvades = true;
                 _attackFleet.Route.Clear();
                 _attackFleet.AITypeUnit = UnitAIType.SystemAttack;
-                _attackFleet.Order = FleetOrders.AssaultSystemOrder;
+                _attackFleet.SetOrder(new AssaultSystemOrder());
                 // ************* ToDo invasion 
                 SystemAssault(_attackFleet);
                 _text = "Step_3235:; " + CreateUpdateFleetText(_attackFleet, out _fleetText) + " Do Invasion at Target system = "
@@ -1234,7 +1234,7 @@ namespace Supremacy.AI
                 //always Fleet.Order > .ToString() because Fleet.Order always contain a special _fleet and more
 
                 // Set_Order
-                if (_fleet.Order.ToString() == FleetOrders.AccumulateLocation_Set_Here_Order.ToString())
+                if (_fleet.Order.ToString() == FleetOrders_All.AccumulateLocation_Set_Here_Order.ToString())
                 {
                     _text = "Step_6154:; Turn " + GameContext.Current.TurnNumber
                             + " > " + _fleets_Summary
@@ -1252,13 +1252,13 @@ namespace Supremacy.AI
                 // AccumulateLocation_Go_There_Order
 
                 if (_fleet.AITypeUnit != UnitAIType.Explorer
-                    && _fleet.Order.ToString() == FleetOrders.AccumulateLocation_Go_There_Order.ToString()
-                    || _fleet.Order.ToString() == FleetOrders.IdleOrder.ToString())
-                //_fleet.Order != FleetOrders.AssaultSystemOrder &&
-                //_fleet.Order != FleetOrders.BuildStationOrder &&
-                //_fleet.Order != FleetOrders.CollectDeuteriumOrder &&
-                //_fleet.Order != FleetOrders.ColonizeOrder &&
-                //_fleet.Order != FleetOrders. &&
+                    && _fleet.Order.ToString() == FleetOrders_All.AccumulateLocation_Go_There_Order.ToString()
+                    || _fleet.Order.ToString() == FleetOrders_All.IdleOrder.ToString())
+                //_fleet.Order != FleetOrders_All.AssaultSystemOrder &&
+                //_fleet.Order != FleetOrders_All.BuildStationOrder &&
+                //_fleet.Order != FleetOrders_All.CollectDeuteriumOrder &&
+                //_fleet.Order != FleetOrders_All.ColonizeOrder &&
+                //_fleet.Order != FleetOrders_All. &&
                 //)
                 {
                     //if (_accumulateSector != null && _accumulateSector.Location.ToString() != "(0, 0)")
@@ -1307,7 +1307,7 @@ namespace Supremacy.AI
 
             //if (_fleet.Ships.Count > 1 && _fleet.Sector == _civM.AccumulateSector)
             //{
-            //    _fleet.Order = FleetOrders.IdleOrder;
+            //    _fleet.Order = FleetOrders_All.IdleOrder;
             //    SplitIntoSingleShips(_fleet, _fleet.Order); // = at Do_2_Accumulate
             //}
         }
@@ -1349,7 +1349,7 @@ namespace Supremacy.AI
                 //always Fleet.Order > .ToString() because Fleet.Order always contain a special _fleet and more
 
                 // Set_Order
-                if (_fleet.Order.ToString() == FleetOrders.AccumulateLocation_Set_Here_Order.ToString())
+                if (_fleet.Order.ToString() == FleetOrders_All.AccumulateLocation_Set_Here_Order.ToString())
                 {
                     _text = "Step_6154:; Turn " + GameContext.Current.TurnNumber
                             + " > " + _fleets_Summary
@@ -1365,13 +1365,13 @@ namespace Supremacy.AI
 
                 // AccumulateLocation_Go_There_Order
 
-                if (_fleet.Order.ToString() == FleetOrders.AccumulateLocation_Go_There_Order.ToString()
-                    || _fleet.Order.ToString() == FleetOrders.IdleOrder.ToString())
-                //_fleet.Order != FleetOrders.AssaultSystemOrder &&
-                //_fleet.Order != FleetOrders.BuildStationOrder &&
-                //_fleet.Order != FleetOrders.CollectDeuteriumOrder &&
-                //_fleet.Order != FleetOrders.ColonizeOrder &&
-                //_fleet.Order != FleetOrders. &&
+                if (_fleet.Order.ToString() == FleetOrders_All.AccumulateLocation_Go_There_Order.ToString()
+                    || _fleet.Order.ToString() == FleetOrders_All.IdleOrder.ToString())
+                //_fleet.Order != FleetOrders_All.AssaultSystemOrder &&
+                //_fleet.Order != FleetOrders_All.BuildStationOrder &&
+                //_fleet.Order != FleetOrders_All.CollectDeuteriumOrder &&
+                //_fleet.Order != FleetOrders_All.ColonizeOrder &&
+                //_fleet.Order != FleetOrders_All. &&
                 //)
                 {
                     if (_accumulateSector != null && _accumulateSector.Location.ToString() != "(0, 0)")
@@ -1650,7 +1650,7 @@ namespace Supremacy.AI
                 //    _fleetInvades = true;
                 //    _fleet.Route.Clear();
                 //    _fleet.AITypeUnit = UnitAIType.SystemAttack;
-                //    _fleet.Order = FleetOrders.AssaultSystemOrder;
+                //    _fleet.Order = FleetOrders_All.AssaultSystemOrder;
                 //    // ************* ToDo invasion 
                 //    SystemAssault(_fleet);
                 //    _text = "Step_3235:; " + CreateUpdateFleetText(_fleet, out _fleetText) + " Do Invasion at Target system = "
@@ -1697,7 +1697,7 @@ namespace Supremacy.AI
                     //if (_fleet.Location == _ourHomeSystem.Location)  // _fleet is at home
                     //{
                     _fleet.AITypeUnit = UnitAIType.SystemAttack;
-                    _fleet.Order = FleetOrders.AssaultSystemOrder;
+                    _fleet.SetOrder(new AssaultSystemOrder());
 
                     if (_fleet.Sector.Location != _targetSystem.Location || _fleet.Sector.Location == _civM.Assault_Accumulate_Location_1)
                     {
@@ -2018,10 +2018,10 @@ namespace Supremacy.AI
                 //Debugger.Break();
             }
 
-            if (_fleet.Order == FleetOrders.IdleOrder)
+            if (_fleet.Order == FleetOrders_All.IdleOrder)
                 _fleet.Activity = UnitActivity.NoActivity;
 
-            if (_fleet.Order.ToString() == FleetOrders.MissionOrder.ToString())
+            if (_fleet.Order.ToString() == FleetOrders_All.MissionOrder.ToString())
             {
                 if (_fleet.Route != null && _fleet.Route.Steps.Count == 0)
                 {
@@ -2033,7 +2033,7 @@ namespace Supremacy.AI
                     }
                 }
             }
-            if (_fleet.Order.ToString() == FleetOrders.AccumulateLocation_Go_There_Order.ToString())
+            if (_fleet.Order.ToString() == FleetOrders_All.AccumulateLocation_Go_There_Order.ToString())
                 _fleet.Activity = UnitActivity.NoActivity;
 
             //checkScienceShips = true;
@@ -2257,7 +2257,7 @@ namespace Supremacy.AI
                     _fleet.SetOrder(new SpyOnOrder());
                 }
             }
-            else if (_fleet.Order.ToString() == FleetOrders.IdleOrder.ToString())
+            else if (_fleet.Order.ToString() == FleetOrders_All.IdleOrder.ToString())
             {
                 // if Idle set NoActivity
                 _fleet.Activity = UnitActivity.NoActivity;
@@ -2352,8 +2352,8 @@ namespace Supremacy.AI
             string _text = "Step_6610:; " + CreateUpdateFleetText(_fleet, out _fleetText)
                 + " > _fleet.IsMedical: "
                 ;
-            if (_writeDirectly_Fleets)
-                Console.WriteLine(_text);
+            //if (_writeDirectly_Fleets)
+            //    Console.WriteLine(_text);
             _fleet_Text += Environment.NewLine + _text;
 
             //checkMedicalShips = true;
@@ -2370,7 +2370,7 @@ namespace Supremacy.AI
                 && !_fleet.Sector.System.Colony.Health.IsMaximized) // not maximized !
             {
                 _fleet.SetOrder(new MedicalOrder());
-                _fleet.Order = FleetOrders.MedicalOrder;
+                _fleet.Order = FleetOrders_All.MedicalOrder; // necessary ??  seems so !!
                 _fleet.Activity = UnitActivity.Mission;
                 _fleet.AITypeUnit = UnitAIType.Medical;
                 _fleet.UnlockRoute();
@@ -2412,7 +2412,8 @@ namespace Supremacy.AI
                     //    + " at " + bestSystemForMedical.Name
                     //    + " " + _fleet.Location
                     //    ;
-                    if (_writeDirectly_Fleets) Console.WriteLine(_text);
+                    if (_writeDirectly_Fleets)
+                        Console.WriteLine(_text);
                     _fleet_Text += Environment.NewLine + _text;
                 }
                 //else
@@ -2421,6 +2422,12 @@ namespace Supremacy.AI
                 //}
 
                 //}
+
+                if (GameEngine.IsCivM_Human_Player(_civM))
+                {
+                    ////Debugger.Break();
+                }
+
             }
 
 
@@ -2434,6 +2441,11 @@ namespace Supremacy.AI
             if (_writeDirectly_Fleets)
                 Console.WriteLine(_text);
             _fleet_Text += Environment.NewLine + _text;
+
+            if (GameEngine.IsCivM_Human_Player(_civM))
+            {
+                //Debugger.Break();
+            }
         }
 
         private static void Do_ConstructionShip(Fleet _fleet)
@@ -2443,12 +2455,19 @@ namespace Supremacy.AI
             string _shipText = "";
             string _fleetText = "";
             bool _bool_bestSector = false;
+            bool _existing_station = false;
+            //bool _existing_station = _fleet.Sector.Station
+            if (_fleet.Sector != null && _fleet.Sector.Station != null)
+            {
+                _existing_station = true;
+            }
+
             Sector _best_SectorForStation = null;
             string _best_SectorForStation_Name = "Name= nv";
             MapLocation _best_SectorForStation_Location;
             //string _newline = Environment.NewLine;
             bool _is_owner_human = _fleet.Owner.IsHuman;
-            bool _new_aim_for_BuildStaton_is_needed = true;
+            bool _new_aim_for_BuildStaton_is_needed = false;
 
 
             Civilization _civ = GameContext.Current.CivilizationManagers[_fleet.Owner.CivID].Civilization;
@@ -2460,7 +2479,7 @@ namespace Supremacy.AI
             //if (_fleet.IsConstructor) // || _fleet.AITypeUnit == AITypeUnit.Constructor || (_fleet.Ships.Any(a => a.ShipType == ShipType.Construction) && _fleet.Ships.Count() == 2))
             //{
 
-            if (_fleet.Order.ToString() == FleetOrders.IdleOrder.ToString())
+            if (_fleet.Order.ToString() == FleetOrders_All.IdleOrder.ToString())
             {
                 _fleet.AITypeUnit = UnitAIType.Constructor;
                 _fleet.Activity = UnitActivity.NoActivity;
@@ -2487,7 +2506,7 @@ namespace Supremacy.AI
 
 
 
-            if (_fleet.Sector.Station != null)
+            if (_existing_station == true)
             {
                 _fleet.Activity = UnitActivity.NoActivity;
                 goto SectorHasAlreadyStation;
@@ -2537,7 +2556,7 @@ namespace Supremacy.AI
             //if (_bool_Borg_can_build_station)  // "occupy" system for not falling into other hands - Borg can't colonize !
             //{
             //    _fleet.Activity = UnitActivity.BuildStation; // Borg building
-            //    //_fleet.Order = FleetOrders.BuildStationOrder;
+            //    //_fleet.Order = FleetOrders_All.BuildStationOrder;
 
             //    _text += " - Order to build a station...";
             //    if (_writeDirectly_Fleets)
@@ -2565,12 +2584,13 @@ namespace Supremacy.AI
             }
 
             // normally: Build a station if Activity is "build"
-            if (_fleet.Activity == UnitActivity.BuildStation
-                && _fleet.Sector.Station == null
-                && !_fleet.Sector.IsOwned)
+            if (_fleet.Sector.Station == null
+                && !_fleet.Sector.IsOwned
+                && _fleet.Route.IsEmpty
+                )
             {
-                //_fleet.Activity = UnitActivity.BuildStation;
-                ////_fleet.Order = FleetOrders.BuildStationOrder;
+                //_fleet.Activity == UnitActivity.BuildStation;
+                ////_fleet.Order = FleetOrders_All.BuildStationOrder;
                 //if (_fleet.Activity == UnitActivity.BuildStation/* && _fleet.Order == UnitActivity.BuildStation*/)
                 //{
 
@@ -2596,9 +2616,15 @@ namespace Supremacy.AI
 
 
             if (_fleet.Activity == UnitActivity.Hold
-                || _fleet.Activity == UnitActivity.Mission)
+                || _fleet.Activity == UnitActivity.Mission
+                || _fleet.Activity == UnitActivity.BuildStation
+                )
             {
                 _new_aim_for_BuildStaton_is_needed = false;  // no _new_aim_for_BuildStaton_is_needed
+            }
+            else
+            {
+                _new_aim_for_BuildStaton_is_needed = true;
             }
 
             //if (_fleet.Activity != UnitActivity.Hold // taking part into other ship constructing
@@ -2659,7 +2685,7 @@ namespace Supremacy.AI
             //if (_checkFleetOrders == true && _checkOnlyPlayersUnits && _checkShips_Construction)
             if (_bool_is_player_human)
             {
-                //Debugger.Break();    //checkconstruction // for search + finding this place
+                Debugger.Break();    //checkconstruction // for search + finding this place
             }
             goto EndofConstructionShip;
 
@@ -2775,7 +2801,7 @@ namespace Supremacy.AI
                         if (_best_SectorForStation.Location == _fleet.Sector.Location || GetDistanceTo(_fleet.Sector.Location, _best_SectorForStation.Location) < 2)
                         {
                             //_fleet.Activity = UnitActivity.BuildStation;
-                            //_fleet.Order = FleetOrders.BuildStationOrder;
+                            //_fleet.Order = FleetOrders_All.BuildStationOrder;
                             if (_fleet.Activity == UnitActivity.BuildStation/* && _fleet.Order == UnitActivity.BuildStation*/)
                             {
                                 _text += " - Order to build a station...";
@@ -2873,7 +2899,7 @@ namespace Supremacy.AI
                         }
                     }
 
-                    if (_best_SectorForStation != _fleet.Sector && _fleet.Order.OrderName != FleetOrders.BuildStationOrder.OrderName) // best _location can change over time
+                    if (_best_SectorForStation != _fleet.Sector && _fleet.Order.OrderName != FleetOrders_All.BuildStationOrder.OrderName) // best _location can change over time
                     {
                         //_fleet.Activity = UnitActivity.Mission;
                         //if (_fleet.AITypeUnit != AITypeUnit.Constructor 
@@ -2897,7 +2923,7 @@ namespace Supremacy.AI
 
                         _fleet.AITypeUnit = UnitAIType.Constructor;
                         _fleet.Activity = UnitActivity.Mission;  // double
-                        _fleet.Order = FleetOrders.TravelOrder;
+                        _fleet.Order = FleetOrders_All.TravelOrder.Create();
                         //_fleet.Order.TaskForce--StatusText = "Going";
                         _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _best_SectorForStation }));
 
@@ -3040,7 +3066,7 @@ namespace Supremacy.AI
             if (_bool_Borg_can_build_station)  // "occupy" system for not falling into other hands - Borg can't colonize !
             {
                 _fleet.Activity = UnitActivity.BuildStation; // Borg building
-                //_fleet.Order = FleetOrders.BuildStationOrder;
+                //_fleet.Order = FleetOrders_All.BuildStationOrder;
 
                 _text = "Step_6511:; " + CreateUpdateFleetText(_fleet, out string _fleetText)
                     + " - Order to build a station...";
@@ -3099,13 +3125,16 @@ namespace Supremacy.AI
 
                 //MapLocation _best_location = _civM.Locations_To_Build_Stations.Last();
                 _text = "Step_6521:; " + CreateUpdateFleetText(_fleet, out _fleet_Text)
-                    + " > _best_SectorForStation_Location= " + _best_SectorForStation_Location;
+                    + " > " + _best_SectorForStation_Location
+                    + " = _best_SectorForStation_Location"
+
+                    ;
                 //if (_writeDirectly_Fleets) 
-                //Console.WriteLine(_text);
+                Console.WriteLine(_text);
 
                 if (_bool_is_player_human)
                 {
-                    //Debugger.Break();
+                    Debugger.Break();
                 }
             }
             else
@@ -3118,6 +3147,8 @@ namespace Supremacy.AI
             _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars
                     , new List<Sector> { _best_SectorForStation }));
             _fleet.Activity = UnitActivity.Mission;
+            _fleet.SetOrder(new MissionOrder());
+
 
             //return 
             //_best_SectorForStation;
@@ -3125,7 +3156,7 @@ namespace Supremacy.AI
 
         //private static void Travel_to_Sector(Fleet _fleet, Sector _best_SectorForStation)
         //{
-        //    //_fleet.Order = FleetOrders.TravelOrder;
+        //    //_fleet.Order = FleetOrders_All.TravelOrder;
         //    _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _best_SectorForStation }));
 
         //    string _text = "Step_7669:; " + CreateUpdateFleetText(_fleet, out string _fleetText)
@@ -3139,7 +3170,7 @@ namespace Supremacy.AI
         {
             _fleet.AITypeUnit = UnitAIType.Explorer;
             _fleet.Activity = UnitActivity.Mission;
-            _fleet.SetOrder(new ExploreOrder());// explore is really set in FleetOrders OnTurnBegining()
+            _fleet.SetOrder(new ExploreOrder());// explore is really set in FleetOrders_All OnTurnBegining()
 
             _fleet.GetCivM(_fleet, out CivilizationManager _civM);
             //string _newline = Environment.NewLine;
@@ -3159,7 +3190,7 @@ namespace Supremacy.AI
             //if (_checkFleetOrders == true && _checkOnlyPlayersUnits && _checkShips_Scout)
             if (_is_owner_human)
             {
-                // ExploreOrder is done in FleetOrders.cs > Explore > OnTurnBegin
+                // ExploreOrder is done in FleetOrders_All.cs > Explore > OnTurnBegin
 
                 //Debugger.Break();
 
@@ -3473,8 +3504,8 @@ namespace Supremacy.AI
 
                     // 2025-01-12: PathOptions.IgnoreDanger instead SafeTerritory
                     _fleet.AITypeUnit = UnitAIType.Colonizer;
-                    _fleet.SetOrder(new ColonizeOrder());
-                    _fleet.Order = FleetOrders.MissionOrder;
+                    //_fleet.SetOrder(new ColonizeOrder());
+                    _fleet.SetOrder(new MissionOrder());
                     _fleet.Activity = UnitActivity.Mission;
                     _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.IgnoreDanger, DeathStars, new List<Sector> { bestSystemToColonize.Sector }));
                     //    _text = "Step_6427:; " + CreateUpdateFleetText(_fleet, out _fleetText) + " > is new ordered "
@@ -3500,7 +3531,7 @@ namespace Supremacy.AI
                     //_civM = _fleet.GetCiv(_fleet);
                     //_fleet.SetOrder(new AccumulateLocation_Go_There_Order());
                     _fleet.Activity = UnitActivity.GoToHOMESector;
-                    _fleet.Order = FleetOrders.TravelOrder;
+                    _fleet.Order = FleetOrders_All.TravelOrder.Create();
                     _fleet.SetRoute(AStar.FindPath(_fleet, PathOptions.SafeTerritory, DeathStars, new List<Sector> { _civM.HomeSystem.Sector }));
 
                     //_fleet.AITypeUnit = AITypeUnit.NoUnitAI;
@@ -3733,7 +3764,7 @@ namespace Supremacy.AI
         public static void SystemAssault(Fleet fleet)
         {
             GetFleetOwnerOutOfShips(fleet);
-            if (fleet.Order != FleetOrders.AssaultSystemOrder)
+            if (fleet.Order != FleetOrders_All.AssaultSystemOrder)
             {
                 fleet.SetOrder(new AssaultSystemOrder());
             }
@@ -3875,7 +3906,7 @@ namespace Supremacy.AI
 
                 // 2023-07-15: new >> NOT HERE
                 //_fleet.SetOrder(new ExploreOrder());
-                //_fleet.Order = FleetOrders.ExploreOrder;
+                //_fleet.Order = FleetOrders_All.ExploreOrder;
 
                 _result = null;
                 return false;
@@ -3932,12 +3963,13 @@ namespace Supremacy.AI
                     + " " + _result.Name
                     + ", Owner= " + _result.Owner
                     ;
-            //if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            //if (_writeDirectly_Fleets)
+            Console.WriteLine(_text);
             //GameLog.Client.AI.DebugFormat("Best System for {0}, star ={1}, {2} {3}, value ={4}", _fleet.Owner, _result.Name, _result.StarType, _result.Location, GetValue_Colonize(_result, _fleet.Owner));
 
             if (_is_owner_human)
             {
-                Debugger.Break();
+                //Debugger.Break();
             }
 
 
@@ -5434,37 +5466,40 @@ namespace Supremacy.AI
         /// Determines the best <see cref="Colony"/> for a <see cref="Fleet"/>
         /// to provide medical services to
         /// </summary>
-        /// <param name="fleet"></param>
-        /// <param name="result"></param>
+        /// <param name="_fleet"></param>
+        /// <param name="_best_colony"></param>
         /// <returns></returns>
-        public static bool GetBestColonyFor_Medical(Fleet fleet, out Colony result)
+        public static bool GetBestColonyFor_Medical(Fleet _fleet, out Colony _best_colony)
         {
-            GetFleetOwnerOutOfShips(fleet);
-            if (fleet == null)
+            GetFleetOwnerOutOfShips(_fleet);
+            if (_fleet == null)
             {
-                throw new ArgumentNullException(nameof(fleet));
+                throw new ArgumentNullException(nameof(_fleet));
             }
             string _text = "";
 
-            List<Fleet> medFleets = GameContext.Current.Universe.FindOwned<Fleet>(fleet.Owner)
+            List<Fleet> medFleets = GameContext.Current.Universe.FindOwned<Fleet>(_fleet.Owner)
                 .Where(o => o.IsMedical).ToList();
-            List<Fleet> otherFleets = medFleets.Where(o => o != fleet).ToList();
+            List<Fleet> otherFleets = medFleets.Where(o => o != _fleet).ToList();
 
-            CivilizationManager _civM = GameContext.Current.CivilizationManagers[fleet.Owner];
-            CivilizationMapData mapData = _civM.MapData;
-            IEnumerable<Fleet> medicalShips = GameContext.Current.Universe.FindOwned<Fleet>(fleet.Owner).Where(s => s.IsMedical);
-            List<Colony> possibleColonies = new List<Colony>();
+            CivilizationManager _civM = GameContext.Current.CivilizationManagers[_fleet.Owner];
+            CivilizationMapData _mapData = _civM.MapData;
+            //IEnumerable<Fleet> _medical_ships = GameContext.Current.Universe.FindOwned<Fleet>(_fleet.Owner).Where(s => s.IsMedical);
+            List<Colony> _possible_colonies = new List<Colony>();
             List<Colony> _col_available = new List<Colony>();
-            GetFleetOwnerOutOfShips(fleet);
-            if (fleet.Owner != null)
+            GetFleetOwnerOutOfShips(_fleet);
+            if (_fleet.Owner != null)
             {
                 _col_available = GameContext.Current.Universe.Find<Colony>()
                     .Where(h => h.Health.CurrentValue < 90)
-                    .Where(s => mapData.IsScanned(s.Location) && mapData.IsExplored(s.Location))
-                    .Where(d => d.Owner.Key == fleet.Owner.Key)
+                    .Where(s => _mapData.IsScanned(s.Location) && _mapData.IsExplored(s.Location))
+                    .Where(d => d.Owner.Key == _fleet.Owner.Key)
                     .ToList();
 
-                _text = "Step_7678:; " + CreateUpdateFleetText(fleet, out _fleet_Text) + " > GetBestColonyFor_Medical...available= " + _col_available.Count;
+                _text = "Step_7678:; " + CreateUpdateFleetText(_fleet, out _fleet_Text)
+                    + " > GetBestColonyFor_Medical...available= "
+                    + _col_available.Count
+                    ;
 
                 foreach (var _col in _col_available)
                 {
@@ -5473,56 +5508,57 @@ namespace Supremacy.AI
                 if (_writeDirectly_Fleets) Console.WriteLine(_text);
 
 
-                possibleColonies = GameContext.Current.Universe.Find<Colony>()
+                _possible_colonies = GameContext.Current.Universe.Find<Colony>()
                     // where health < 90
                     .Where(h => h.Health.CurrentValue < 90)
                 //We need to know about it (no cheating)
-                .Where(s => mapData.IsScanned(s.Location) && mapData.IsExplored(s.Location))
+                .Where(s => _mapData.IsScanned(s.Location) && _mapData.IsExplored(s.Location))
                 // Borg do not play well with others
-                .Where(d => d.Owner.Key == fleet.Owner.Key /*|| !d.Owner.IsEmpire*/)  // first own _systems
-                                                                                      //.Where(d => d.Owner.Key != "BORG" && _fleet.Owner.Key != "BORG" && ) // old
-                                                                                      //.Where(d => d.Owner.Key == "BORG" && _fleet.Owner.Key == "BORG")
-                                                                                      //In fuel range
-                .Where(c => FleetHelper.IsSectorWithinFuelRange(c.Sector, fleet)
+                .Where(d => d.Owner.Key == _fleet.Owner.Key /*|| !d.Owner.IsEmpire*/)  // first own _systems
+                                                                                       //.Where(d => d.Owner.Key != "BORG" && _fleet.Owner.Key != "BORG" && ) // old
+                                                                                       //.Where(d => d.Owner.Key == "BORG" && _fleet.Owner.Key == "BORG")
+                                                                                       //In fuel range
+                .Where(c => FleetHelper.IsSectorWithinFuelRange(c.Sector, _fleet)
                 //Where we can enter the _location
                 //Where there aren't any hostiles
                 //Where they aren't at war
-                && c.Owner.Key == fleet.Owner.Key
-                && DiplomacyHelper.IsTravelAllowed(fleet.Owner, c.Sector)
-                && GameContext.Current.Universe.FindAt<Orbital>(c.Location).Any(o => DiplomacyHelper.ArePotentialEnemies(fleet.Owner, o.Owner))
-                && !DiplomacyHelper.Status_AtWar(c.Owner, fleet.Owner))
+                && c.Owner.Key == _fleet.Owner.Key
+                && DiplomacyHelper.IsTravelAllowed(_fleet.Owner, c.Sector)
+                && GameContext.Current.Universe.FindAt<Orbital>(c.Location).Any(o => DiplomacyHelper.ArePotentialEnemies(_fleet.Owner, o.Owner))
+                && !DiplomacyHelper.Status_AtWar(c.Owner, _fleet.Owner))
                 //Where other med _ship is not already going
                 .Where(d => !otherFleets.Any(f => f.Route.Waypoints.LastOrDefault() == d.Location || d.Location == f.Location && f.Order is MedicalOrder))
                 .ToList();
             }
 
-            if (fleet != null && possibleColonies.Count == 0)
+            if (_fleet != null && _possible_colonies.Count == 0)
             {
-                possibleColonies = GameContext.Current.Universe.Find<Colony>()
+                _possible_colonies = GameContext.Current.Universe.Find<Colony>()
                             //where health < 90
                             .Where(h => h.Health.CurrentValue < 90)
                         //We need to know about it (no cheating)
-                        .Where(s => mapData.IsScanned(s.Location) && mapData.IsExplored(s.Location))
+                        .Where(s => _mapData.IsScanned(s.Location) && _mapData.IsExplored(s.Location))
                         //Borg do not play well with others
-                        .Where(d => !d.Owner.IsEmpire)  // including Minors
-                                                        //.Where(d => d.Owner.Key != "BORG" && _fleet.Owner.Key != "BORG" && ) // old
-                                                        //.Where(d => d.Owner.Key == "BORG" && _fleet.Owner.Key == "BORG")
-                                                        //In fuel range
-                        .Where(c => FleetHelper.IsSectorWithinFuelRange(c.Sector, fleet)
+                        //.Where(d => !d.Owner.IsEmpire)  // including Minors
+                        //.Where(d => d.Owner.Key != "BORG" && _fleet.Owner.Key != "BORG" && ) // old
+                        //.Where(d => d.Owner.Key == "BORG" && _fleet.Owner.Key == "BORG")
+                        //In fuel range
+                        .Where(c => FleetHelper.IsSectorWithinFuelRange(c.Sector, _fleet)
                         //Where we can enter the _location
                         //Where there aren't any hostiles
                         //Where they aren't at war
                         //&& c.Owner.Key == _fleet.Owner.Key
-                        && DiplomacyHelper.IsTravelAllowed(fleet.Owner, c.Sector)
-                        && GameContext.Current.Universe.FindAt<Orbital>(c.Location).Any(o => DiplomacyHelper.ArePotentialEnemies(fleet.Owner, o.Owner))
-                        && !DiplomacyHelper.Status_AtWar(c.Owner, fleet.Owner))
+                        && DiplomacyHelper.IsTravelAllowed(_fleet.Owner, c.Sector)
+                        && GameContext.Current.Universe.FindAt<Orbital>(c.Location).Any(o => DiplomacyHelper.ArePotentialEnemies(_fleet.Owner, o.Owner))
+                        && !DiplomacyHelper.Status_AtWar(c.Owner, _fleet.Owner))
                         //Where other med _ship is not already going
                         .Where(d => !otherFleets.Any(f => f.Route.Waypoints.LastOrDefault() == d.Location || d.Location == f.Location && f.Order is MedicalOrder))
                         .ToList();
 
-                result = null;
+                _best_colony = null;
 
-                _text = "Step_7676:; " + CreateUpdateFleetText(fleet, out _fleets_Summary) + " > GetBestColonyFor_Medical...possible NON-Empire= " + possibleColonies.Count;
+                _text = "Step_7676:; " + CreateUpdateFleetText(_fleet, out _fleets_Summary)
+                    + " > " + _possible_colonies.Count + " avaible for Medical Help - possible NON-Empire";
 
                 foreach (var _col in _col_available)
                 {
@@ -5533,29 +5569,32 @@ namespace Supremacy.AI
                 if (_writeDirectly_Fleets) Console.WriteLine(_text);
 
 
-                _text = "Step_7674:; " + CreateUpdateFleetText(fleet, out _fleets_Summary) + " > GetBestColonyFor_Medical > actually no _colony found ";
+                _text = "Step_7674:; " + CreateUpdateFleetText(_fleet, out _fleets_Summary)
+                    + " > GetBestColonyFor_Medical > actually no _colony found ";
                 if (_writeDirectly_Fleets) Console.WriteLine(_text);
 
                 return false;
             }
 
-            possibleColonies.Sort((a, b) =>
-                (GetValue_Medical(a, fleet.Owner) * HomeSystemDistanceModifier(fleet, a.Sector))
-                .CompareTo(GetValue_Medical(b, fleet.Owner) * HomeSystemDistanceModifier(fleet, b.Sector)));
+            _possible_colonies.Sort((a, b) =>
+                (GetValue_Medical(a, _fleet.Owner) * HomeSystemDistanceModifier(_fleet, a.Sector))
+                .CompareTo(GetValue_Medical(b, _fleet.Owner) * HomeSystemDistanceModifier(_fleet, b.Sector)));
 
-            result = possibleColonies[possibleColonies.Count - 1];
+            _best_colony = _possible_colonies[_possible_colonies.Count - 1];
 
-            if (result == null && _col_available.Count > 0)
+            if (_best_colony == null && _col_available.Count > 0)
             {
-                result = _col_available.First();
+                _best_colony = _col_available.First();
             }
 
-            _text = "Step_7677:; " + CreateUpdateFleetText(fleet, out _fleets_Summary)
-                    + " > GetBestColonyFor_Medical= " + result.Location
-                    + " > " + result.Name
-                    + ", Owner= " + result.Sector.Owner
+            _text = "Step_7677:; " + CreateUpdateFleetText(_fleet, out _fleets_Summary)
+                    + _best_colony.Location
+                    + " = GetBestColonyFor_Medical"
+                    + " > " + _best_colony.Name
+                    + ", Owner= " + _best_colony.Sector.Owner
                     ;
-            if (_writeDirectly_Fleets) Console.WriteLine(_text);
+            if (_writeDirectly_Fleets)
+                Console.WriteLine(_text);
             return true;
         } // end of GetBestColonyFor > Medical
 
@@ -5709,8 +5748,8 @@ namespace Supremacy.AI
                 possibleColonies = GameContext.Current.Universe.Find<Colony>()
                 //We need to know about it (no cheating)
                 .Where(s =>
-                // mapData.IsScanned(s.Location) 2026-10-03
-                //&& mapData.IsExplored(s.Location) 2026-10-03
+                // _mapData.IsScanned(s.Location) 2026-10-03
+                //&& _mapData.IsExplored(s.Location) 2026-10-03
                 //&& 
                 s.Owner != _fleet.Owner)
                 //In fuel range
@@ -5728,7 +5767,7 @@ namespace Supremacy.AI
 
             if (possibleColonies.Count == 0)
             {
-                _fleet.Order = FleetOrders.ExploreOrder;
+                _fleet.SetOrder(new ExploreOrder());
                 result = null;
                 return false;
             }
@@ -5938,7 +5977,7 @@ namespace Supremacy.AI
 
             if (possibleColonies.Count == 0)
             {
-                // GameLog.Client.AI.DebugFormat("Damn, no Home System of Empire found, possible colonies = {0}", possibleColonies.Count());
+                // GameLog.Client.AI.DebugFormat("Damn, no Home System of Empire found, possible colonies = {0}", _possible_colonies.Count());
                 result = null;
                 return false;
             }
@@ -5954,7 +5993,7 @@ namespace Supremacy.AI
                     //+ " for >> " 
                     ;
             if (_writeDirectly_Fleets) Console.WriteLine(_text);
-            // GameLog.Client.AI.DebugFormat("Yippy, System of Empire found!, possible spied _colony = {0}", possibleColonies.FirstOrDefault().Name);
+            // GameLog.Client.AI.DebugFormat("Yippy, System of Empire found!, possible spied _colony = {0}", _possible_colonies.FirstOrDefault().Name);
             return true;
         }
 
@@ -6026,7 +6065,7 @@ namespace Supremacy.AI
                 GameEngine.Write_Console(_text);
                 //  GameLog.Client.AI.DebugFormat("Damn, no Science System of Empire found, possible colonies = {0}", possibleSystems.Count());
 
-                _fleet.Order = FleetOrders.ExploreOrder;
+                _fleet.SetOrder(new ExploreOrder());
 
                 _result = null;
                 return false;

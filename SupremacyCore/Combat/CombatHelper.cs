@@ -325,11 +325,15 @@ namespace Supremacy.Combat
 
                 if (_hostileAssets[i].Station != null)  //  station
                 {
+                    var _station = _hostileAssets[i].Station;
                     if (_civName == _hostileAssets[i].Station.Owner.ShortName)
                     {
                         //_civ_strength_values[_ha.Station.Owner.ToString()] += CalculateStrength_Station_in_CombatUpdate(_ha.Station);
-                        Debugger.Break();
-                        //_right_side_Strength += CalculateStrength_Station_in_CombatUpdate(_hostileAssets[i].Station);
+
+                        GameEngine.DummyCodeComment("is formula okay ??");
+                        //Debugger.Break();
+                        _right_side_Strength += Convert.ToInt32(_station.Firepower
+                            + (Convert.ToDouble(_station.ShieldStrength + _station.HullStrength)));
                         _anyAsset = true;
                         //// UPDATE X 25 June 2019: Do total strenght instead of just firepower
                         //_right_side_Strength += _ha.Station.Firepower + _ha.Station.HullStrength + _ha.Station.ShieldStrength;

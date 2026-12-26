@@ -55,17 +55,19 @@ namespace Supremacy.Combat
                 string _station_text = "0";
                 if (Station != null)
                 {
-                    _station_text = Station.ToString();
+                    _station_text = Station.Name.ToString();
                 }
 
-                return this.Location + " > " + Owner
-                    + ": CS= " + Ships_Combat.Count
+                return this.Location + " > " //+ Owner
+                    + ": CS= " + GameEngine.Do_x_Digit_String(2, Ships_Combat.Count.ToString())
                     + ", NCS= " + Ships_NonCombat.Count
                     + ", KILL= " + this.Ships_Destroyed.Count
                     //+ ", RET= " + this.re.Count
                     + ", ESC= " + this.Ships_Escaped.Count
                     + ", ASSIMI= " + this.Ships_Assimilated.Count
                     + ", STATION= " + _station_text
+                    + " for " + Owner
+
                     //+ ", ASSIMI= " + this..Count
 
                     ;

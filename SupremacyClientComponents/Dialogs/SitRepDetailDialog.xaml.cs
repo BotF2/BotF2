@@ -22,12 +22,15 @@ namespace Supremacy.Client.Dialogs
         {
             _sitRepEntry = sitRepEntry;
 
+
             //GameLog.Core.SitReps.InfoFormat("Turn {3};Sitrep for;{0};(sound=;{2};: {1} "
-            GameLog.Client.General.InfoFormat("Turn {3};Sitrep for;{0};(sound=;{2};: {1} "
+            GameLog.Client.General.InfoFormat("Turn {3};Sitrep for;{0};{2} for sound;:"
+                /*+ Environment.NewLine*/ + ">> {1} "
                 , sitRepEntry.Owner
                 , sitRepEntry.HeaderText
                 , sitRepEntry.HasSoundEffect
                 , GameContext.Current.TurnNumber
+                //+ Environment.NewLine
                 );
 
             DataContext = sitRepEntry ?? throw new ArgumentNullException("sitRepEntry");

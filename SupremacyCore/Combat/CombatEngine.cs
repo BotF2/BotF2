@@ -961,8 +961,8 @@ namespace Supremacy.Combat
                         {
                             _hostileAssets.Add(_otherAssets);
                             _hostileAssets = _hostileAssets.Distinct().ToList();
-                            _text = "Step_3116:; " + _loc_string
-                                + " > cEngine > assets added to > _hostileAssets for "
+                            _text = "Step_3117:; " + _loc_string
+                                + " > cEngine > assets added to >  _hostileAssets for "
                                 + GameEngine.Do_x_String(12, _otherAssets.Owner.Key)
                                 + " > " + _otherAssets.All_info_CombatAssets;
                             Console.WriteLine(_text);
@@ -1438,11 +1438,11 @@ namespace Supremacy.Combat
                     Fleet newfleet = ship.CreateFleet();
                     newfleet.Location = destination.Location;
                     newfleet.Owner = borg;
-                    newfleet.SetOrder(FleetOrders.IdleOrder.Create()); // Ships_Assimilated
-                                                                       //if (newfleet.Order == null)
-                                                                       //{
-                                                                       //    newfleet.SetOrder(FleetOrders.AvoidOrder.Create());
-                                                                       //}
+                    newfleet.SetOrder(FleetOrders_All.IdleOrder.Create()); // Ships_Assimilated
+                                                                           //if (newfleet.Order == null)
+                                                                           //{
+                                                                           //    newfleet.SetOrder(FleetOrders_All.AvoidOrder.Create());
+                                                                           //}
                     ship.IsAssimilated = true;
                     ship.Scrap = false;  // it's assimilated, not scrapped
                     newfleet.Name = "Assimilated Assets";

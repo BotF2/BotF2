@@ -367,7 +367,7 @@ namespace Supremacy.Economy
             string distributionSummary = "";
             CivilizationManager _civM = GameContext.Current.CivilizationManagers[_ownerId];
 
-            researchSummary += "LT-Progress: ";// + "Gained P. = " + researchPoints + " Progress: "; 
+            researchSummary += "Res-LT-Progress: ";// + "Gained P. = " + researchPoints + " Progress: "; 
             distributionSummary += "Research Distrib. ";
 
             foreach (ResearchField field in GameContext.Current.ResearchMatrix.Fields)
@@ -423,7 +423,7 @@ namespace Supremacy.Economy
             }
             string _total_research_distribution_just_for_debug = "";
 
-            if(GameEngine.AI_IsPlayer_AI_Controlled)
+            if (GameEngine.AI_IsPlayer_AI_Controlled)
             {
                 _total_research_distribution_just_for_debug =
                         " - Total " + (100 * (
@@ -449,15 +449,15 @@ namespace Supremacy.Economy
             //if (researchPoints > 100)  // don't do it for Science Ships gaining 20,40 
             //{
 
-            if (_alreadyDone != null) 
-            { 
-                if (!_alreadyDone.Contains(_civM.Civilization.CivID + "-" + GameContext.Current.TurnNumber))
+            if (_alreadyDone != null)
             {
-                _civM.SitRepEntries.Add(new ReportEntry_NoAction(Owner, distributionSummary, "", "", SitRepPriority.Gray)); // Percentage each field
-                _civM.SitRepEntries.Add(new ReportEntry_NoAction(Owner, researchSummary, "", "", SitRepPriority.Purple));  // Points each field
-            }
+                if (!_alreadyDone.Contains(_civM.Civilization.CivID + "-" + GameContext.Current.TurnNumber))
+                {
+                    _civM.SitRepEntries.Add(new ReportEntry_NoAction(Owner, distributionSummary, "", "", SitRepPriority.Gray)); // Percentage each field
+                    _civM.SitRepEntries.Add(new ReportEntry_NoAction(Owner, researchSummary, "", "", SitRepPriority.Purple));  // Points each field
+                }
 
-            _alreadyDone.Add(_civM.Civilization.CivID + "-" + GameContext.Current.TurnNumber);
+                _alreadyDone.Add(_civM.Civilization.CivID + "-" + GameContext.Current.TurnNumber);
             }
 
             _text = "Step_0398:; Research for "
@@ -524,7 +524,7 @@ namespace Supremacy.Economy
             OnPropertyChanged("Bonuses");
         }
 
-        
+
 
         #region INotifyPropertyChanged Members
         /// <summary>

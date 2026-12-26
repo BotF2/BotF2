@@ -9,7 +9,6 @@
 
 using Supremacy.Collections;
 using Supremacy.Resources;
-using Supremacy.Scripting.Ast;
 using Supremacy.Utility;
 using System;
 using System.Collections.Generic;
@@ -17,7 +16,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Web.UI.WebControls;
 using System.Windows;
 using System.Xaml;
 using XamlReader = System.Windows.Markup.XamlReader;
@@ -84,11 +82,11 @@ namespace Supremacy.Client
             //{
             string _text = "SAVE"
                 + filePath //+ Environment.NewLine
-                //+ "Content: (press ALT + X for Overview)" + Environment.NewLine
-                //+ File.ReadAllText(filePath) + Environment.NewLine
+                           //+ "Content: (press ALT + X for Overview)" + Environment.NewLine
+                           //+ File.ReadAllText(filePath) + Environment.NewLine
                 ;
-            Console.WriteLine("Step_9446:; " + DateTime.Now + " > " +_text);
-            GameLog.Client.General.InfoFormat(_text);
+            Console.WriteLine("Step_9446:; " + DateTime.Now + " > " + _text);
+            //GameLog.Client.General.InfoFormat(_text);
             //}
         }
 
@@ -160,16 +158,16 @@ namespace Supremacy.Client
 
                 //if (!File.Exists(filePath))
                 //{
-                    using (FileStream fileWriter = File.Create(filePath))
-                    {
-                        XamlWriter.Save(this, fileWriter);
-                    }
-                    OnSaved();
+                using (FileStream fileWriter = File.Create(filePath))
+                {
+                    XamlWriter.Save(this, fileWriter);
+                }
+                OnSaved();
                 //}
             }
             catch (Exception e)
             {
-                _text = "Step_0188:; Error at saving SupremacyClient..Settings.xaml" 
+                _text = "Step_0188:; Error at saving SupremacyClient..Settings.xaml"
                     + Environment.NewLine + e;
                 Console.WriteLine(_text);
                 GameLog.Client.General.Error(_text);
@@ -187,7 +185,8 @@ namespace Supremacy.Client
                     settingsDirectory,
                     ClientSettingsFileName);
 
-                /*needed? .. filePath already built */ settingsDirectory = ".\\";
+                /*needed? .. filePath already built */
+                settingsDirectory = ".\\";
 
                 ClientSettings settings;
 
@@ -200,7 +199,7 @@ namespace Supremacy.Client
                         try
                         {
                             // filePath = SupremacyClient..Settings.xaml
-                            string _text = "Step_0136:; for other problems: just try to deleted " 
+                            string _text = "Step_0136:; for other problems: just try to deleted "
                                 + filePath + " manually from your hard disk !";
                             GameLog.Client.General.InfoFormat(_text);
                             Console.WriteLine(_text);
@@ -208,7 +207,7 @@ namespace Supremacy.Client
                             settings = XamlReader.Load(fileReader) as ClientSettings ?? new ClientSettings();
 
 
-                            GameLog.Client.General.InfoFormat("Step_0138:; LOADCORE {0}: Content: (press ALT + X for Overview)" 
+                            GameLog.Client.General.InfoFormat("Step_0138:; LOADCORE {0}: Content: (press ALT + X for Overview)"
                                 /*+ Environment.NewLine + Environment.NewLine + "{1}" + Environment.NewLine*/, filePath/*, File.ReadAllText(filePath)*/);
 
                             if (settings == null)

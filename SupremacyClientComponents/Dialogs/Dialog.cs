@@ -536,7 +536,7 @@ namespace Supremacy.Client.Dialogs
                     + "Cannot call ShowDialog() on a dialog that was already opened with ShowDialog()."
                     ;
                 Console.WriteLine(_text);
-                GameLog.Client.General.Error(_text);
+                //GameLog.Client.General.Error(_text);
             }
 
             if (IsOpen)
@@ -545,7 +545,7 @@ namespace Supremacy.Client.Dialogs
                         + "Cannot call ShowDialog() on a dialog that is already open."
                         ;
                 Console.WriteLine(_text);
-                GameLog.Client.General.Error(_text);
+                //GameLog.Client.General.Error(_text);
 
             }
 

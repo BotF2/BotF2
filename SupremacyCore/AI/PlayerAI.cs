@@ -127,14 +127,12 @@ namespace Supremacy.AI
                         Console.WriteLine(_text);
                     }
 
-                    // attacker = _civ_fire_Power_Accumulate_Location
-                    // defender = _target_fire_power
-
+                    // attacker = _civ_fire_Power_Accumulate_Location //// defender = _target_fire_power
                     if (_civ_fire_Power_Accumulate_Location < _target_fire_power)
                     {
                         if (_civ.IsHuman)
                         {
-                            Debugger.Break();  // PlayerAI.DoTurn
+                            //Debugger.Break();  // PlayerAI.DoTurn
                         }
 
                         //_civM.Assault_Location = _civM.HomeSystem.Location;
@@ -151,6 +149,7 @@ namespace Supremacy.AI
                         // break down the fleet in UnitAI
                     }
 
+                    // attacker = _civ_fire_Power_Accumulate_Location //// defender = _target_fire_power
                     if (_civ_fire_Power_Accumulate_Location > _target_fire_power /* + 100 */)
                     {
                         if (_civ.IsHuman)
@@ -164,7 +163,8 @@ namespace Supremacy.AI
                 }
 
                 //if it is AtWar, both sides can attack
-                if (/*_civ.Traits.Contains("Warlike") || */DiplomacyHelper.IsAtWar(_civ))
+                if (/*_civ.Traits.Contains("Warlike") || */
+                    DiplomacyHelper.IsAtWar(_civ))
                 {
                     //if (_civM.Assault_A_TargetCiv == null)
                     //{

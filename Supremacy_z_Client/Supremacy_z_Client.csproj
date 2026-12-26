@@ -1895,9 +1895,9 @@
     <AppDesigner Include="Properties\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Supremacy.Scripting\Supremacy.Scripting.csproj">
+    <ProjectReference Include="..\Supremacy.Scripting\Supremacy_0_Scripting.csproj">
       <Project>{25AEA57E-9376-4B73-93D4-A2DCDB15D2D2}</Project>
-      <Name>Supremacy.Scripting</Name>
+      <Name>Supremacy_0_Scripting</Name>
       <Private>False</Private>
     </ProjectReference>
     <ProjectReference Include="..\Supremacy.Xna\Supremacy_2_Xna.csproj">
@@ -2013,7 +2013,7 @@
       <Version>1.0.2</Version>
     </PackageReference>
     <PackageReference Include="log4net">
-      <Version>3.5.0</Version>
+      <Version>3.6.0</Version>
     </PackageReference>
     <PackageReference Include="MicrosoftExpressionInteractions">
       <Version>3.0.40218</Version>

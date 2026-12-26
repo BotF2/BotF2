@@ -159,7 +159,7 @@ namespace Supremacy.Client.Views
                 _ = orderMenu.Items.Add(new Separator());
             }
 
-            foreach (FleetOrder order in FleetOrders.GetAvailableOrders(fleetView.Source))
+            foreach (FleetOrder order in FleetOrders_All.GetAvailableOrders(fleetView.Source))
             {
                 MenuItem orderItem = new MenuItem
                 {

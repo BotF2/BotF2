@@ -14,9 +14,7 @@ using Supremacy.Entities;
 using Supremacy.Game;
 using Supremacy.IO.Serialization;
 using Supremacy.Universe;
-using Supremacy.Utility;
 using System;
-using System.Dynamic;
 using System.Linq;
 
 namespace Supremacy.Diplomacy
@@ -132,8 +130,8 @@ namespace Supremacy.Diplomacy
         {
             get
             {
-                string _all_info ="Step_6672:; "
-                    + Owner 
+                string _all_info = "Step_6672:; "
+                    + Owner
                     + ", Counterparty= " + Counterparty
                     + " > " + this.DiplomacyData.Status
 
@@ -304,14 +302,14 @@ namespace Supremacy.Diplomacy
                     DiplomacyHelper.IsContactMade(civ, owner) && DiplomacyHelper.IsContactMade(civ, counterparty) && DiplomacyHelper.IsContactMade(civ, victim)))
                 {
                     //"The {0} denounce the {1} for war against the {2}."
-                        _text = "The " + owner + " denounce the " + counterparty + " for war against the " + victim;
+                    _text = "Diplomacy > The " + owner + " denounce the " + counterparty + " for war against the " + victim;
                     //_detailImage = counterparty.InsigniaPath.ToString();
                     GameContext.Current.CivilizationManagers[counterparty].SitRepEntries.Add(
                         new ReportEntry_ShowDiplo(owner, _text, _text, counterparty.InsigniaPath, SitRepPriority.RedYellow));
-                        //new DenounceWarSitRepEntry(
-                        //    owner,
-                        //    counterparty,
-                        //    victim));
+                    //new DenounceWarSitRepEntry(
+                    //    owner,
+                    //    counterparty,
+                    //    victim));
                 }
             }
         }
@@ -329,10 +327,10 @@ namespace Supremacy.Diplomacy
                     _text = "The " + owner + "commend the " + counterparty + " in their war against the " + victim;
                     GameContext.Current.CivilizationManagers[civ].SitRepEntries.Add(
                         new ReportEntry_ShowDiplo(owner, _text, _text, owner.InsigniaPath, SitRepPriority.Red));
-                            //owner,
-                            //counterparty,
-                            //victim)
-                        ; 
+                    //owner,
+                    //counterparty,
+                    //victim)
+                    ;
                 }
             }
         }

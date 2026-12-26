@@ -327,6 +327,15 @@
                             FontSize="20"/>
                 </TextBlock.ToolTip>
       </TextBlock>
+                  <!--</TextBlock>-->
+              <TextBlock Text="/" />
+      <TextBlock Foreground="DarkOrange"
+                   Text="{Binding Path=Dilithium_Consume, Mode=OneWay}" >
+            <TextBlock.ToolTip>
+                <TextBlock Text="{Binding Source={s:StringResource LAST_TURN_CONSUMED}, Mode=OneTime, Converter={StaticResource UpperCaseConverter}}"
+                            FontSize="20"/>
+            </TextBlock.ToolTip>
+      </TextBlock>
     </TextBlock>
         
         <!--Deuterium-->
@@ -340,13 +349,22 @@
             </TextBlock.ToolTip>
         </TextBlock>
 
-    <TextBlock Foreground="{StaticResource DeuteriumColor}" HorizontalAlignment="Right">
+        <TextBlock Foreground="{StaticResource DeuteriumColor}" 
+                   HorizontalAlignment="Right">
       <TextBlock Text="{Binding Path=Resources.Deuterium.CurrentValue, Mode=OneWay}" />
       <TextBlock Text="/" />
       <TextBlock Foreground="{Binding Path=Resources.Deuterium.LastChange, Converter={StaticResource NetValueBrushConverter}, ConverterParameter={StaticResource InhabitantsColor}}"
                    Text="{Binding Path=Resources.Deuterium.LastChange, Mode=OneWay}" >
                 <TextBlock.ToolTip>
                     <TextBlock Text="{Binding Source={s:StringResource LAST_TURN}, Mode=OneTime, Converter={StaticResource UpperCaseConverter}}"
+                            FontSize="20"/>
+                </TextBlock.ToolTip>
+      </TextBlock>
+              <TextBlock Text="/" />
+      <TextBlock Foreground="DarkOrange"
+                   Text="{Binding Path=Deuterium_Consume, Mode=OneWay}" >
+                <TextBlock.ToolTip>
+                    <TextBlock Text="{Binding Source={s:StringResource LAST_TURN_CONSUMED}, Mode=OneTime, Converter={StaticResource UpperCaseConverter}}"
                             FontSize="20"/>
                 </TextBlock.ToolTip>
       </TextBlock>
@@ -376,6 +394,17 @@
                             FontSize="20"/>
                 </TextBlock.ToolTip>
       </TextBlock>
-    </TextBlock>
+            <!--</TextBlock>-->
+                  
+              <TextBlock Text="/" />
+      <TextBlock Foreground="DarkOrange"
+                   Text="{Binding Path=Duranium_Consume, Mode=OneWay}" >
+            <TextBlock.ToolTip>
+                <TextBlock Text="{Binding Source={s:StringResource LAST_TURN_CONSUMED}, Mode=OneTime, Converter={StaticResource UpperCaseConverter}}"
+                            FontSize="20"/>
+            </TextBlock.ToolTip>
+      </TextBlock>
+</TextBlock>
     </wpfcontrib:AutoGrid>
+
 </scc:ThemedUserControl>

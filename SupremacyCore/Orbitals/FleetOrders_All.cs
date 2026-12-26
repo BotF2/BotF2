@@ -1,4 +1,4 @@
-// File:FleetOrders.cs
+// File:FleetOrders_All.cs
 //
 // Copyright (c) 2007 Mike Strobel
 //
@@ -30,7 +30,7 @@ using System.Linq;
 namespace Supremacy.Orbitals
 {
     [Serializable]
-    public static class FleetOrders
+    public static class FleetOrders_All
     {
         //public static readonly EngageOrder EngageOrder;
         public static readonly AssaultSystemOrder AssaultSystemOrder;
@@ -70,7 +70,7 @@ namespace Supremacy.Orbitals
         //public static string _text;
 
 
-        static FleetOrders()
+        static FleetOrders_All()
         {
             //EngageOrder = new EngageOrder();
             AssaultSystemOrder = new AssaultSystemOrder();
@@ -140,7 +140,7 @@ namespace Supremacy.Orbitals
 
                           //TowOrder,
 
-                          // EscortOrder, // this is done in UnitAI by adding escort to fleet as non combat ships (fleet) get order to leave home system
+                          // EscortOrder, // this is done in UnitAI by adding escort to fleet as non combat ships (fleet) get order to leave home _system
 
 
 
@@ -224,7 +224,7 @@ namespace Supremacy.Orbitals
             }
             //GameLog.Core.Combat.DebugFormat("Is AssaultSystem a valid order - check mostly done...");
 
-            //GameLog.Core.Combat.DebugFormat("Is AssaultSystem a valid order - returning {0}", DiplomacyHelper.Status_AtWar(system.Colony.Owner, fleet.Owner));
+            //GameLog.Core.Combat.DebugFormat("Is AssaultSystem a valid order - returning {0}", DiplomacyHelper.Status_AtWar(_system.Colony.Owner, fleet.Owner));
             return DiplomacyHelper.Status_AtWar(system.Colony.Owner, fleet.Owner);
         }
 
@@ -236,18 +236,19 @@ namespace Supremacy.Orbitals
     #endregion
 
     #region AvoidOrder
-    [Serializable]
-    public sealed class AvoidOrder : FleetOrder
-    {
-        public override string OrderName => ResourceManager.GetString("FLEET_ORDER_AVOID");
-        public override string Status => ResourceManager.GetString("FLEET_ORDER_AVOID");
-        //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_AVOID"), Status);
-        public override bool WillEngageHostiles => false;
-        public override FleetOrder Create()
-        {
-            return new AvoidOrder();
-        }
-    }
+    //[Serializable]
+    //public sealed class AvoidOrder : FleetOrder
+    //{
+    //    public override string OrderName => ResourceManager.GetString("FLEET_ORDER_AVOID");
+    //    public override string Status => ResourceManager.GetString("FLEET_ORDER_AVOID");
+    //    //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_AVOID"), Status);
+    //    public override string TaskForceStatusText => TaskForceStatusText;
+    //    public override bool WillEngageHostiles => false;
+    //    public override FleetOrder Create()
+    //    {
+    //        return new AvoidOrder();
+    //    }
+    //}
     #endregion AvoidOrder
 
     #region IdleOrder
@@ -257,6 +258,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_IDLE");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_IDLE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_IDLE"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -270,9 +272,7 @@ namespace Supremacy.Orbitals
 
             if (Fleet != null)
             {
-                Fleet.Ships.ToList();
-
-
+                _listOfShips = Fleet.Ships.ToList();
 
                 if (/*!Fleet.Owner.IsHuman && */Fleet.Ships.Count > 1)
                 {
@@ -293,6 +293,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_MISSION");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_MISSION");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_MISSION"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -308,6 +309,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_STRANDED");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_STRANDED");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_STRANDED"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -325,6 +327,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_REDEPLOY_NONE");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_REDEPLOY_NONE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_REDEPLOY_NONE"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -403,6 +406,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_REDEPLOY_SAME");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_REDEPLOY_SAME");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_REDEPLOY_SAME"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -439,9 +443,9 @@ namespace Supremacy.Orbitals
             int howMany = 0;
             foreach (var item in fleetsSameType)
             {
-                if (item.Order/*.OrderName*/ == FleetOrders.RedeploySameOrder/*.OrderName*/
-                    || item.Order == FleetOrders.RedeployAllOrder
-                    || item.Order == FleetOrders.RedeployNoneOrder)
+                if (item.Order/*.OrderName*/ == FleetOrders_All.RedeploySameOrder/*.OrderName*/
+                    || item.Order == FleetOrders_All.RedeployAllOrder
+                    || item.Order == FleetOrders_All.RedeployNoneOrder)
                     howMany += 1;
             }
             if (howMany > 0)
@@ -504,7 +508,7 @@ namespace Supremacy.Orbitals
                     Console.WriteLine(_text);
                 }
             }
-            //fleet.Order = FleetOrders.IdleOrder;
+            //fleet.Order = FleetOrders_All.IdleOrder;
         }
     }
     #endregion RedeploySameOrder
@@ -518,6 +522,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_REDEPLOY_ALL");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_REDEPLOY_ALL");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_REDEPLOY_ALL"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -584,7 +589,7 @@ namespace Supremacy.Orbitals
                 Console.WriteLine(_text);
 
             }
-            //fleet.Order = FleetOrders.IdleOrder;
+            //fleet.Order = FleetOrders_All.IdleOrder;
         }
     }
     #endregion RedeployAllOrder
@@ -599,6 +604,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_SET_HERE");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_SET_HERE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_SET_HERE"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -744,7 +750,7 @@ namespace Supremacy.Orbitals
             //    ;
             //Console.WriteLine(_text);
             //}
-            Fleet.Order = FleetOrders.AccumulateLocation_Go_There_Order;
+            Fleet.Order = FleetOrders_All.AccumulateLocation_Go_There_Order;
 
             SetAccumulatePlace();
 
@@ -768,9 +774,9 @@ namespace Supremacy.Orbitals
             //    ;
             //    Console.WriteLine(_text);
             //    //}
-            //    fleet.Order = FleetOrders.AccumulateLocation_Go_There_Order;
+            //    fleet.Order = FleetOrders_All.AccumulateLocation_Go_There_Order;
             //}
-            //fleet.Order = FleetOrders.AccumulateLocation_Set_Here_Order;
+            //fleet.Order = FleetOrders_All.AccumulateLocation_Set_Here_Order;
         }
 
         protected internal override void OnTurnEnding()  // AccumulateLocation_Set_Here_Order
@@ -789,7 +795,7 @@ namespace Supremacy.Orbitals
             //    ;
             //Console.WriteLine(_text);
             //}
-            Fleet.Order = FleetOrders.AccumulateLocation_Go_There_Order;
+            Fleet.SetOrder(new AccumulateLocation_Go_There_Order());
 
             //ShipType type = fleet.Ships[0].ShipType;
 
@@ -811,9 +817,9 @@ namespace Supremacy.Orbitals
             //    ;
             //    Console.WriteLine(_text);
             //    //}
-            //    fleet.Order = FleetOrders.AccumulateLocation_Go_There_Order;
+            //    fleet.Order = FleetOrders_All.AccumulateLocation_Go_There_Order;
             //}
-            //fleet.Order = FleetOrders.AccumulateLocation_Set_Here_Order;
+            //fleet.Order = FleetOrders_All.AccumulateLocation_Set_Here_Order;
         }
     }
     #endregion AccumulateLocation_Set_Here
@@ -827,6 +833,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_GO_THERE");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_GO_THERE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_GO_THERE")/*, Status*/);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -868,7 +875,7 @@ namespace Supremacy.Orbitals
 
             fleet.SetRoute(AStar.FindPath(fleet, PathOptions.SafeTerritory, _deathStars, new List<Sector> { accumulateSector }));
             //ShipType type = fleet.Ships[0].ShipType;
-            fleet.Order = FleetOrders.AccumulateLocation_Go_There_Order;
+            fleet.Order = FleetOrders_All.AccumulateLocation_Go_There_Order;
             //fleet.Activity = UnitActivity.Mission;
 
             List<Fleet> fleets = fleet.Sector.GetFleets().ToList();
@@ -912,7 +919,7 @@ namespace Supremacy.Orbitals
         public override string Status => ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_QUIT");
 
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE_QUIT"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override FleetOrder Create()
         {
@@ -994,7 +1001,7 @@ namespace Supremacy.Orbitals
                 Console.WriteLine(_text);
                 //}
             }
-            //fleet.Order = FleetOrders.IdleOrder;
+            //fleet.Order = FleetOrders_All.IdleOrder;
         }
     }
     #endregion AccumulateQuitOrder
@@ -1007,6 +1014,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_DEFEND");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_DEFEND");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_DEFEND"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => true;
         public override FleetOrder Create()
         {
@@ -1027,6 +1035,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_COLONIZE");
 
         public override string Status => ResourceManager.GetString("FLEET_ORDER_COLONIZE");
+        public new string TaskForceStatusText => GetTaskForceStatusText();
 
         public override FleetOrder Create()
         {
@@ -1168,6 +1177,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_MEDICAL");
         public override string Status => ResourceManager.GetString("FLEET_ORDER_MEDICAL");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_MEDICAL"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override FleetOrder Create()
         {
             return new MedicalOrder();
@@ -1378,7 +1388,7 @@ namespace Supremacy.Orbitals
                 }
                 else
                 {
-                    Fleet.Order = FleetOrders.IdleOrder;
+                    Fleet.Order = FleetOrders_All.IdleOrder;
                     return Fleet.Sector.System.Colony.Health.CurrentValue > 94;
                 }
             }
@@ -1397,7 +1407,7 @@ namespace Supremacy.Orbitals
 
         public override string Status => ResourceManager.GetString("FLEET_ORDER_SPY_ON");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_SPY_ON"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override FleetOrder Create()
         {
             return new SpyOnOrder();
@@ -1518,16 +1528,19 @@ namespace Supremacy.Orbitals
             }
         }
 
-        private static void CreateSpyOn(Civilization civ, StarSystem system)
+        private static void CreateSpyOn(Civilization _civ, StarSystem _system)
         {
-            UniverseObjectList<Colony> colonies = GameContext.Current.CivilizationManagers[system.Owner].Colonies; //IntelHelper.NewSpiedColonies; ???????
-                                                                                                                   //var _civM = GameContext.Current.CivilizationManagers[civ];
+            UniverseObjectList<Colony> _colonies = GameContext.Current.CivilizationManagers[_system.Owner].Colonies;
+            GameEngine.Get_civM(_civ, out CivilizationManager _civM);
+            string _text = "";
+            //IntelHelper.NewSpiedColonies; ???????
+            //var _civM = GameContext.Current.CivilizationManagers[_civ];
 
-            //int defenseIntelligence = GameContext.Current.CivilizationManagers[system.Owner].TotalIntelligence + 1;  // TotalIntelligence of attacked civ
+            //int defenseIntelligence = GameContext.Current.CivilizationManagers[_system.Owner].TotalIntelligence + 1;  // TotalIntelligence of attacked _civ
             //if (defenseIntelligence - 1 < 0.1)
             //    defenseIntelligence = 2;
 
-            //int attackingIntelligence = GameContext.Current.CivilizationManagers[civ].TotalIntelligence + 1;  // TotalIntelligence of attacked civ
+            //int attackingIntelligence = GameContext.Current.CivilizationManagers[_civ].TotalIntelligence + 1;  // TotalIntelligence of attacked _civ
             //if (attackingIntelligence - 1 < 0.1)
             //    attackingIntelligence = 1;
 
@@ -1536,8 +1549,11 @@ namespace Supremacy.Orbitals
             //if (ratio > 10)
             //    ratio = 10;
 
-            IntelHelper.SendXSpiedY(civ, system.Owner, colonies);
-            GameLog.Client.Test.DebugFormat("CreateSpyOn calls IntelHelper SendTargetOne for system ={0} owner ={1}", system, system.Owner);
+            IntelHelper.SendXSpiedY(_civ, _system.Owner, _colonies);
+            _text = "Step_5632:; SpyON: by " + _civ + " against " + _system.Owner + ": " + _colonies.Count + " _colonies";
+            Console.WriteLine(_text);
+            _civM.SitRepEntries.Add(new ReportEntry_CoS(_civ, _system.Location, _text, "", "", SitRepPriority.RedYellow));
+            //GameLog.Client.Test.DebugFormat(_text);
         }
     }
 
@@ -1692,7 +1708,7 @@ namespace Supremacy.Orbitals
         public override string Status => ResourceManager.GetString("FLEET_ORDER_SABOTAGE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_SABOTAGE"), Status)
         //+ FleetOrder.StatusAddon();
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override FleetOrder Create()
         {
             return new SabotageOrder();
@@ -1796,17 +1812,17 @@ namespace Supremacy.Orbitals
 
         private static void CreateSabotage(Civilization civ, StarSystem system)
         {
-            //var sabotagedCiv = GameContext.Current.CivilizationManagers[system.Owner].Colonies;
+            //var sabotagedCiv = GameContext.Current.CivilizationManagers[_system.Owner].Colonies;
             CivilizationManager _civM = GameContext.Current.CivilizationManagers[civ.Key];
             int ratioLevel = 1;
 
-            int defenseIntelligence = GameContext.Current.CivilizationManagers[system.Owner].TotalIntelligenceProduction + 1;  // TotalIntelligence of attacked civ
+            int defenseIntelligence = GameContext.Current.CivilizationManagers[system.Owner].TotalIntelligenceProduction + 1;  // TotalIntelligence of attacked _civ
             if (defenseIntelligence - 1 < 0.1)
             {
                 defenseIntelligence = 2;
             }
 
-            int attackingIntelligence = GameContext.Current.CivilizationManagers[civ].TotalIntelligenceProduction + 1;  // TotalIntelligence of attacked civ
+            int attackingIntelligence = GameContext.Current.CivilizationManagers[civ].TotalIntelligenceProduction + 1;  // TotalIntelligence of attacked _civ
             if (attackingIntelligence - 1 < 0.1)
             {
                 attackingIntelligence = 1;
@@ -1819,10 +1835,10 @@ namespace Supremacy.Orbitals
                 ratio = 10;
             }
 
-            GameLog.Core.Intel.DebugFormat("owner= {0}, system= {1} is SABOTAGED by civ= {2} (Intelligence: defense={3}, attack={4}, ratio={5})",
+            GameLog.Core.Intel.DebugFormat("owner= {0}, _system= {1} is SABOTAGED by _civ= {2} (Intelligence: defense={3}, attack={4}, ratio={5})",
                 system.Owner, system.Name, civ.Name, defenseIntelligence, attackingIntelligence, ratio);
 
-            GameLog.Core.Intel.DebugFormat("Owner= {0}, system= {1} at {2} (sabotaged): Energy={3} out of facilities={4}, in total={5}",
+            GameLog.Core.Intel.DebugFormat("Owner= {0}, _system= {1} at {2} (sabotaged): Energy={3} out of facilities={4}, in total={5}",
                 system.Owner, system.Name, system.Location,
                 system.Colony.GetEnergyUsage(),
                 system.Colony.GetActiveFacilities(ProductionCategory.Energy),
@@ -1864,8 +1880,8 @@ namespace Supremacy.Orbitals
                 _civM.SitRepEntries.Add(new NewSabotagingSitRepEntry(
                         civ, system.Owner, system.Colony, ProductionCategory.Energy.ToString(), removeEnergyFacilities, system.Colony.GetTotalFacilities(ProductionCategory.Energy), civ.ShortName, ratioLevel));
             }
-            //GameLog.Core.Intel.DebugFormat("{0}: Facilities_Total3_Energy after={1}", system.Name, system.Colony.GetTotalFacilities(ProductionCategory.Energy));
-            //_civM.SitRepEntries.Add(new NewSabotageFromShipSitRepEntry(civ, system.Colony, removeEnergyFacilities, system.Colony.GetTotalFacilities(ProductionCategory.Energy)));
+            //GameLog.Core.Intel.DebugFormat("{0}: Facilities_Total3_Energy after={1}", _system.Name, _system.Colony.GetTotalFacilities(ProductionCategory.Energy));
+            //_civM.SitRepEntries.Add(new NewSabotageFromShipSitRepEntry(_civ, _system.Colony, removeEnergyFacilities, _system.Colony.GetTotalFacilities(ProductionCategory.Energy)));
 
         }
     }
@@ -1878,7 +1894,7 @@ namespace Supremacy.Orbitals
     // Diplomatic mission ... by sending a diplomatic ship, treaties are easier to make in DiplomaticScreen
     // positive: ...increasing Regard + Trust
     // negative: ...exit membership from foreign empire
-    // positive to your systems, colonies: increasing morale earth first
+    // positive to your systems, _colonies: increasing morale earth first
     public sealed class ScrapShipOrder : FleetOrder
     {
         private readonly bool _isComplete;
@@ -1888,7 +1904,7 @@ namespace Supremacy.Orbitals
 
         public override string Status => ResourceManager.GetString("FLEET_ORDER_SCRAP_SHIP");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_SCRAP_SHIP"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override FleetOrder Create()
         {
             return new ScrapShipOrder();
@@ -2000,7 +2016,7 @@ namespace Supremacy.Orbitals
     // Diplomatic mission ... by sending a diplomatic ship, treaties are easier to make in DiplomaticScreen
     // positive: ...increasing Regard + Trust
     // negative: ...exit membership from foreign empire
-    // positive to your systems, colonies: increasing morale earth first
+    // positive to your systems, _colonies: increasing morale earth first
     public sealed class InfluenceOrder : FleetOrder
     {
         private readonly bool _isComplete;
@@ -2010,7 +2026,7 @@ namespace Supremacy.Orbitals
 
         public override string Status => ResourceManager.GetString("FLEET_ORDER_INFLUENCE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_INFLUENCE"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override FleetOrder Create()
         {
             return new InfluenceOrder();
@@ -2130,9 +2146,9 @@ namespace Supremacy.Orbitals
             {
                 Diplomat diplomat = Diplomat.Get(Fleet.Sector.System.Owner);
                 ForeignPower foreignPower = diplomat.GetForeignPower(Fleet.Owner);
-                DiplomacyHelper.ApplyRegardChange("system influenced", +25, influencerCiv.Civilization, influencedCiv.Civilization);
+                DiplomacyHelper.ApplyRegardChange("_system influenced", +25, influencerCiv.Civilization, influencedCiv.Civilization);
                 //foreignPower.AddRegardEvent(new RegardEvent(30, RegardEventType.DiplomaticShip, +50));
-                DiplomacyHelper.Apply_TrustChange("system influenced", +20, influencerCiv.Civilization, influencedCiv.Civilization);
+                DiplomacyHelper.Apply_TrustChange("_system influenced", +20, influencerCiv.Civilization, influencedCiv.Civilization);
 
                 _text = _fleetText + " > "
                          + influencerCiv.Civilization + " is attempting to influence the "
@@ -2210,6 +2226,7 @@ namespace Supremacy.Orbitals
                     ResourceManager.GetString("FLEET_ORDER_STATUS_TOW"),
                     TargetFleet);
 
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         //public override string TaskForceStatusText // (Fleet fleet) > status or eta x Turns (to go) 
         //{
         //    get
@@ -2276,7 +2293,7 @@ namespace Supremacy.Orbitals
                 TargetFleet.UnlockOrder();
             }
 
-            TargetFleet.SetOrder(FleetOrders.MissionOrder.Create());
+            TargetFleet.SetOrder(FleetOrders_All.MissionOrder.Create());
             TargetFleet.LockOrder();
 
             if (TargetFleet.IsRouteLocked)
@@ -2450,6 +2467,7 @@ namespace Supremacy.Orbitals
         public override string OrderName => ResourceManager.GetString("FLEET_ORDER_ENTER_WORMHOLE");
         public override string Status => string.Format(ResourceManager.GetString("FLEET_ORDER_ENTER_WORMHOLE"), Fleet);
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("ORDER_ENTER_WORMHOLE"), Status);
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
         public override bool IsComplete => Fleet.Location != _startingLocation;
         public override FleetOrder Create() { return new WormholeOrder(); }
@@ -2537,7 +2555,7 @@ namespace Supremacy.Orbitals
 
         public override string Status => ResourceManager.GetString("FLEET_ORDER_COLLECT_DEUTERIUM");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_COLLECT_DEUTERIUM"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool IsCancelledOnRouteChange => true;
 
         public override bool IsRouteCancelledOnAssign => true;
@@ -2633,7 +2651,11 @@ namespace Supremacy.Orbitals
 
         // 2026-11-29 > out, to get the virtual one with % built
 
-        //public override string TaskForceStatusText // unknown or FLEET_ORDER_STATUS_BUILD_STATION
+        public new string TaskForceStatusText => GetTaskForceStatusText();
+
+
+
+        //public override new new new string TaskForceStatusText // unknown or FLEET_ORDER_STATUS_BUILD_STATION
         //{
         //    get
         //    {
@@ -2896,6 +2918,8 @@ namespace Supremacy.Orbitals
                 //usedResources[ResourceType.Duranium] - resources[ResourceType.Duranium]);
                 _used_Duranium * -1);
 
+            _civM.Duranium_Consume += _used_Duranium;
+
             _text = GameEngine.LocationString(project.Location.ToString())
                 + " > ...building a station .. used Duranium = " + _used_Duranium
 
@@ -3002,7 +3026,7 @@ namespace Supremacy.Orbitals
 
         public override string Status => ResourceManager.GetString("FLEET_ORDER_STATUS_EXPLORE");
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_STATUS_EXPLORE"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
 
         public override bool IsCancelledOnRouteChange => true;
@@ -3119,7 +3143,7 @@ namespace Supremacy.Orbitals
         public override string Status => ResourceManager.GetString("FLEET_ORDER_STATUS_TRAVEL");
 
         //public override string TaskForceStatusText => string.Format(ResourceManager.GetString("FLEET_ORDER_STATUS_TRAVEL"), Status);
-
+        public new string TaskForceStatusText => GetTaskForceStatusText();
         public override bool WillEngageHostiles => false;
 
         public override bool IsCancelledOnRouteChange => true;
@@ -3145,7 +3169,7 @@ namespace Supremacy.Orbitals
 
             //if (Fleet.Route.IsEmpty && (Fleet.AITypeUnit != AITypeUnit.SystemAttack || Fleet.AITypeUnit != AITypeUnit.Reserve))
             //{
-            //    Fleet.Order = FleetOrders.IdleOrder;
+            //    Fleet.Order = FleetOrders_All.IdleOrder;
             //    //if (UnitAI.GetBestSectorTo_Explore(Fleet, out Sector bestSector))
             //    //{
             //    //    Fleet.SetRouteInternal(AStar.FindPath(Fleet, PathOptions.SafeTerritory, null, new List<Sector> { bestSector }));

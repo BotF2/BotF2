@@ -1,10 +1,9 @@
-﻿using System;
+﻿using Supremacy.Scripting.Runtime;
+using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Markup;
-
-using Supremacy.Scripting.Runtime;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
@@ -79,16 +78,16 @@ using Supremacy.Scripting.Runtime;
 [assembly: ScriptVisibleNamespace("Supremacy.Encyclopedia")]
 [assembly: ScriptVisibleNamespace("Supremacy.Entities")]
 [assembly: ScriptVisibleNamespace("Supremacy.Game")]
-[assembly: ScriptVisibleNamespace("Supremacy.Game", "SupremacyNative")]
+//[assembly: ScriptVisibleNamespace("Supremacy.Game", "SupremacyNative")]
 [assembly: ScriptVisibleNamespace("Supremacy.Orbitals")]
 [assembly: ScriptVisibleNamespace("Supremacy.Tech")]
 [assembly: ScriptVisibleNamespace("Supremacy.Text")]
 [assembly: ScriptVisibleNamespace("Supremacy.Types")]
 [assembly: ScriptVisibleNamespace("Supremacy.Universe")]
 [assembly: ScriptVisibleNamespace("Supremacy.Utility")]
-[assembly: ScriptVisibleNamespace("Supremacy.Types", "SupremacyNative")]
-[assembly: ScriptVisibleNamespace("Supremacy.Universe", "SupremacyNative")]
-[assembly: ScriptVisibleNamespace("Supremacy.Utility", "SupremacyNative")]
+//[assembly: ScriptVisibleNamespace("Supremacy.Types", "SupremacyNative")]
+//[assembly: ScriptVisibleNamespace("Supremacy.Universe", "SupremacyNative")]
+//[assembly: ScriptVisibleNamespace("Supremacy.Utility", "SupremacyNative")]
 
 [assembly: ScriptNamespaceAlias("s", "Supremacy.Buildings")]
 [assembly: ScriptNamespaceAlias("s", "Supremacy.Client")]

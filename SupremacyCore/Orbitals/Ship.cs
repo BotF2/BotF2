@@ -7,12 +7,12 @@
 //
 // All other rights reserved.
 
-using System;
-using Supremacy.Resources;
 using Supremacy.Game;
 using Supremacy.IO.Serialization;
+using Supremacy.Resources;
 using Supremacy.Types;
 using Supremacy.Universe;
+using System;
 
 namespace Supremacy.Orbitals
 {
@@ -34,9 +34,9 @@ namespace Supremacy.Orbitals
         private bool _isEscort;
         private Meter _fuelReserve;
         private ShipType _shipType;
-//#pragma warning disable IDE0052 // Remove unread private members
+        //#pragma warning disable IDE0052 // Remove unread private members
         private byte _scanStrength;
-//#pragma warning restore IDE0052 // Remove unread private members
+        //#pragma warning restore IDE0052 // Remove unread private members
         //private int _fire_power;
 
         #endregion
@@ -381,7 +381,6 @@ namespace Supremacy.Orbitals
                 };
                 GameContext.Current.Universe.Objects.Add(newFleet);
                 Fleet = newFleet;
-                //newFleet.Order = newFleet.GetDefaultOrder();
                 return newFleet;
             }
             return null;

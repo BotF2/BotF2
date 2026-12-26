@@ -7,11 +7,6 @@
 //
 // All other rights reserved.
 
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Xml;
-
 using Supremacy.Encyclopedia;
 using Supremacy.Entities;
 using Supremacy.Game;
@@ -19,6 +14,9 @@ using Supremacy.Tech;
 using Supremacy.Types;
 using Supremacy.Universe;
 using Supremacy.Utility;
+using System;
+using System.Collections.Generic;
+using System.Xml;
 
 namespace Supremacy.Orbitals
 {
@@ -96,16 +94,16 @@ namespace Supremacy.Orbitals
                 //bool _possibleStationNames_Done = false;
                 //if (!_possibleStationNames_Done)
                 //{
-                    foreach (XmlElement name in element["StationNames"])
-                    {
-                        _possibleStationNames.Add(name.InnerText.Trim(), 0);
-                        _text = "Step_0499: StationNames - Possible Name for " + Name + " = " + name.InnerText.Trim();
-                        //Console.WriteLine(_text);
-                        //GameLog.Core.GameData.DebugFormat(_text);
-                        //        _possibleStationNames_Done = true;
-                    }
-                    //}
+                foreach (XmlElement name in element["StationNames"])
+                {
+                    _possibleStationNames.Add(name.InnerText.Trim(), 0);
+                    _text = "Step_0499: StationNames - Possible Name for " + Name + " = " + name.InnerText.Trim();
+                    //Console.WriteLine(_text);
+                    //GameLog.Core.GameData.DebugFormat(_text);
+                    //        _possibleStationNames_Done = true;
                 }
+                //}
+            }
         }
 
         //private void _text = string v)
@@ -166,6 +164,8 @@ namespace Supremacy.Orbitals
             Sector sector = GameContext.Current.Universe.Map[location];
             Civilization sectorOwner = sector.Owner;
 
+            string _text = "";
+
             if (_possibleStationNames.Count > 0)
             {
                 //Set this to -1 so we can check if we've checked any yet
@@ -215,17 +215,38 @@ namespace Supremacy.Orbitals
             if (sectorOwner != null &&
                 sectorOwner != owner)
             {
+                _text = "Step_2444:; "
+                    + GameEngine.LocationString(location.ToString())
+                    + " > " + Key ?? UnknownDesignKey
+                    + " for " + owner.Key
+                    + " can not spawn because that sector is owned by " + sectorOwner.Key
+
+                    ;
+                Console.WriteLine(_text);
+
+                // > Core > Stations
                 GameLog.Core.Stations.DebugFormat("{0} cannot spawn {1} at location {2} because that sector is owned by {3}.",
                     owner.Key,
                     Key ?? UnknownDesignKey,
                     location,
                     sectorOwner.Key);
-                GameLog.Core.General.DebugFormat(
-                    "{0} cannot spawn {1} at location {2} because that sector is owned by {3}.",
-                    owner.Key,
-                    Key ?? UnknownDesignKey,
-                    location,
-                    sectorOwner.Key);
+
+
+                //_text = "Step_2447:; "
+                //    + GameEngine.LocationString(location.ToString())
+                //    + " > " + Key ?? UnknownDesignKey
+                //    + " for " + owner.Key
+                //    + " can not spawn because that sector is owned by " + sectorOwner.Key
+
+                //    ;
+
+                // > Core > General
+                //GameLog.Core.General.DebugFormat(
+                //    "{0} cannot spawn {1} at location {2} because that sector is owned by {3}.",
+                //    owner.Key,
+                //    Key ?? UnknownDesignKey,
+                //    location,
+                //    sectorOwner.Key);
 
                 spawnedInstance = null;
                 return false;

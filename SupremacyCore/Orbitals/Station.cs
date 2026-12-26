@@ -92,7 +92,7 @@ namespace Supremacy.Orbitals
                 }
             }
         }
-        
+
 
         /// <summary>
         /// Gets the build queue at this <see cref="Station"/>.

@@ -7,53 +7,36 @@
 //
 // All other rights reserved.
 
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Windows.Threading;
-
 using Microsoft.Practices.Composite.Events;
 using Microsoft.Practices.Composite.Presentation.Events;
 using Microsoft.Practices.Composite.Regions;
 using Microsoft.Practices.ServiceLocation;
 using Microsoft.Practices.Unity;
-
 using Supremacy.Annotations;
+using Supremacy.Client.Audio;
 using Supremacy.Client.Commands;
+using Supremacy.Client.Context;
 using Supremacy.Client.Controls;
 using Supremacy.Client.Dialogs;
 using Supremacy.Client.Events;
 using Supremacy.Client.Input;
 using Supremacy.Client.Services;
 using Supremacy.Client.Views;
+using Supremacy.Collections;
 using Supremacy.Combat;
 using Supremacy.Game;
-
-using System.Linq;
-using Supremacy.Client.Context;
-using Supremacy.Utility;
-using System.IO;
-using System.Reflection;
 using Supremacy.Resources;
+using Supremacy.Utility;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
-using System.Windows;
-using System.Windows.Forms;
-using Microsoft.Practices.Composite.Presentation.Regions.Behaviors;
-using System.Windows.Input;
-using Supremacy.Collections;
-using Supremacy.Client.Audio;
-using System.Media;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Windows.Threading;
 
 namespace Supremacy.Client
 {
-    public interface IGameController
-    {
-        event EventHandler Terminated;
-
-        void RunLocal([NotNull] GameInitData initData);
-        void RunRemote([NotNull] string playerName, [NotNull] string remoteHost);
-        void Terminate();
-    }
 
     public class GameController : IGameController, IDisposable
     {
@@ -358,7 +341,7 @@ namespace Supremacy.Client
 
         private void OnTurnStarted(EventArgs args)
         {
-            _text = "Step_4007:; "+ DateTime.Now + " > OnTurnStarted... (currentGame)";
+            _text = "Step_4007:; " + DateTime.Now + " > OnTurnStarted... (currentGame)";
             Console.WriteLine(_text);
 
             IGameContext currentGame = _appContext.CurrentGame;
@@ -396,23 +379,23 @@ namespace Supremacy.Client
 
             ClearTurnWaitCursor();
 
-            _text = "Step_4009:; " + DateTime.Now+ " > _endTurnCommand...";
+            _text = "Step_4009:; " + DateTime.Now + " > _endTurnCommand...";
             Console.WriteLine(_text);
 
             _endTurnCommand.IsActive = true;
 
             ProcessSitRepEntries();
 
-            _text = _newline + "Step_4011:; " + DateTime.Now+ " > ProcessSitRepEntries is DONE...";
+            _text = _newline + "Step_4011:; " + DateTime.Now + " > ProcessSitRepEntries is DONE...";
             Console.WriteLine(_text);
 
-            _text = "Step_4012:; " + DateTime.Now+ " > 5 binding errors (only at starting) ... resolve not figured out ..."; // 5 binding errors not (!) from ProcessSitRepEntries
+            _text = "Step_4012:; " + DateTime.Now + " > 5 binding errors (only at starting) ... resolve not figured out ..."; // 5 binding errors not (!) from ProcessSitRepEntries
             Console.WriteLine(_text);
         }
 
         private void ProcessSitRepEntries()
         {
-            _text = "Step_4013:; "+ DateTime.Now + " > ProcessSitRepEntries...";
+            _text = "Step_4013:; " + DateTime.Now + " > ProcessSitRepEntries...";
             Console.WriteLine(_text);
             GameLog.Core.GeneralDetails.DebugFormat(_text);
 
@@ -446,7 +429,7 @@ namespace Supremacy.Client
 
             ShowSummary(false);
 
-            _text = _newline + "Step_4090:; "+ DateTime.Now + " > ProcessSitRepEntries... done ";
+            _text = _newline + "Step_4090:; " + DateTime.Now + " > ProcessSitRepEntries... done ";
             Console.WriteLine(_text);
             //GameLog.Core.GeneralDetails.DebugFormat(_text);
         }
@@ -466,8 +449,8 @@ namespace Supremacy.Client
             //if (1 == 2)
             //{
             List<SitRepEntry> sr = (List<SitRepEntry>)_appContext.LocalPlayerEmpire.SitRepEntries;
-             // for working /*sr =*/ sr.OrderBy(o => o.Action).ToList();
-            _sitRepDialog.SitRepEntries = sr; 
+            // for working /*sr =*/ sr.OrderBy(o => o.Action).ToList();
+            _sitRepDialog.SitRepEntries = sr;
             //}
 
 
@@ -496,7 +479,7 @@ namespace Supremacy.Client
                 }
             }
 
-            
+
 
             _text = "Step_4048:; ShowSummary... before storing";
             //Console.WriteLine(_text);
@@ -505,7 +488,7 @@ namespace Supremacy.Client
             //string _lastOneDone;
             if (GameContext.Current.TurnNumber > _lastOneDone)
             {
-              
+
                 _text = "";
                 foreach (SitRepEntry item in _sitRepDialog.SitRepEntries)
                 {
@@ -518,7 +501,7 @@ namespace Supremacy.Client
                     _text += _newline + "Turn;" + GameContext.Current.TurnNumber
                         //+ ";" + _prio
                         + "; " + item.SummaryText
-                        + ";( " + item.Priority + " )"
+                        + " ;( " + item.Priority + " )"
                         ;
                 }
                 Console.WriteLine(_text);
@@ -567,10 +550,10 @@ namespace Supremacy.Client
                 return;
             }
 
-            string file = Path.Combine(ResourceManager.GetResourcePath(".\\lib"),"_SUMMARY");
-        //file = file.Replace(".\\", "");
-        //string _text1;
-        //_text = "";
+            string file = Path.Combine(ResourceManager.GetResourcePath(".\\lib"), "_SUMMARY");
+            //file = file.Replace(".\\", "");
+            //string _text1;
+            //_text = "";
 
         nextTry:
             try
@@ -644,7 +627,7 @@ namespace Supremacy.Client
             {
                 if (File.Exists(file))
                 {
-                    _contentHistoryFile = "NEW started..." 
+                    _contentHistoryFile = "NEW started..."
                         + "-" + GameContext.Current.GameOptions.StartingTechLevel
                         + "-" + GameContext.Current.GameOptions.GalaxySize
                         //+ "-" + GameContext.Current.GameOptions.
@@ -731,7 +714,7 @@ namespace Supremacy.Client
         private void OnGameStarted(DataEventArgs<GameStartData> args)
         {
             CreatePresenters();
-            
+
         }
 
         private void CreatePresenters()
@@ -781,7 +764,7 @@ namespace Supremacy.Client
                     }
                     catch (Exception e)
                     {
-                        _text = "Step_0719:; > ###### problem with " + presenter.ToString() 
+                        _text = "Step_0719:; > ###### problem with " + presenter.ToString()
                             + Environment.NewLine + e;
                         Console.WriteLine(_text);
                         Debugger.Break();
@@ -1106,5 +1089,14 @@ namespace Supremacy.Client
             _screenPresenters.Clear();
         }
         #endregion
+    }
+
+    public interface IGameController
+    {
+        event EventHandler Terminated;
+
+        void RunLocal([NotNull] GameInitData initData);
+        void RunRemote([NotNull] string playerName, [NotNull] string remoteHost);
+        void Terminate();
     }
 }

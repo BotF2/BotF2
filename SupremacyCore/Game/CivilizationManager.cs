@@ -82,6 +82,9 @@ namespace Supremacy.Game
 
         private bool _destroyOfShipOrdered = false;
         private int _fire_power_space;
+        private int _deuterium_consume;
+        private int _dilithium_consume;
+        private int _duranium_consume;
 
         private int z_ship_Colony_Ordered;
         private int z_ship_Construction_Ordered;
@@ -896,6 +899,69 @@ namespace Supremacy.Game
             }
         }
 
+        public int Deuterium_Consume
+        {
+            get
+            {
+                //List<Ship> _combatant_ships = GameContext.Current.Universe.FindOwned<Ship>(Civilization).Where(s => s.IsCombatant).ToList();
+                //int _int = 0;
+                //foreach (Ship ship in _combatant_ships)
+                //{
+                //    _int += ship.Fire_Power_Ship;
+                //    //
+                //    Debugger.Break();
+                //}
+
+                return _deuterium_consume;
+            }
+            set
+            {
+                _deuterium_consume = value;
+            }
+        }
+
+        public int Dilithium_Consume
+        {
+            get
+            {
+                //List<Ship> _combatant_ships = GameContext.Current.Universe.FindOwned<Ship>(Civilization).Where(s => s.IsCombatant).ToList();
+                //int _int = 0;
+                //foreach (Ship ship in _combatant_ships)
+                //{
+                //    _int += ship.Fire_Power_Ship;
+                //    //
+                //    Debugger.Break();
+                //}
+
+                return _dilithium_consume;
+            }
+            set
+            {
+                _dilithium_consume = value;
+            }
+        }
+
+        public int Duranium_Consume
+        {
+            get
+            {
+                //List<Ship> _combatant_ships = GameContext.Current.Universe.FindOwned<Ship>(Civilization).Where(s => s.IsCombatant).ToList();
+                //int _int = 0;
+                //foreach (Ship ship in _combatant_ships)
+                //{
+                //    _int += ship.Fire_Power_Ship;
+                //    //
+                //    Debugger.Break();
+                //}
+
+                return _duranium_consume;
+            }
+            set
+            {
+                _duranium_consume = value;
+            }
+        }
+
         public int IncomeFromTrade
         {
             get
@@ -1359,6 +1425,8 @@ namespace Supremacy.Game
             {
                 string _text = "Step_8789:; " + this.Civilization.Key + " against " + value.ToString();
                 //Console.WriteLine(_text);
+
+                //Assault_Location.clear
 
                 //if (value != null /*&& _assault_targetCiv == null*/)  //always overwrite with new values
                 //{

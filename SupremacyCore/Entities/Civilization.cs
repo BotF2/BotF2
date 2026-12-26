@@ -191,6 +191,8 @@ namespace Supremacy.Entities
             _longNameFromThe = (string)element.Element(ns + "LongNameFromThe");
             _longNameOfTheGreater = (string)element.Element(ns + "LongNameOfTheGreater");
             _diplomacyReport = (string)element.Element(ns + "DiplomacyReport");
+            //_diplomacyReport = ResourceManager.GetString(_key+"_" + "DiplomacyReport");
+            //_diplomacyReport = ResourceManager.GetString(_key + "_" + "DIPLOMACY_REPORT");
             _homeSystemName = (string)element.Element(ns + "HomeSystemName");
             _color = (string)element.Element(ns + "Color");
             _shipPrefix = (string)element.Element(ns + "ShipPrefix");

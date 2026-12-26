@@ -32,115 +32,7 @@ using System.Windows;
 
 namespace Supremacy.Game
 {
-    public interface IGameContext : IOwnedDataSerializableAndRecreatable
-    {
-        bool IsMultiplayerGame { get; }
 
-        void LoadStrings([NotNull] ITextDatabase textDatabase);
-
-        ICollection<ScriptedEvent> ScriptedEvents { get; }
-
-        /// <summary>
-        /// Gets the game data tables.
-        /// </summary>
-        /// <value>The tables.</value>
-        GameTables GameTables { get; }
-
-        /// <summary>
-        /// Gets the game options with which this instance was created.
-        /// </summary>
-        /// <value>The options.</value>
-        GameOptions GameOptions { get; }
-
-        /// <summary>
-        /// Gets or sets the current game mod.
-        /// </summary>
-        /// <value>The current game mod, or <c>null</c> if no mod is loaded.</value>
-        GameMod GameMod { get; }
-
-        /// <summary>
-        /// Gets the civilizations in the current game.
-        /// </summary>
-        /// <value>The civilizations.</value>
-        CivDatabase Civilizations { get; }
-
-        /// <summary>
-        /// Gets the civilization managers for the civilizations in the current game.
-        /// </summary>
-        /// <value>The civilization managers.</value>
-        /// <remarks>
-        /// In the server-side instance, the returned collection contains managers
-        /// for every civilization in the current game.  The client-side instance
-        /// contains only the manager for the local player's civilization.
-        /// </remarks>
-        CivilizationManagerMap CivilizationManagers { get; }
-
-        /// <summary>
-        /// Gets the races in the current game.
-        /// </summary>
-        /// <value>The races.</value>
-        RaceDatabase Races { get; }
-
-        /// <summary>
-        /// Gets the universe manager for the current game.
-        /// </summary>
-        /// <value>The universe manager.</value>
-        UniverseManager Universe { get; }
-
-        /// <summary>
-        /// Gets the tech database for the current game.
-        /// </summary>
-        /// <value>The tech database.</value>
-        TechDatabase TechDatabase { get; }
-
-        /// <summary>
-        /// Gets or sets the turn number for the current game.
-        /// </summary>
-        /// <value>The turn number.</value>
-        int TurnNumber { get; set; }
-
-        /// <summary>
-        /// Gets the research matrix for the current game.
-        /// </summary>
-        /// <value>The research matrix.</value>
-        ResearchMatrix ResearchMatrix { get; }
-
-        /// <summary> Do we still need this? are we no longer trying to make intel like ResearchMatrix (IntelMatrix), ResearchPool (IntelPool)
-        /// Gets the intel matrix for the current game.
-        /// </summary>
-        /// <value>The research matrix.</value>
-        //IntelMatrix IntelMatrix { get; }
-
-        /// <summary>
-        /// Gets the map of sector claims for the current game.
-        /// </summary>
-        /// <value>The map of sector claims.</value>
-        SectorClaimGrid SectorClaims { get; }
-
-        TechTreeMap TechTrees { get; }
-
-        //StrategyDatabase StrategyDatabase { get; }
-
-        /// <summary>
-        /// Gets a double-keyed map of the diplomacy data for every pair of civilizations for the current game.
-        /// </summary>
-        /// <value>The diplomacy data map.</value>
-        CivilizationPairedMap<IDiplomacyData> DiplomacyData { get; }
-
-        /// <summary>
-        /// Gets the <see cref="Civilization"/>-to-<see cref="Diplomat"/> map for the current game.
-        /// </summary>
-        /// <value>The <see cref="Civilization"/>-to-<see cref="Diplomat"/> map.</value>
-        CivilizationKeyedMap<Diplomat> Diplomats { get; }
-
-        /// <summary>
-        /// Generates a new object ID for use in the current game.
-        /// </summary>
-        /// <returns>The object ID.</returns>
-        int GenerateID();
-
-        AgreementMatrix AgreementMatrix { get; }
-    }
 
     /// <summary>
     /// Holds all data pertaining to a specific game instance.  The class also
@@ -148,6 +40,7 @@ namespace Supremacy.Game
     /// property pointing to the instance at the top of the stack.
     /// </summary>
     [Serializable]
+
     public sealed class GameContext : IGameContext
     {
         #region Instance Members
@@ -326,10 +219,13 @@ namespace Supremacy.Game
             _summary_write_serialized += _newline + _text;
             //GameLog.Core.SaveLoad.DebugFormat(_text);
 
-            if (_diplomacyDatabase != null)
+            if (_diplomacyDatabase != null)// && _diplomacyDatabase.CivilizationProfiles.Count != 0)
             {
                 writer.WriteObject(_diplomacyDatabase);
-                _text = "Step_3755:; write > _diplomacyDatabase...";//             
+                _text = "Step_3755:; write > _diplomacyDatabase... CivilizationProfiles.Count != "
+                    + _diplomacyDatabase.CivilizationProfiles.Count;//             
+
+
             }
             else
             {
@@ -797,7 +693,7 @@ namespace Supremacy.Game
         {
             string _text = "Step_4001:; " + DateTime.Now + " ------------------------------ BEGIN OF TURN " + TurnNumber + " ------------------------------";
             Console.WriteLine(_text);
-            GameLog.Client.General.InfoFormat(_text);
+            //GameLog.Client.General.InfoFormat(_text);
             TurnNumberChanged?.Invoke(this, EventArgs.Empty);
 
             if (!IsMultiplayerGame)
@@ -1473,6 +1369,7 @@ namespace Supremacy.Game
                                 "Step_1335:; Error initializing scripted event \"{0}\".",
                                 eventDefinition.Description),
                             e);
+                        Debugger.Break();
                     }
                 }
 
@@ -1918,7 +1815,7 @@ namespace Supremacy.Game
                             {
                                 int outpostDesign = Current.TechDatabase.DesignIdMap[outpost];
                                 //GameLog.Client.GameData.DebugFormat("Starting Outposts: outpostDesign={0}, {1}", outpostDesign, outpost);
-                                _ = Current.TechDatabase.StationDesigns[outpostDesign].TrySpawn(colony.Location, colony.Owner, out TechObject instance);
+                                Current.TechDatabase.StationDesigns[outpostDesign].TrySpawn(colony.Location, colony.Owner, out TechObject instance);
                             }
                         }
 
@@ -1992,5 +1889,114 @@ namespace Supremacy.Game
                 }
             }
         }
+    }
+    public interface IGameContext : IOwnedDataSerializableAndRecreatable
+    {
+        bool IsMultiplayerGame { get; }
+
+        void LoadStrings([NotNull] ITextDatabase textDatabase);
+
+        ICollection<ScriptedEvent> ScriptedEvents { get; }
+
+        /// <summary>
+        /// Gets the game data tables.
+        /// </summary>
+        /// <value>The tables.</value>
+        GameTables GameTables { get; }
+
+        /// <summary>
+        /// Gets the game options with which this instance was created.
+        /// </summary>
+        /// <value>The options.</value>
+        GameOptions GameOptions { get; }
+
+        /// <summary>
+        /// Gets or sets the current game mod.
+        /// </summary>
+        /// <value>The current game mod, or <c>null</c> if no mod is loaded.</value>
+        GameMod GameMod { get; }
+
+        /// <summary>
+        /// Gets the civilizations in the current game.
+        /// </summary>
+        /// <value>The civilizations.</value>
+        CivDatabase Civilizations { get; }
+
+        /// <summary>
+        /// Gets the civilization managers for the civilizations in the current game.
+        /// </summary>
+        /// <value>The civilization managers.</value>
+        /// <remarks>
+        /// In the server-side instance, the returned collection contains managers
+        /// for every civilization in the current game.  The client-side instance
+        /// contains only the manager for the local player's civilization.
+        /// </remarks>
+        CivilizationManagerMap CivilizationManagers { get; }
+
+        /// <summary>
+        /// Gets the races in the current game.
+        /// </summary>
+        /// <value>The races.</value>
+        RaceDatabase Races { get; }
+
+        /// <summary>
+        /// Gets the universe manager for the current game.
+        /// </summary>
+        /// <value>The universe manager.</value>
+        UniverseManager Universe { get; }
+
+        /// <summary>
+        /// Gets the tech database for the current game.
+        /// </summary>
+        /// <value>The tech database.</value>
+        TechDatabase TechDatabase { get; }
+
+        /// <summary>
+        /// Gets or sets the turn number for the current game.
+        /// </summary>
+        /// <value>The turn number.</value>
+        int TurnNumber { get; set; }
+
+        /// <summary>
+        /// Gets the research matrix for the current game.
+        /// </summary>
+        /// <value>The research matrix.</value>
+        ResearchMatrix ResearchMatrix { get; }
+
+        /// <summary> Do we still need this? are we no longer trying to make intel like ResearchMatrix (IntelMatrix), ResearchPool (IntelPool)
+        /// Gets the intel matrix for the current game.
+        /// </summary>
+        /// <value>The research matrix.</value>
+        //IntelMatrix IntelMatrix { get; }
+
+        /// <summary>
+        /// Gets the map of sector claims for the current game.
+        /// </summary>
+        /// <value>The map of sector claims.</value>
+        SectorClaimGrid SectorClaims { get; }
+
+        TechTreeMap TechTrees { get; }
+
+        //StrategyDatabase StrategyDatabase { get; }
+
+        /// <summary>
+        /// Gets a double-keyed map of the diplomacy data for every pair of civilizations for the current game.
+        /// </summary>
+        /// <value>The diplomacy data map.</value>
+        CivilizationPairedMap<IDiplomacyData> DiplomacyData { get; }
+
+        /// <summary>
+        /// Gets the <see cref="Civilization"/>-to-<see cref="Diplomat"/> map for the current game.
+        /// </summary>
+        /// <value>The <see cref="Civilization"/>-to-<see cref="Diplomat"/> map.</value>
+        CivilizationKeyedMap<Diplomat> Diplomats { get; }
+
+        /// <summary>
+        /// Generates a new object ID for use in the current game.
+        /// </summary>
+        /// <returns>The object ID.</returns>
+        int GenerateID();
+
+        AgreementMatrix AgreementMatrix { get; }
     }
 }

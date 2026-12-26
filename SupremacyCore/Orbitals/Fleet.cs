@@ -1023,8 +1023,8 @@ namespace Supremacy.Orbitals
         protected internal virtual FleetOrder GetDefaultOrder()
         {
             return IsCombatant
-                ? FleetOrders.IdleOrder.Create() // old: Engage
-                : FleetOrders.IdleOrder.Create() // old: Avoid
+                ? FleetOrders_All.IdleOrder.Create() // old: Engage
+                : FleetOrders_All.IdleOrder.Create() // old: Avoid
                 ;
         }
 

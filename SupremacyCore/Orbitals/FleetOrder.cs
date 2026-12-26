@@ -28,6 +28,7 @@ namespace Supremacy.Orbitals
     {
         private int _fleetId;
         private int _turnAssigned;
+        private string _local_taskForceStatusText;
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="FleetOrder"/> has been
@@ -185,6 +186,112 @@ namespace Supremacy.Orbitals
 
             return taskForceStatusText;
             //}
+        }
+
+        public string GetTaskForceStatusText()
+        {
+            //get
+            //{
+            //string
+            _local_taskForceStatusText = "";
+            Percentage? percentComplete = PercentComplete;
+            Console.WriteLine("Step_7346:; GetTaskForceStatusText > Fleet.Order.OrderName= "
+                + Fleet.Order.OrderName);
+
+            switch (Fleet.Order.OrderName)
+            {
+                case "SabotageOrder":
+                    //case FleetOrder..SabotageOrder:
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE"), Status);
+                    break;
+                case "Station Implementation":
+
+                    _local_taskForceStatusText = PercentComplete + " " + string.Format(ResourceManager.GetString("FLEET_ORDER_ACCUMULATE"), Status);
+                    break;
+                case "on Idle Status":
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_IDLE"), Status);
+                    break;
+                case "on Mission":
+                    //_local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                    //    "FLEET_ORDER_IDLE"), Status);
+                    break;
+                case "on Defend Status":
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_DEFEND"), Status);
+                    break;
+                case "Going":
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_TRAVEL"), Status);
+                    break;
+                case "Influence System":
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_INFLUENCE"), Status);
+                    break;
+                case "Provide Medical Services":
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_MEDICAL"), Status);
+                    break;
+                case "Colonize System":
+                    _local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                        "FLEET_ORDER_COLONIZE"), Status);
+                    break;
+                case "Explore":
+                    //_local_taskForceStatusText = string.Format(ResourceManager.GetString(
+                    //"FLEET_ORDER_COLONIZE"), Status);
+                    break;
+                default:
+                    _local_taskForceStatusText = "Step_6634:; FLEET Ordername = " + Fleet.Order.OrderName;
+                    Console.WriteLine(_local_taskForceStatusText);
+
+                    Debugger.Break();
+
+                    _local_taskForceStatusText = Status;
+                    break;
+            }
+
+
+            if (Fleet != null)
+            {
+                _local_taskForceStatusText = Fleet.IsInTow
+                    ? string.Format(ResourceManager.GetString("ORDER_IN_TOW"), Status)
+                    : Fleet.IsStranded ? string.Format(ResourceManager.GetString("ORDER_STRANDED"), Status)
+                    : Status;
+            }
+
+            // Add estimated time of arrival (ETA) to the status text if the fleet has a route.
+            if (Fleet != null && !Fleet.Route.IsEmpty)
+            {
+                int turns = Fleet.Route.Length / Fleet.Speed;
+                string formatString;
+                if ((Fleet.Route.Length % Fleet.Speed) != 0)
+                {
+                    turns++;
+                }
+
+                formatString = turns == 1 ? ResourceManager.GetString("ORDER_ETA_TURN") + " " : ResourceManager.GetString("ORDER_ETA_TURNS");
+
+                _local_taskForceStatusText = string.Format(formatString, _local_taskForceStatusText, turns);
+
+
+                //if (Fleet.Owner.IsHuman) { Debugger.Break(); }
+            }
+
+            // Add percentage complete to the status text if applicable.
+            if (percentComplete.HasValue)
+            {
+                // Build station text
+                _local_taskForceStatusText = string.Format("{0} " + _local_taskForceStatusText /*+ Environment.NewLine + ResourceManager.GetString("DO_NOT_REDEPLOY")*/, percentComplete.Value);
+                //taskForceStatusText = string.Format(taskForceStatusText + " ({0})" + Environment.NewLine + ResourceManager.GetString("DO_NOT_REDEPLOY"), percentComplete.Value);
+            }
+
+            Console.WriteLine("Step_8921:; taskForceStatusText= " + _local_taskForceStatusText
+                + " > for "
+                                        + " > " + Fleet.Name
+                    + " ( " + Fleet.Ships[0].DesignName + " )"
+                );
+
+            return _local_taskForceStatusText;
         }
 
         /// <summary>

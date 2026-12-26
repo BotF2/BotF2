@@ -2155,10 +2155,10 @@ namespace Supremacy.Diplomacy
                                 ship.Owner = _civ1;
                                 Fleet newfleet = ship.CreateFleet();
                                 newfleet.Owner = _civ1;
-                                newfleet.SetOrder(FleetOrders.IdleOrder.Create());
+                                newfleet.SetOrder(FleetOrders_All.IdleOrder.Create());
                                 if (newfleet.Order == null)
                                 {
-                                    newfleet.SetOrder(FleetOrders.IdleOrder.Create());
+                                    newfleet.SetOrder(FleetOrders_All.IdleOrder.Create());
                                 }
                                 ship.Scrap = false;
                                 GameContext.Current.CivilizationManagers[_civ1].Research.UpdateResearch(gainedResearchPoints);
